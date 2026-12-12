@@ -1,48 +1,60 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { View, Text, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { useReduceMotion } from '../hooks/use-reduce-motion';
 import { TYPE } from '../constants/type';
 
 let showToastFunction = null;
 
+const SHOW_MS = 3000;
+const OFFSCREEN = -240; // clears the notch plus the toast's own height
+
 const Toast = () => {
   const colors = useColors();
   const styles = useStyles(makeStyles);
+  const { top } = useSafeAreaInsets();
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState('');
-  const slideAnim = useRef(new Animated.Value(-100)).current;
+  const [slideAnim] = useState(() => new Animated.Value(OFFSCREEN));
+  const timer = useRef(null);
+  const reduceMotion = useReduceMotion();
+  const ms = reduceMotion ? 0 : 250;
 
-  const show = (msg) => {
+  const hide = useCallback(() => {
+    clearTimeout(timer.current);
+    Animated.timing(slideAnim, { toValue: OFFSCREEN, duration: ms, useNativeDriver: true })
+      .start(({ finished }) => finished && setVisible(false));
+  }, [slideAnim, ms]);
+
+  const show = useCallback((msg) => {
+    // A new message replaces the old one and restarts the countdown, so the earlier timer can't cut it short.
+    clearTimeout(timer.current);
     setMessage(msg);
     setVisible(true);
-    Animated.timing(slideAnim, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: true,
-    }).start(() => {
-      setTimeout(() => {
-        hide();
-      }, 3000); // Auto hide after 3 seconds
-    });
-  };
+    Animated.timing(slideAnim, { toValue: 0, duration: ms, useNativeDriver: true }).start();
+    timer.current = setTimeout(hide, SHOW_MS);
+  }, [slideAnim, hide, ms]);
 
-  const hide = () => {
-    Animated.timing(slideAnim, {
-      toValue: -100,
-      duration: 300,
-      useNativeDriver: true,
-    }).start(() => setVisible(false));
-  };
-
-  // Expose the show function globally
-  showToastFunction = show;
+  useEffect(() => {
+    showToastFunction = show;
+    return () => {
+      showToastFunction = null;
+      clearTimeout(timer.current);
+    };
+  }, [show]);
 
   if (!visible) return null;
 
   return (
-    <Animated.View accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.toastContainer, { transform: [{ translateY: slideAnim }] }]}>
+    <Animated.View
+      pointerEvents="box-none"
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      style={[styles.toastContainer, { top: top + 8, transform: [{ translateY: slideAnim }] }]}
+    >
       <View style={styles.toastContent}>
         <Text style={styles.toastText}>{message}</Text>
         <Touchable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={hide} style={styles.closeButton}>
@@ -56,12 +68,14 @@ const Toast = () => {
 const makeStyles = (colors) => StyleSheet.create({
   toastContainer: {
     position: 'absolute',
-    top: 50,
     left: 20,
     right: 20,
+    alignItems: 'center',
     zIndex: 1000,
   },
   toastContent: {
+    width: '100%',
+    maxWidth: 480,
     backgroundColor: colors.fillStrong,
     padding: 15,
     borderRadius: 8,
@@ -79,7 +93,6 @@ const makeStyles = (colors) => StyleSheet.create({
   },
 });
 
-// Export the component and the show function
 export default Toast;
 export const showToast = (message) => {
   if (showToastFunction) {

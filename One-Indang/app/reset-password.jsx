@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TextInput, StyleSheet, StatusBar, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, StyleSheet, StatusBar, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { supabase } from '../services/supabase'; 
 import { Ionicons } from '@expo/vector-icons';
@@ -27,7 +27,6 @@ export default function ResetPasswordScreen() {
       if (!url || isProcessing.current) return;
       isProcessing.current = true; 
 
-      console.log("Processing URL:", url);
       setStatus("Verifying link...");
 
       try {
@@ -151,7 +150,7 @@ export default function ResetPasswordScreen() {
         <Text style={styles.title}>Set New Password</Text>
         
         {/* Status Indicator */}
-        <Text accessibilityLiveRegion="polite" style={[
+        <Text maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite" style={[
             styles.statusText, 
             status.includes('Error') ? {color: 'red', backgroundColor: colors.accentSoft} : 
             status.includes('Verified') || status.includes('active') ? {color: 'green', backgroundColor: colors.successSoft} : {}

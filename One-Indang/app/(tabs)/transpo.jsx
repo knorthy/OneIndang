@@ -12,26 +12,25 @@ import {
   Linking, //  for Google Maps
   Switch,   //  for Discount Toggle
   Modal,    //  for Receipt Modal
-  StyleSheet, // for local styles
+  StyleSheet, // for local styles,
+  AccessibilityInfo
 } from 'react-native';
 import { Image } from 'expo-image';
 import LocationPickerModal from '../../components/LocationPickerModal';
 import UserProfileSheet from '../../components/UserProfileSheet';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { auth } from '../../services/supabase';
-import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import axios from 'axios';
 import * as Location from 'expo-location'; 
 import { hp, wp } from "../../helpers/common";
-import { calculateFare, fetchRouteDetails, PLACES_API_KEY, getGoogleMapsUrl } from '../../services/transportService';
+import { calculateFare, getGoogleMapsUrl } from '../../services/transportService';
 import { recommendations } from '../../constants/recommendations';
-import { popularDestinations, searchDestinations } from '../../constants/popularDestinations';
+import { popularDestinations } from '../../constants/popularDestinations';
 import { styles as stylesMaker, autocompleteStyles as autocompleteStylesMaker } from '../../styles/transpoStyles';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { TYPE } from '../../constants/type';
+import { MaterialIcons as Icon } from '@expo/vector-icons';
 
 // Ignore specific warnings
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
@@ -79,7 +78,7 @@ export default function App() {
   const [fare, setFare] = useState(null);
   
   const [selectedTransport, setSelectedTransport] = useState('');
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [fadeAnim] = useState(() => new Animated.Value(0));
 
   // TRICYCLE & DISCOUNT STATE 
   const [tricycleType, setTricycleType] = useState('Regular');
@@ -109,11 +108,9 @@ export default function App() {
     else if (hour >= 17) greeting = 'Good Evening';
     setTimeGreeting(greeting);
 
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 1000,
-      useNativeDriver: true,
-    }).start();
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) =>
+      Animated.timing(fadeAnim, { toValue: 1, duration: reduce ? 0 : 1000, useNativeDriver: true }).start()
+    );
 
     // Check for existing user session
     const checkUser = async () => {
@@ -656,7 +653,7 @@ export default function App() {
                                 <Touchable accessibilityRole="button" accessibilityLabel="Remove passenger" onPress={decrementPassenger} style={styles.counterBtn}>
                                     <Icon name="remove" size={20} color={colors.textInverse} />
                                 </Touchable>
-                                <Text style={styles.counterText}>{passengerCount}</Text>
+                                <Text maxFontSizeMultiplier={1.3} style={styles.counterText}>{passengerCount}</Text>
                                 <Touchable accessibilityRole="button" accessibilityLabel="Add passenger" onPress={incrementPassenger} style={styles.counterBtn}>
                                     <Icon name="add" size={20} color={colors.textInverse} />
                                 </Touchable>

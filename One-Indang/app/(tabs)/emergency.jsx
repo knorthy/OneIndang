@@ -22,13 +22,11 @@ import SlideToCall911 from "../../components/SlideToCall911";
 import FireProtectionContent from "../../components/fireprotection";
 
 // Icons
-import Ionicons from "react-native-vector-icons/Ionicons";
-import MaterialIcons from "react-native-vector-icons/MaterialIcons";
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons, MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function EmergencyScreen() {
   const colors = useColors();

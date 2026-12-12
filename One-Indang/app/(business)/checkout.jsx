@@ -4,8 +4,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter, useLocalSearchParams, Stack } from 'expo-router'; 
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { useRouter, Stack } from 'expo-router'; 
+import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
 import * as Location from 'expo-location';
 
 import { wp } from '../../helpers/common';

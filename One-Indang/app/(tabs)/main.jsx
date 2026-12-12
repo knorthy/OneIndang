@@ -21,16 +21,12 @@ import UserProfileSheet from '../../components/UserProfileSheet';
 import * as ImagePicker from 'expo-image-picker';
 
 // Icons
-import MaterialIcons from "react-native-vector-icons/MaterialIcons";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import { useColors, useStyles } from '../../hooks/use-colors';
 import { useLayout } from '../../hooks/use-layout';
 import Touchable from '../../components/Touchable';
 import { TYPE } from '../../constants/type';
 import { showToast } from '../../components/Toast';
+import { MaterialIcons, Ionicons, FontAwesome, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 
 const headerBg = require('../../assets/images/mainbg.webp');
 
@@ -431,7 +427,7 @@ export default function HomeScreen() {
                     <View style={[serviceStyles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
                       <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                     </View>
-                    <Text style={[serviceStyles.gridLabel, { color: colors.textSecondary }]}>{item.title}</Text>
+                    <Text maxFontSizeMultiplier={1.3} style={[serviceStyles.gridLabel, { color: colors.textSecondary }]}>{item.title}</Text>
                   </Touchable>
                 ))}
                 {filteredEServices.length === 1 && <View style={{ width: '30%' }} />}

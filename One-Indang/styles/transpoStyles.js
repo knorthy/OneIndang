@@ -43,7 +43,7 @@ const makeStyles = (colors) => StyleSheet.create({
   activeTypeBtnText: { color: colors.textInverse },
   passengerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
   counterContainer: { flexDirection: 'row', alignItems: 'center', gap: 15 },
-  counterBtn: { backgroundColor: colors.primary, width: 30, height: 30, borderRadius: 15, justifyContent: 'center', alignItems: 'center' },
+  counterBtn: { backgroundColor: colors.primary, width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center' },
   counterText: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.text, width: 20, textAlign: 'center' },
   divider: { height: 1, backgroundColor: colors.surfaceSunken, marginBottom: 15 },
   discountRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },

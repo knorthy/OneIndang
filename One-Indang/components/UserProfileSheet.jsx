@@ -1,11 +1,11 @@
 import React, { useCallback, useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { Text, StyleSheet } from 'react-native';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { hp, wp } from '../helpers/common';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
 import { TYPE } from '../constants/type';
+import { MaterialIcons } from '@expo/vector-icons';
 
 const UserProfileSheet = React.forwardRef(
   ({ onEditProfile, onLogout }, ref) => {

@@ -3,10 +3,10 @@ import { View, Text, StyleSheet, Alert } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { wp, hp } from '../helpers/common';
-import Ionicons from "react-native-vector-icons/Ionicons";
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
 import { TYPE } from '../constants/type';
+import { Ionicons } from '@expo/vector-icons';
 
 const HospitalsContent = ({ onCall, onClose }) => {
   const colors = useColors();

@@ -9,6 +9,7 @@ export default function ColumnScrollView({ contentContainerStyle, ...rest }) {
   return (
     <ScrollView
       keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
       {...rest}
       contentContainerStyle={[contentContainerStyle, columnStyle]}
     />

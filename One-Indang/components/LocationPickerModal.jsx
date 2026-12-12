@@ -12,7 +12,6 @@ import {
   Platform,
 } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 import * as Location from 'expo-location';
 import { hp, wp } from '../helpers/common';
 import { PLACES_API_KEY } from '../services/transportService';
@@ -20,6 +19,7 @@ import { popularDestinations } from '../constants/popularDestinations';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
 import { TYPE } from '../constants/type';
+import { MaterialIcons as Icon } from '@expo/vector-icons';
 
 const INDANG_CENTER = {
   latitude: 14.1947,

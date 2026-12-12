@@ -88,7 +88,7 @@ const BusinessListScreen = () => {
                   <View style={styles.catCircle}>
                     <Image source={{ uri: cat.img }} style={styles.catImage} contentFit="contain" />
                   </View>
-                  <Text style={styles.catName}>{cat.name}</Text>
+                  <Text maxFontSizeMultiplier={1.3} style={styles.catName}>{cat.name}</Text>
                 </Touchable>
               ))}
             </View>
@@ -206,7 +206,7 @@ const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical 
     <View style={styles.imageContainer}>
       <Image source={{ uri: item.image }} style={[styles.popularImage, isVertical && styles.verticalImage]} />
       <View style={[styles.statusBadge, { backgroundColor: item.isOpen ? colors.successFill : colors.accent }]}>
-          <Text style={styles.statusText}>{item.isOpen ? 'OPEN' : 'CLOSED'}</Text>
+          <Text maxFontSizeMultiplier={1.3} style={styles.statusText}>{item.isOpen ? 'OPEN' : 'CLOSED'}</Text>
       </View>
       <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.heartBtn} onPress={() => toggleFavorite(item)}>
         <Ionicons name={isLiked ? "heart" : "heart-outline"} size={22} color={isLiked ? colors.accentText : colors.text} />
@@ -227,7 +227,7 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => {
   <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
     <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
       <View style={styles.detailsHeader}>
-        <Image source={{ uri: item.image }} style={styles.detailsMainImg} />
+        <Image source={{ uri: item.image }} alt={item.name} style={styles.detailsMainImg} />
         <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.backCircle} onPress={onBack}>
           <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Touchable>

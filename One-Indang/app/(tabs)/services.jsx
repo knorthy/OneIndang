@@ -124,7 +124,7 @@ export default function ServicesScreen() {
                   <View style={[styles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
                     <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                   </View>
-                  <Text style={styles.gridLabel}>{item.title}</Text>
+                  <Text maxFontSizeMultiplier={1.3} style={styles.gridLabel}>{item.title}</Text>
                 </Touchable>
               ))}
               {/* Spacer views to keep grid alignment if filtering leaves gaps (optional, but good for flex) */}

@@ -13,6 +13,7 @@ import {
 const share = (verb) => (item) => `${verb} ${item.name} in Indang!`;
 
 export const CONSTRUCTION = {
+  key: 'construction',
   title: 'Construction', searchLabel: 'Search materials', searchIcon: 'hammer-outline',
   data: CONSTRUCTION_BUSINESSES, filters: CONSTRUCTION_FILTERS, gallery: CONSTRUCTION_GALLERY_IMGS, reviews: CONSTRUCTION_REVIEWS_DATA,
   verifiedIcon: 'construct', ratingSuffix: 'Verified',
@@ -27,6 +28,7 @@ export const CONSTRUCTION = {
 };
 
 export const EDUCATION = {
+  key: 'education',
   title: 'Education', searchLabel: 'Search schools or levels', searchIcon: 'search',
   data: EDUCATION_INSTITUTIONS, filters: EDUCATION_FILTERS, gallery: EDUCATION_GALLERY_IMGS, reviews: EDUCATION_REVIEWS_DATA,
   verifiedIcon: 'school', ratingSuffix: 'Rating',
@@ -41,6 +43,7 @@ export const EDUCATION = {
 };
 
 export const RETAIL = {
+  key: 'retail',
   title: 'Retail', searchLabel: 'Search shops', searchIcon: 'cart-outline',
   data: RETAIL_BUSINESSES, filters: RETAIL_FILTERS, gallery: RETAIL_GALLERY_IMGS, reviews: RETAIL_REVIEWS_DATA,
   verifiedIcon: 'shield-checkmark', ratingSuffix: 'Verified',
@@ -55,6 +58,7 @@ export const RETAIL = {
 };
 
 export const TOURISM = {
+  key: 'tourism',
   title: 'Tourism', searchLabel: 'Search attractions', searchIcon: 'map-outline',
   data: TOURISM_DATA, filters: TOURISM_FILTERS, gallery: TOURISM_GALLERY_IMGS, reviews: TOURISM_REVIEWS_DATA,
   verifiedIcon: 'shield-checkmark', ratingSuffix: 'Rating', accentBorder: 'earthSoft', locationIconTone: 'earth',
@@ -69,6 +73,7 @@ export const TOURISM = {
 };
 
 export const SERVICES = {
+  key: 'services',
   title: 'Services', searchLabel: 'Search for a service', searchIcon: 'search-outline',
   data: SERVICE_BUSINESSES, filters: SERVICE_FILTERS, gallery: SERVICE_GALLERY_IMGS, reviews: SERVICE_REVIEWS_DATA,
   verifiedIcon: 'shield-checkmark', ratingSuffix: 'Rating',
@@ -83,6 +88,7 @@ export const SERVICES = {
 };
 
 export const TRANSPORT = {
+  key: 'transport',
   title: 'Transport', searchLabel: 'Search routes or terminals', searchIcon: 'bus-outline',
   data: TRANSPORT_HUBS, filters: TRANSPORT_FILTERS, gallery: TRANSPORT_GALLERY_IMGS, reviews: TRANSPORT_REVIEWS_DATA,
   verifiedIcon: 'navigate', ratingSuffix: 'Rating', locationIconTone: 'earth',
@@ -97,6 +103,7 @@ export const TRANSPORT = {
 };
 
 export const AGRICULTURE = {
+  key: 'agriculture',
   title: 'Agriculture', searchLabel: 'Search Indang farms', searchIcon: 'search',
   data: AGRICULTURE_DATA, filters: AGRICULTURE_FILTERS, gallery: AGRICULTURE_GALLERY_IMGS, reviews: AGRICULTURE_REVIEWS_DATA,
   filterField: 'type', verifiedIcon: 'checkmark-circle', ratingSuffix: 'Verified', addressSuffix: ', Indang, Cavite', sms: true,
@@ -109,3 +116,8 @@ export const AGRICULTURE = {
   contactTitle: 'Farm Coordinator', avatarSeed: 'agri', agentFallback: 'Unknown Agent', agentRole: 'Agricultural Lead', callIcon: 'call-outline',
   priceLabel: 'Starting Price', priceUnit: '/visit', cta: 'Call to Inquire', ctaTone: 'accent', shareMessage: (i) => `Check out ${i.name} in Indang, Cavite!`,
 };
+
+// Detail screens receive only a key in the route params, so they look the config up here.
+export const CATEGORY_CONFIGS = Object.fromEntries(
+  [CONSTRUCTION, EDUCATION, RETAIL, TOURISM, SERVICES, TRANSPORT, AGRICULTURE].map((c) => [c.key, c])
+);

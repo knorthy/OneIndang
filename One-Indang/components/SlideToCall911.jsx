@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, Text, Animated, PanResponder, Alert } from "react-native";
 import * as Haptics from "expo-haptics";
-import Ionicons from "react-native-vector-icons/Ionicons";
 import { hp, wp } from "../helpers/common";
 import stylesMaker from "../styles/emergencyStyles";
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
 import { TYPE } from '../constants/type';
+import { Ionicons } from '@expo/vector-icons';
 
 // Slide is the fast path; the tap button below is the fallback for screen readers,
 // switch control and anyone who can't drag, so it asks for confirmation first.
 export default function SlideToCall911({ onCall }) {
   const colors = useColors();
   const styles = useStyles(stylesMaker);
-  const pan = useRef(new Animated.Value(0)).current;
-  const scaleAnim = useRef(new Animated.Value(1)).current;
+  const [pan] = useState(() => new Animated.Value(0));
+  const [scaleAnim] = useState(() => new Animated.Value(1));
   // Travel is measured from the real track, so the slider fits any card width (tablet, landscape).
   const KNOB_INSET = 5;
   const [trackWidth, setTrackWidth] = useState(wp(80));
@@ -40,7 +40,7 @@ export default function SlideToCall911({ onCall }) {
       { text: "Call 911", style: "destructive", onPress: onCall },
     ]);
 
-  const panResponder = useRef(
+  const [panResponder] = useState(() =>
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
@@ -70,7 +70,7 @@ export default function SlideToCall911({ onCall }) {
       // Another view (e.g. the scroll view) took the gesture: never leave the knob stranded.
       onPanResponderTerminate: snapBack,
     })
-  ).current;
+  );
 
   return (
     <View>

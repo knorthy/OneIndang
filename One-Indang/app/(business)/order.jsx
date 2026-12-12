@@ -4,8 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  StatusBar,
-  Platform,
   Animated, Share } from 'react-native';
 import { Image } from 'expo-image';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -15,9 +13,9 @@ import { hp, wp } from '../../helpers/common';
 import { useCart } from '../../context/CartContext'; 
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLayout } from '../../hooks/use-layout';
 import { TYPE } from '../../constants/type';
+import StatusBarScrim from '../../components/StatusBarScrim';
 
 
 // --- LOCAL IMAGES MAP ---
@@ -63,7 +61,8 @@ export default function OrderScreen() {
 
   const [activeTab, setActiveTab] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
-  const scrollY = useRef(new Animated.Value(0)).current;
+  const [scrollY] = useState(() => new Animated.Value(0));
+  const [overImage, setOverImage] = useState(true); // header still sits on the photo
   const horizontalScrollRef = useRef(null); 
   const { width: winWidth, maxContentWidth, insets } = useLayout();
   const contentWidth = Math.min(winWidth - insets.left - insets.right, maxContentWidth ?? winWidth);
@@ -112,9 +111,9 @@ export default function OrderScreen() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <View style={styles.container}>
-        <StatusBar barStyle={colors.statusBar} transparent translucent />
+        <StatusBarScrim over={overImage} />
         
-        <View style={styles.fixedHeaderWrapper}>
+        <View style={[styles.fixedHeaderWrapper, { paddingTop: insets.top + 10 }]}>
             <Animated.View style={[styles.headerBackground, { opacity: headerBgOpacity }]} />
             <View style={styles.headerNav}>
                 <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={handleBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
@@ -133,13 +132,13 @@ export default function OrderScreen() {
 
         <Animated.ScrollView 
           stickyHeaderIndices={[2]} 
-          onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
+          onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true, listener: (e) => setOverImage(e.nativeEvent.contentOffset.y < 100) })}
           scrollEventThrottle={16}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: hp(15) }}
         >
           <View style={styles.heroContainer}>
-             <Image source={getHeroImage()} style={styles.heroImage} />
+             <Image source={getHeroImage()} alt={name} style={styles.heroImage} />
              <View style={styles.logoBadge}>
                <Image source={getHeroImage()} style={styles.logoImg} contentFit="contain" />
              </View>
@@ -167,7 +166,7 @@ export default function OrderScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabScroll}>
               {categories.map((tab, index) => (
                 <Touchable accessibilityRole="button" key={tab} onPress={() => onTabPress(index)} style={[styles.tabBtn, activeTab === index && styles.activeTab]}>
-                  <Text style={[styles.tabText, activeTab === index && styles.activeTabText]}>{tab}</Text>
+                  <Text maxFontSizeMultiplier={1.3} style={[styles.tabText, activeTab === index && styles.activeTabText]}>{tab}</Text>
                 </Touchable>
               ))}
             </ScrollView>
@@ -200,7 +199,7 @@ export default function OrderScreen() {
           <View style={styles.cartBarContainer}>
             <Touchable accessibilityRole="button" style={styles.cartBar} onPress={handleViewCart} activeOpacity={0.9}>
               <View style={styles.cartLeft}>
-                <View style={styles.cartBadge}><Text style={styles.cartBadgeText}>{cartCount}</Text></View>
+                <View style={styles.cartBadge}><Text maxFontSizeMultiplier={1.3} style={styles.cartBadgeText}>{cartCount}</Text></View>
                 <View style={{marginLeft: 12}}>
                     <Text style={styles.viewOrderText}>View your cart</Text>
                     <Text style={styles.restaurantSubText}>{cartItems[0]?.restaurant === name ? name : "Active Order"}</Text>
@@ -221,7 +220,7 @@ const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => {
   return (
   <View style={styles.foodCard}>
     <View style={styles.imageContainer}>
-      <Image source={img} style={styles.foodImg} contentFit="contain" />
+      <Image source={img} alt={name} style={styles.foodImg} contentFit="contain" />
     </View>
     <View style={styles.foodContent}>
         <Text style={styles.foodName} numberOfLines={2}>{name}</Text>
@@ -249,7 +248,7 @@ const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => {
 
 const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
-  fixedHeaderWrapper: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1000, paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 10 : 50, paddingHorizontal: wp(4), paddingBottom: 10 },
+  fixedHeaderWrapper: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1000, paddingHorizontal: wp(4), paddingBottom: 10 },
   headerBackground: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.surface, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 3, elevation: 4 },
   headerNav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   rightHeaderBtns: { flexDirection: 'row', gap: 12 },
@@ -284,7 +283,7 @@ const makeStyles = (colors) => StyleSheet.create({
   foodContent: { padding: 10 },
   foodName: { fontWeight: '700', fontSize: TYPE.label, color: colors.text, height: 35 },
   foodPrice: { fontWeight: '600', color: colors.textSecondary, marginTop: 4, fontSize: TYPE.label },
-  addBtnCircle: { alignSelf: 'flex-end', marginTop: 5, backgroundColor: colors.surface, borderRadius: 20, width: 32, height: 32, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.border, elevation: 2 },
+  addBtnCircle: { alignSelf: 'flex-end', marginTop: 5, backgroundColor: colors.surface, borderRadius: 22, width: 44, height: 44, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.border, elevation: 2 },
   counterControl: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end', marginTop: 5, backgroundColor: colors.accent, borderRadius: 20, paddingHorizontal: 4, paddingVertical: 2 },
   counterBtn: { padding: 4 },
   counterVal: { color: colors.textInverse, fontWeight: 'bold', marginHorizontal: 6, fontSize: TYPE.label },

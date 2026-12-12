@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   Modal,
   BackHandler, Share } from 'react-native';
 import { Image } from 'expo-image';
@@ -15,6 +14,7 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { TYPE } from '../../constants/type';
+import StatusBarScrim from '../../components/StatusBarScrim';
 
 
 export default function RestaurantDetailsScreen() {
@@ -80,13 +80,14 @@ export default function RestaurantDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" transparent translucent />
       
       <View style={styles.imageContainer}>
         <Image 
             source={{ uri: image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4' }} 
+            alt={name}
             style={styles.headerImage} 
         />
+        <StatusBarScrim />
         <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Touchable>
@@ -98,7 +99,7 @@ export default function RestaurantDetailsScreen() {
 
       <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.titleSection}>
-            <View style={styles.badge}><Text style={styles.badgeText}>Fast Food</Text></View>
+            <View style={styles.badge}><Text maxFontSizeMultiplier={1.3} style={styles.badgeText}>Fast Food</Text></View>
             <View style={styles.ratingRow}>
                 <Ionicons name="star" size={16} color={colors.star} />
                 <Text style={styles.ratingText}>4.8 (Review)</Text>
@@ -115,7 +116,7 @@ export default function RestaurantDetailsScreen() {
                     onPress={() => setActiveTab(tab)}
                     style={[styles.tab, activeTab === tab && styles.activeTab]}
                 >
-                    <Text style={[styles.tabText, activeTab === tab && styles.activeTabText]}>{tab}</Text>
+                    <Text maxFontSizeMultiplier={1.3} style={[styles.tabText, activeTab === tab && styles.activeTabText]}>{tab}</Text>
                 </Touchable>
             ))}
         </View>

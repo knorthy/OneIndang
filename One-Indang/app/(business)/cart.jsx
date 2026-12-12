@@ -173,7 +173,7 @@ const makeStyles = (colors) => StyleSheet.create({
   itemName: { fontSize: TYPE.label, fontWeight: 'bold', color: colors.primaryText },
   itemPrice: { fontSize: TYPE.label, color: colors.textSecondary, marginTop: 4 },
   qtyContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8 },
-  qtyBtn: { padding: 5, width: 30, alignItems: 'center' },
+  qtyBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   qtyText: { fontSize: TYPE.label, fontWeight: 'bold', paddingHorizontal: 5, color: colors.primaryText },
   upsellScroll: { flexDirection: 'row' },
   upsellCard: { width: 130, marginRight: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 10, alignItems: 'center' },

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -20,6 +20,7 @@ import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TYPE } from '../../constants/type';
+import StatusBarScrim from '../../components/StatusBarScrim';
 
 const HomeScreen = () => {
   const colors = useColors();
@@ -103,7 +104,7 @@ const HomeScreen = () => {
                             onPress={() => openImageViewer(index)}
                             activeOpacity={0.8}
                         >
-                            <Image source={{ uri: img }} style={styles.galleryImage} />
+                            <Image source={{ uri: img }} alt={`${item.title} photo`} style={styles.galleryImage} />
                         </Touchable>
                     ))}
                 </View>
@@ -183,6 +184,7 @@ const HomeScreen = () => {
           
           {/* Main Image Header */}
           <ImageBackground source={{ uri: item.image }} style={styles.detailsImage} contentFit="cover">
+            <StatusBarScrim />
             <View style={styles.detailsHeaderIcons}>
               <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.iconCircle} onPress={onBack}>
                 <Ionicons name="arrow-back" size={hp(3)} color={colors.text} />
@@ -226,7 +228,7 @@ const HomeScreen = () => {
                       style={[styles.tabItem, activeTab === tab && { borderBottomColor: colors.primaryText, borderBottomWidth: 3 }]}
                       onPress={() => setActiveTab(tab)}
                     >
-                      <Text style={[styles.tabText, activeTab === tab ? { color: colors.primaryText, fontWeight: '700' } : { color: colors.textTertiary }]}>
+                      <Text maxFontSizeMultiplier={1.3} style={[styles.tabText, activeTab === tab ? { color: colors.primaryText, fontWeight: '700' } : { color: colors.textTertiary }]}>
                           {tab}
                       </Text>
                     </Touchable>
@@ -340,7 +342,7 @@ const HomeScreen = () => {
         <View style={[styles.categoryIconContainer, isActive && { backgroundColor: colors.primary }]}>
           <FontAwesome5 name={item.icon} size={hp(2.5)} color={isActive ? colors.textInverse : colors.textSecondary} />
         </View>
-        <Text style={[styles.categoryText, isActive && { color: colors.primaryText, fontWeight: '700' }]}>{item.name}</Text>
+        <Text maxFontSizeMultiplier={1.3} style={[styles.categoryText, isActive && { color: colors.primaryText, fontWeight: '700' }]}>{item.name}</Text>
       </Touchable>
     );
   };

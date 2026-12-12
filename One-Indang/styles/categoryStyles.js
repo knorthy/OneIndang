@@ -60,7 +60,7 @@ const makeStyles = (colors) => StyleSheet.create({
 
   // DETAIL VIEW STYLES
   detailContainer: { flex: 1, backgroundColor: colors.surface },
-  imageContainer: { width: wp(100), height: hp(40) },
+  imageContainer: { width: '100%', height: hp(40) },
   mainImage: { width: '100%', height: '100%' },
   headerOverlay: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(5) },
   circleBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.overlay, justifyContent: 'center', alignItems: 'center' },
@@ -96,7 +96,7 @@ const makeStyles = (colors) => StyleSheet.create({
   
   // GALLERY
   galleryGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: hp(2) },
-  galleryImg: { width: wp(43), height: wp(43), borderRadius: 15, marginBottom: 15, backgroundColor: colors.surfaceSunken },
+  galleryImg: { width: '48%', aspectRatio: 1, borderRadius: 15, marginBottom: 15, backgroundColor: colors.surfaceSunken },
 
   // REVIEWS
   reviewItem: { marginBottom: 20, paddingBottom: 20, borderBottomWidth: 1, borderBottomColor: colors.border },

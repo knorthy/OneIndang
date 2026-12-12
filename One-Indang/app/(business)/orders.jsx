@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -43,7 +43,7 @@ export default function OrdersScreen() {
                     <Text style={styles.orderDate}>{order.date}</Text>
                 </View>
                 <View style={styles.statusBadge}>
-                    <Text style={styles.statusText}>{order.status}</Text>
+                    <Text maxFontSizeMultiplier={1.3} style={styles.statusText}>{order.status}</Text>
                 </View>
               </View>
 
