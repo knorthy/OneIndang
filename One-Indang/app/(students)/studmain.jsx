@@ -19,9 +19,12 @@ import { hp, wp } from '../../helpers/common';
 
 // Importing student data constants
 import { STUDENT_CATEGORIES, STUDENT_PROPERTIES, GALLERY_IMAGES, MOCK_REVIEWS } from '../../constants/studentData';
-import { styles, BRAND_BLUE, BRAND_RED, SCREEN_WIDTH, SCREEN_HEIGHT } from '../../styles/studmainStyles.js';
+import { styles as stylesMaker, SCREEN_WIDTH, SCREEN_HEIGHT } from '../../styles/studmainStyles.js';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 const HomeScreen = () => {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
 
   // --- STATE ---
   const [activeCategory, setActiveCategory] = useState('House');
@@ -75,15 +78,15 @@ const HomeScreen = () => {
                     {item.type !== 'Scholarship' && (
                     <View style={styles.facilitiesContainer}>
                         <View style={styles.facilityItem}>
-                            <Ionicons name="bed-outline" size={hp(3)} color="#6B7280" />
+                            <Ionicons name="bed-outline" size={hp(3)} color={colors.textSecondary} />
                             <Text style={styles.facilityText}>{item.beds || 1} Beds</Text>
                         </View>
                         <View style={styles.facilityItem}>
-                            <FontAwesome5 name="bath" size={hp(2.5)} color="#6B7280" />
+                            <FontAwesome5 name="bath" size={hp(2.5)} color={colors.textSecondary} />
                             <Text style={styles.facilityText}>{item.baths || 1} Bath</Text>
                         </View>
                         <View style={styles.facilityItem}>
-                            <MaterialIcons name="aspect-ratio" size={hp(3)} color="#6B7280" />
+                            <MaterialIcons name="aspect-ratio" size={hp(3)} color={colors.textSecondary} />
                             <Text style={styles.facilityText}>{item.sqft || 'N/A'} sqft</Text>
                         </View>
                     </View>
@@ -93,7 +96,7 @@ const HomeScreen = () => {
                     <Text style={styles.descriptionTitle}>Description</Text>
                     <Text style={styles.descriptionText}>
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                        <Text style={{ color: BRAND_BLUE, fontWeight: '700' }}> Read more</Text>
+                        <Text style={{ color: colors.primaryText, fontWeight: '700' }}> Read more</Text>
                     </Text>
 
                     {/* DYNAMIC PROVIDER / AGENT SECTION */}
@@ -104,20 +107,20 @@ const HomeScreen = () => {
                              <View style={styles.agentContainer}>
                                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: wp(3) }}>
                                      {/* Generic University/Institution Icon */}
-                                     <View style={[styles.agentImage, { backgroundColor: '#F3F4F6', justifyContent:'center', alignItems:'center' }]}>
-                                         <FontAwesome5 name="university" size={hp(2.5)} color={BRAND_BLUE} />
+                                     <View style={[styles.agentImage, { backgroundColor: colors.surfaceMuted, justifyContent:'center', alignItems:'center' }]}>
+                                         <FontAwesome5 name="university" size={hp(2.5)} color={colors.primaryText} />
                                      </View>
                                      <View>
-                                     <Text style={{ fontWeight: '700', fontSize: hp(2), color: 'black' }}>Student Affairs</Text>
-                                     <Text style={{ color: '#6B7280', fontSize: hp(1.6) }}>Gov / Agency</Text>
+                                     <Text style={{ fontWeight: '700', fontSize: hp(2), color: colors.text }}>Student Affairs</Text>
+                                     <Text style={{ color: colors.textSecondary, fontSize: hp(1.6) }}>Gov / Agency</Text>
                                      </View>
                                  </View>
                                  <View style={{ flexDirection: 'row', gap: wp(4) }}>
                                      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send email" style={styles.agentBtn}>
-                                        <Ionicons name="mail-outline" size={hp(2.5)} color="white" />
+                                        <Ionicons name="mail-outline" size={hp(2.5)} color={colors.textInverse} />
                                      </TouchableOpacity>
                                      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open website" style={styles.agentBtn}>
-                                        <Ionicons name="globe-outline" size={hp(2.5)} color="white" />
+                                        <Ionicons name="globe-outline" size={hp(2.5)} color={colors.textInverse} />
                                      </TouchableOpacity>
                                  </View>
                              </View>
@@ -133,16 +136,16 @@ const HomeScreen = () => {
                                     style={styles.agentImage}
                                     />
                                     <View>
-                                    <Text style={{ fontWeight: '700', fontSize: hp(2), color: 'black' }}>John Doe</Text>
-                                    <Text style={{ color: '#6B7280', fontSize: hp(1.6) }}>Owner</Text>
+                                    <Text style={{ fontWeight: '700', fontSize: hp(2), color: colors.text }}>John Doe</Text>
+                                    <Text style={{ color: colors.textSecondary, fontSize: hp(1.6) }}>Owner</Text>
                                     </View>
                                 </View>
                                 <View style={{ flexDirection: 'row', gap: wp(4) }}>
                                     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.agentBtn}>
-                                    <Ionicons name="chatbubble-ellipses-outline" size={hp(2.5)} color="white" />
+                                    <Ionicons name="chatbubble-ellipses-outline" size={hp(2.5)} color={colors.textInverse} />
                                     </TouchableOpacity>
                                     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Call" style={styles.agentBtn}>
-                                    <Ionicons name="call-outline" size={hp(2.5)} color="white" />
+                                    <Ionicons name="call-outline" size={hp(2.5)} color={colors.textInverse} />
                                     </TouchableOpacity>
                                 </View>
                             </View>
@@ -172,13 +175,13 @@ const HomeScreen = () => {
                             <View style={styles.reviewHeader}>
                                 <View style={{flexDirection: 'row', alignItems: 'center', gap: wp(3)}}>
                                    <View style={styles.reviewAvatar}>
-                                      <Text style={{color: 'white', fontWeight: 'bold'}}>{rev.name.charAt(0)}</Text>
+                                      <Text style={{color: colors.textInverse, fontWeight: 'bold'}}>{rev.name.charAt(0)}</Text>
                                    </View>
                                    <View>
                                       <Text style={styles.reviewName}>{rev.name}</Text>
                                       <View style={{flexDirection: 'row', gap: 2}}>
                                         {[...Array(5)].map((_, i) => (
-                                            <Ionicons key={i} name="star" size={hp(1.4)} color={i < rev.rating ? "#FFD700" : "#E5E7EB"} />
+                                            <Ionicons key={i} name="star" size={hp(1.4)} color={i < rev.rating ? colors.star : colors.textTertiary} />
                                         ))}
                                       </View>
                                    </View>
@@ -194,7 +197,7 @@ const HomeScreen = () => {
     };
 
     return (
-      <View style={{ flex: 1, backgroundColor: 'white' }}>
+      <View style={{ flex: 1, backgroundColor: colors.surface }}>
         
         {/* IMAGE MODAL */}
         <Modal 
@@ -208,7 +211,7 @@ const HomeScreen = () => {
                     style={styles.closeButton} 
                     onPress={() => setIsViewerVisible(false)}
                 >
-                    <Ionicons name="close" size={hp(4)} color="white" />
+                    <Ionicons name="close" size={hp(4)} color={colors.textInverse} />
                 </TouchableOpacity>
 
                 <FlatList 
@@ -240,11 +243,11 @@ const HomeScreen = () => {
           <ImageBackground source={{ uri: item.image }} style={styles.detailsImage} contentFit="cover">
             <View style={styles.detailsHeaderIcons}>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.iconCircle} onPress={onBack}>
-                <Ionicons name="arrow-back" size={hp(3)} color="black" />
+                <Ionicons name="arrow-back" size={hp(3)} color={colors.text} />
               </TouchableOpacity>
               <View style={{ flexDirection: 'row', gap: wp(3) }}>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.iconCircle}>
-                  <Ionicons name="share-social-outline" size={hp(3)} color="black" />
+                  <Ionicons name="share-social-outline" size={hp(3)} color={colors.text} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -255,33 +258,33 @@ const HomeScreen = () => {
               
               {/* Tag & Rating */}
               <View style={styles.flexRowBetween}>
-                 <View style={[styles.blueTag, { backgroundColor: '#EFF6FF' }]}>
-                    <Text style={{ color: BRAND_BLUE, fontWeight: '600', fontSize: hp(1.6) }}>
+                 <View style={[styles.blueTag, { backgroundColor: colors.primarySoft }]}>
+                    <Text style={{ color: colors.primaryText, fontWeight: '600', fontSize: hp(1.6) }}>
                       {item.type}
                     </Text>
                  </View>
                  {item.type !== 'Scholarship' && (
                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                      <Ionicons name="star" size={hp(2)} color="#FFD700" />
+                      <Ionicons name="star" size={hp(2)} color={colors.star} />
                       <Text style={{ fontWeight: 'bold', fontSize: hp(1.8) }}>{item.rating}</Text>
-                      <Text style={{ color: '#6B7280', fontSize: hp(1.6) }}>(365 reviews)</Text>
+                      <Text style={{ color: colors.textSecondary, fontSize: hp(1.6) }}>(365 reviews)</Text>
                    </View>
                  )}
               </View>
 
               {/* Title & Address */}
-              <Text style={[styles.detailsTitle, { color: 'black' }]}>{item.title}</Text>
-              <Text style={[styles.detailsLocation, { color: '#6B7280' }]}>{item.location}</Text>
+              <Text style={[styles.detailsTitle, { color: colors.text }]}>{item.title}</Text>
+              <Text style={[styles.detailsLocation, { color: colors.textSecondary }]}>{item.location}</Text>
 
               {/* Tabs */}
               <View style={styles.tabContainer}>
                  {tabs.map(tab => (
                     <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
                       key={tab} 
-                      style={[styles.tabItem, activeTab === tab && { borderBottomColor: BRAND_BLUE, borderBottomWidth: 3 }]}
+                      style={[styles.tabItem, activeTab === tab && { borderBottomColor: colors.primaryText, borderBottomWidth: 3 }]}
                       onPress={() => setActiveTab(tab)}
                     >
-                      <Text style={[styles.tabText, activeTab === tab ? { color: BRAND_BLUE, fontWeight: '700' } : { color: '#9CA3AF' }]}>
+                      <Text style={[styles.tabText, activeTab === tab ? { color: colors.primaryText, fontWeight: '700' } : { color: colors.textTertiary }]}>
                           {tab}
                       </Text>
                     </TouchableOpacity>
@@ -297,13 +300,13 @@ const HomeScreen = () => {
         {/* Bottom Footer - Button Changes based on Type */}
         <View style={styles.footerBar}>
            <View>
-              <Text style={{ color: '#9CA3AF', fontSize: hp(1.6), fontWeight: '500' }}>Total Price</Text>
-              <Text style={{ color: BRAND_BLUE, fontSize: hp(2.5), fontWeight: '700' }}>
+              <Text style={{ color: colors.textTertiary, fontSize: hp(1.6), fontWeight: '500' }}>Total Price</Text>
+              <Text style={{ color: colors.primaryText, fontSize: hp(2.5), fontWeight: '700' }}>
                  {item.type === 'Scholarship' ? item.price : `₱${item.price}`}
                  {item.type !== 'Scholarship' && <Text style={{ fontSize: hp(1.6), fontWeight: '400' }}> /month</Text>}
               </Text>
            </View>
-           <TouchableOpacity accessibilityRole="button" style={[styles.bookBtn, { backgroundColor: BRAND_BLUE }]}>
+           <TouchableOpacity accessibilityRole="button" style={[styles.bookBtn, { backgroundColor: colors.primary }]}>
               {/* Conditional Button Text */}
               <Text style={styles.bookBtnText}>
                   {item.type === 'Scholarship' ? 'Apply' : 'Chat'}
@@ -334,24 +337,24 @@ const HomeScreen = () => {
     >
       <View style={styles.cardImageContainer}>
         <Image source={{ uri: item.image }} style={styles.cardImage} />
-        <View style={[styles.cardTypeTag, { backgroundColor: 'rgba(0, 48, 135, 0.9)' }]}>
+        <View style={[styles.cardTypeTag, { backgroundColor: colors.primary }]}>
           <Text style={styles.cardTypeText}>{item.type}</Text>
         </View>
       </View>
       <View style={styles.cardContent}>
-        <Text style={[styles.cardTitle, { color: BRAND_BLUE }]} numberOfLines={1}>{item.title}</Text>
+        <Text style={[styles.cardTitle, { color: colors.primaryText }]} numberOfLines={1}>{item.title}</Text>
         <View style={styles.locationRow}>
-          <Ionicons name="location-sharp" size={hp(1.8)} color="#9CA3AF" />
+          <Ionicons name="location-sharp" size={hp(1.8)} color={colors.textTertiary} />
           <Text style={styles.locationText} numberOfLines={1}>{item.location}</Text>
         </View>
         <View style={styles.priceRow}>
-           <Text style={[styles.priceText, { color: BRAND_RED }]}>
+           <Text style={[styles.priceText, { color: colors.accentText }]}>
             {item.type === 'Scholarship' ? item.price : `₱${item.price}`}
             {item.type !== 'Scholarship' && <Text style={styles.priceSubText}> /mo</Text>}
            </Text>
            {item.type !== 'Scholarship' && (
              <View style={styles.ratingBadge}>
-               <Ionicons name="star" size={hp(1.6)} color="#FFD700" />
+               <Ionicons name="star" size={hp(1.6)} color={colors.star} />
                <Text style={styles.ratingText}>{item.rating}</Text>
              </View>
            )}
@@ -370,21 +373,21 @@ const HomeScreen = () => {
       <View style={styles.nearbyContent}>
          <View style={styles.tagRatingRow}>
             <View style={styles.smallTypeTag}>
-                <Text style={[styles.smallTypeText, { color: BRAND_BLUE }]}>{item.type}</Text>
+                <Text style={[styles.smallTypeText, { color: colors.primaryText }]}>{item.type}</Text>
             </View>
             {item.type !== 'Scholarship' && (
               <View style={styles.ratingBadge}>
-                 <Ionicons name="star" size={hp(1.6)} color="#FFD700" />
+                 <Ionicons name="star" size={hp(1.6)} color={colors.star} />
                  <Text style={styles.ratingText}>{item.rating}</Text>
               </View>
             )}
          </View>
-         <Text style={[styles.nearbyTitle, { color: BRAND_BLUE }]}>{item.title}</Text>
+         <Text style={[styles.nearbyTitle, { color: colors.primaryText }]}>{item.title}</Text>
          <View style={styles.locationRow}>
-            <Ionicons name="location-sharp" size={hp(1.6)} color="#9CA3AF" />
+            <Ionicons name="location-sharp" size={hp(1.6)} color={colors.textTertiary} />
             <Text style={styles.locationText}>{item.location}</Text>
          </View>
-         <Text style={[styles.priceTextSmall, { color: BRAND_RED }]}>
+         <Text style={[styles.priceTextSmall, { color: colors.accentText }]}>
             {item.type === 'Scholarship' ? item.price : `₱${item.price}`}
          </Text>
       </View>
@@ -398,10 +401,10 @@ const HomeScreen = () => {
         style={styles.categoryItem} 
         onPress={() => setActiveCategory(item.name)}
       >
-        <View style={[styles.categoryIconContainer, isActive && { backgroundColor: BRAND_BLUE }]}>
-          <FontAwesome5 name={item.icon} size={hp(2.5)} color={isActive ? 'white' : '#6B7280'} />
+        <View style={[styles.categoryIconContainer, isActive && { backgroundColor: colors.primary }]}>
+          <FontAwesome5 name={item.icon} size={hp(2.5)} color={isActive ? colors.textInverse : colors.textSecondary} />
         </View>
-        <Text style={[styles.categoryText, isActive && { color: BRAND_BLUE, fontWeight: '700' }]}>{item.name}</Text>
+        <Text style={[styles.categoryText, isActive && { color: colors.primaryText, fontWeight: '700' }]}>{item.name}</Text>
       </TouchableOpacity>
     );
   };
@@ -416,23 +419,23 @@ const HomeScreen = () => {
               <View>
                   <Text style={styles.locationLabel}>Location</Text>
                   <View style={styles.locationRowMain}>
-                      <Ionicons name="location" size={hp(2.5)} color={BRAND_RED} />
-                      <Text style={[styles.locationMainText, { color: BRAND_BLUE }]}>Indang, Cavite</Text>
+                      <Ionicons name="location" size={hp(2.5)} color={colors.accentText} />
+                      <Text style={[styles.locationMainText, { color: colors.primaryText }]}>Indang, Cavite</Text>
                   </View>
               </View>
               <View style={styles.notificationBtn}>
-                 <Ionicons name="notifications-outline" size={hp(3)} color="black" />
-                 <View style={[styles.notificationDot, { backgroundColor: BRAND_RED }]} />
+                 <Ionicons name="notifications-outline" size={hp(3)} color={colors.text} />
+                 <View style={[styles.notificationDot, { backgroundColor: colors.accent }]} />
               </View>
           </View>
 
           {/* Search */}
           <View style={styles.searchContainer}>
             <View style={styles.searchInputWrapper}>
-              <Ionicons name="search" size={hp(2.5)} color="#9CA3AF" />
+              <Ionicons name="search" size={hp(2.5)} color={colors.textTertiary} />
               <TextInput accessibilityLabel="Search" 
                 placeholder="Search" 
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textTertiary}
                 style={styles.searchInput}
                 value={searchText}
                 onChangeText={setSearchText}
@@ -449,8 +452,8 @@ const HomeScreen = () => {
 
           {/* Recommended */}
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: BRAND_BLUE }]}>Recommended {activeCategory}s</Text>
-            <TouchableOpacity accessibilityRole="button"><Text style={[styles.seeAllText, { color: BRAND_RED }]}>See all</Text></TouchableOpacity>
+            <Text style={[styles.sectionTitle, { color: colors.primaryText }]}>Recommended {activeCategory}s</Text>
+            <TouchableOpacity accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></TouchableOpacity>
           </View>
           <FlatList 
             horizontal
@@ -463,8 +466,8 @@ const HomeScreen = () => {
 
           {/* Nearby */}
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: BRAND_BLUE }]}>Nearby {activeCategory}s</Text>
-            <TouchableOpacity accessibilityRole="button"><Text style={[styles.seeAllText, { color: BRAND_RED }]}>See all</Text></TouchableOpacity>
+            <Text style={[styles.sectionTitle, { color: colors.primaryText }]}>Nearby {activeCategory}s</Text>
+            <TouchableOpacity accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></TouchableOpacity>
           </View>
           <View style={styles.nearbyList}>
             {nearbyData.map((prop) => (<View key={prop.id}>{renderNearbyCard({item: prop})}</View>))}

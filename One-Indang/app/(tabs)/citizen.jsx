@@ -11,10 +11,13 @@ import {
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import styles from '../../styles/citizenStyles';
+import stylesMaker from '../../styles/citizenStyles';
 import { CITIZEN_GUIDE_DATA } from '../../constants/citizenData';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function CitizenGuideScreen() {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const [searchQuery, setSearchQuery] = useState('');
   
   // Helper to open links
@@ -39,12 +42,12 @@ export default function CitizenGuideScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="chevron-back" size={28} color="#1a1a1a" />
+          <Ionicons name="chevron-back" size={28} color={colors.text} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Citizen Guide</Text>
         <View style={{ width: 40 }} /> 
@@ -57,17 +60,17 @@ export default function CitizenGuideScreen() {
       >
         {/* Search Bar */}
         <View style={styles.searchContainer}>
-           <Ionicons name="search" size={20} color="#999" style={styles.searchIcon} />
+           <Ionicons name="search" size={20} color={colors.textTertiary} style={styles.searchIcon} />
            <TextInput accessibilityLabel="Search agencies (e.g. Police, SSS)" 
              placeholder="Search agencies (e.g. Police, SSS)..." 
-             placeholderTextColor="#999"
+             placeholderTextColor={colors.textTertiary}
              style={styles.searchInput}
              value={searchQuery}
              onChangeText={setSearchQuery} // Updates state as you type
            />
            {searchQuery.length > 0 && (
              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
-               <Ionicons name="close-circle" size={20} color="#ccc" />
+               <Ionicons name="close-circle" size={20} color={colors.textTertiary} />
              </TouchableOpacity>
            )}
         </View>
@@ -83,7 +86,7 @@ export default function CitizenGuideScreen() {
                   {/* Card Header: Icon + Title */}
                   <View style={styles.cardHeader}>
                     <View style={styles.logoBox}>
-                      <MaterialCommunityIcons name="office-building" size={32} color="#333" />
+                      <MaterialCommunityIcons name="office-building" size={32} color={colors.text} />
                     </View>
                     <Text style={styles.cardTitle}>{item.title}</Text>
                   </View>
@@ -94,7 +97,7 @@ export default function CitizenGuideScreen() {
                     {/* Address */}
                     {item.address && (
                       <View style={styles.detailRow}>
-                        <Ionicons name="location-outline" size={18} color="#333" style={styles.detailIcon} />
+                        <Ionicons name="location-outline" size={18} color={colors.text} style={styles.detailIcon} />
                         <Text style={styles.detailText}>{item.address}</Text>
                       </View>
                     )}
@@ -102,7 +105,7 @@ export default function CitizenGuideScreen() {
                     {/* Hours */}
                     {item.hours && (
                       <View style={styles.detailRow}>
-                        <Ionicons name="time-outline" size={18} color="#333" style={styles.detailIcon} />
+                        <Ionicons name="time-outline" size={18} color={colors.text} style={styles.detailIcon} />
                         <Text style={styles.detailText}>{item.hours}</Text>
                       </View>
                     )}
@@ -110,7 +113,7 @@ export default function CitizenGuideScreen() {
                     {/* Website */}
                     {item.website ? (
                       <TouchableOpacity accessibilityRole="button" onPress={() => openLink(item.website)} style={styles.detailRow}>
-                        <MaterialCommunityIcons name="web" size={18} color="#0070bc" style={styles.detailIcon} />
+                        <MaterialCommunityIcons name="web" size={18} color={colors.info} style={styles.detailIcon} />
                         <Text style={[styles.detailText, styles.linkText]}>Visit Website</Text>
                       </TouchableOpacity>
                     ) : null}
@@ -118,7 +121,7 @@ export default function CitizenGuideScreen() {
                     {/* Phone */}
                     {item.phone && item.phone !== "N/A" && (
                       <TouchableOpacity accessibilityRole="button" onPress={() => openLink(`tel:${item.phone}`)} style={styles.detailRow}>
-                        <Ionicons name="call-outline" size={18} color="#0070bc" style={styles.detailIcon} />
+                        <Ionicons name="call-outline" size={18} color={colors.info} style={styles.detailIcon} />
                         <Text style={[styles.detailText, styles.linkText]}>{item.phone}</Text>
                       </TouchableOpacity>
                     )}
@@ -131,8 +134,8 @@ export default function CitizenGuideScreen() {
         ) : (
           /* Empty State */
           <View style={{ alignItems: 'center', marginTop: 50 }}>
-             <Ionicons name="search-outline" size={50} color="#ddd" />
-             <Text style={{ color: '#999', marginTop: 10 }}>No agencies found matching "{searchQuery}"</Text>
+             <Ionicons name="search-outline" size={50} color={colors.textTertiary} />
+             <Text style={{ color: colors.textTertiary, marginTop: 10 }}>No agencies found matching "{searchQuery}"</Text>
           </View>
         )}
 

@@ -3,11 +3,14 @@ import { View, Text, TouchableOpacity, Animated, PanResponder, Alert } from "rea
 import * as Haptics from "expo-haptics";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { wp } from "../helpers/common";
-import styles from "../styles/emergencyStyles";
+import stylesMaker from "../styles/emergencyStyles";
+import { useColors, useStyles } from '../hooks/use-colors';
 
 // Slide is the fast path; the tap button below is the fallback for screen readers,
 // switch control and anyone who can't drag, so it asks for confirmation first.
 export default function SlideToCall911({ onCall }) {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const pan = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const maxDistance = wp(68);
@@ -64,7 +67,7 @@ export default function SlideToCall911({ onCall }) {
       <View style={styles.sliderTrack}>
         <Animated.View style={[styles.sliderContent, { opacity: textOpacity }]}>
           <Text style={styles.sliderText}>Slide to Call 911</Text>
-          <Ionicons name="arrow-forward" size={wp(5)} color="#D32F2F" style={styles.arrowPos} />
+          <Ionicons name="arrow-forward" size={wp(5)} color={colors.accentText} style={styles.arrowPos} />
         </Animated.View>
 
         <Animated.View
@@ -73,7 +76,7 @@ export default function SlideToCall911({ onCall }) {
           importantForAccessibility="no-hide-descendants"
           style={[styles.sliderKnob, { transform: [{ translateX: pan }, { scale: scaleAnim }] }]}
         >
-          <Ionicons name="call" size={wp(6)} color="#FFF" />
+          <Ionicons name="call" size={wp(6)} color={colors.textInverse} />
         </Animated.View>
       </View>
 
@@ -84,7 +87,7 @@ export default function SlideToCall911({ onCall }) {
         style={{ minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: 8 }}
         onPress={confirmAndCall}
       >
-        <Text style={{ color: "#B71C1C", fontWeight: "700", fontSize: 15 }}>Or tap to call 911</Text>
+        <Text style={{ color: colors.accentText, fontWeight: "700", fontSize: 15 }}>Or tap to call 911</Text>
       </TouchableOpacity>
     </View>
   );

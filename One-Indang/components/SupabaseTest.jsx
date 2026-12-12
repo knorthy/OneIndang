@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { supabase } from '../services/supabase';
+import { useColors } from '../hooks/use-colors';
 
 export default function SupabaseTest() {
+  const colors = useColors();
   const [result, setResult] = useState('');
 
   const testConnection = async () => {
@@ -47,7 +49,7 @@ export default function SupabaseTest() {
         onPress={testConnection}
         style={{ backgroundColor: 'blue', padding: 15, borderRadius: 5, marginBottom: 20 }}
       >
-        <Text style={{ color: 'white', textAlign: 'center' }}>Test Supabase Connection</Text>
+        <Text style={{ color: colors.textInverse, textAlign: 'center' }}>Test Supabase Connection</Text>
       </TouchableOpacity>
       <Text style={{ fontSize: 12, fontFamily: 'monospace' }}>{result}</Text>
     </View>

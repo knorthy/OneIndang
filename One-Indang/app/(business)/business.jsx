@@ -17,7 +17,8 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 // --- HELPERS IMPORT ---
 import { hp, wp } from '../../helpers/common';
-import { BUSINESS_CATEGORIES, POPULAR_BUSINESSES, BUSINESS_SETUP_STAGES } from '../../constants/businessData'; 
+import { BUSINESS_CATEGORIES, POPULAR_BUSINESSES, BUSINESS_SETUP_STAGES } from '../../constants/businessData';
+import { useColors, useStyles } from '../../hooks/use-colors'; 
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -25,17 +26,13 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 
 const { width } = Dimensions.get('window');
 
-// --- THEME COLORS ---
-const THEME_BLUE = '#003087'; 
-const BABY_BLUE_OPACITY = 'rgba(224, 242, 254, 0.4)'; 
-const HEART_RED = '#EF4444';
-const SUCCESS_GREEN = '#22C55E';
-const TEXT_GRAY = '#6B7280';
 
 // --- DATA ---
 
 
 const BusinessListScreen = () => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const router = useRouter(); 
   const [favorites, setFavorites] = useState([]); 
   const [showAll, setShowAll] = useState(false);
@@ -100,7 +97,7 @@ const BusinessListScreen = () => {
               <Text style={styles.sectionLabel}>POPULAR BUSINESSES</Text>
               <TouchableOpacity accessibilityRole="button" onPress={toggleShowAll} style={styles.toggleBtn}>
                 <Text style={styles.moreText}>{showAll ? 'Show Less' : 'Show All'}</Text>
-                <Ionicons name={showAll ? "chevron-up" : "chevron-forward"} size={16} color={THEME_BLUE} />
+                <Ionicons name={showAll ? "chevron-up" : "chevron-forward"} size={16} color={colors.primaryText} />
               </TouchableOpacity>
             </View>
 
@@ -128,7 +125,7 @@ const BusinessListScreen = () => {
           {favorites.length > 0 && (
             <View style={styles.sectionContainer}>
               <View style={styles.sectionHeaderRow}>
-                <Text style={[styles.sectionLabel, { color: THEME_BLUE }]}>SAVED PLACES</Text>
+                <Text style={[styles.sectionLabel, { color: colors.primaryText }]}>SAVED PLACES</Text>
               </View>
               <View style={styles.favListContainer}>
                 {favorites.map((fav) => (
@@ -143,7 +140,7 @@ const BusinessListScreen = () => {
                         <Text style={styles.favListSub}>{fav.category}</Text>
                     </View>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove from saved places" style={styles.removeBtn} onPress={() => toggleFavorite(fav)}>
-                        <Ionicons name="trash-outline" size={18} color="white" />
+                        <Ionicons name="trash-outline" size={18} color={colors.textInverse} />
                     </TouchableOpacity>
                   </TouchableOpacity>
                 ))}
@@ -195,18 +192,21 @@ const BusinessListScreen = () => {
 
 // --- SUB-COMPONENTS ---
 
-const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical }) => (
+const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical }) => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
+  return (
   <TouchableOpacity accessibilityRole="button" 
     style={[styles.popularCard, isVertical && styles.verticalCard]} 
     onPress={onPress}
   >
     <View style={styles.imageContainer}>
       <Image source={{ uri: item.image }} style={[styles.popularImage, isVertical && styles.verticalImage]} />
-      <View style={[styles.statusBadge, { backgroundColor: item.isOpen ? SUCCESS_GREEN : HEART_RED }]}>
+      <View style={[styles.statusBadge, { backgroundColor: item.isOpen ? colors.successFill : colors.accent }]}>
           <Text style={styles.statusText}>{item.isOpen ? 'OPEN' : 'CLOSED'}</Text>
       </View>
       <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.heartBtn} onPress={() => toggleFavorite(item)}>
-        <Ionicons name={isLiked ? "heart" : "heart-outline"} size={22} color={isLiked ? HEART_RED : "#333"} />
+        <Ionicons name={isLiked ? "heart" : "heart-outline"} size={22} color={isLiked ? colors.accentText : colors.text} />
       </TouchableOpacity>
     </View>
     <View style={styles.popularInfo}>
@@ -214,18 +214,22 @@ const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical 
       <Text style={styles.popularSubtext}>{item.category} • {item.address}</Text>
     </View>
   </TouchableOpacity>
-));
+);
+});
 
-const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => (
+const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
+  return (
   <SafeAreaView style={styles.container} edges={['top']}>
     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
       <View style={styles.detailsHeader}>
         <Image source={{ uri: item.image }} style={styles.detailsMainImg} />
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backCircle} onPress={onBack}>
-          <Ionicons name="arrow-back" size={24} color="#333" />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </TouchableOpacity>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.detailsHeart} onPress={() => toggleFavorite(item)}>
-          <Ionicons name={isLiked ? "heart" : "heart-outline"} size={24} color={isLiked ? HEART_RED : "#333"} />
+          <Ionicons name={isLiked ? "heart" : "heart-outline"} size={24} color={isLiked ? colors.accentText : colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -233,7 +237,7 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => (
         <View style={styles.titleRow}>
           <Text style={styles.catBadge}>{item.category}</Text>
           <View style={styles.row}>
-            <Ionicons name="star" size={16} color="#FBBF24" />
+            <Ionicons name="star" size={16} color={colors.star} />
             <Text style={styles.ratingText}>4.5 (385 reviews)</Text>
           </View>
         </View>
@@ -248,7 +252,7 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => (
 
         <Text style={styles.sectionTitle}>Description</Text>
         <Text style={styles.descText}>
-          Discover this beautiful {item.category} in the heart of Indang. Perfect for those looking for quality, comfort, and a great location. <Text style={{color: THEME_BLUE, fontWeight: 'bold'}}>Read more</Text>
+          Discover this beautiful {item.category} in the heart of Indang. Perfect for those looking for quality, comfort, and a great location. <Text style={{color: colors.primaryText, fontWeight: 'bold'}}>Read more</Text>
         </Text>
       </View>
     </ScrollView>
@@ -264,89 +268,94 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => (
     </View>
   </SafeAreaView>
 );
+};
 
-const Feature = ({ icon, label }) => (
+const Feature = ({ icon, label }) => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
+  return (
   <View style={styles.featureItem}>
-    <MaterialCommunityIcons name={icon} size={22} color={THEME_BLUE} />
+    <MaterialCommunityIcons name={icon} size={22} color={colors.primaryText} />
     <Text style={styles.featureText}>{label}</Text>
   </View>
 );
+};
 
 // --- STYLES ---
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+const makeStyles = (colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surface },
   headerBox: { padding: wp(6), alignItems: 'center' },
-  title: { fontSize: wp(7), fontWeight: '900', color: THEME_BLUE },
+  title: { fontSize: wp(7), fontWeight: '900', color: colors.primaryText },
   sectionContainer: { marginTop: hp(3) },
   sectionHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(5), marginBottom: hp(2) },
-  sectionLabel: { fontSize: wp(3.5), fontWeight: '800', color: '#9E9E9E', letterSpacing: 1 },
+  sectionLabel: { fontSize: wp(3.5), fontWeight: '800', color: colors.textTertiary, letterSpacing: 1 },
   gridContainer: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: wp(5) },
   catItem: { alignItems: 'center', width: wp(22), marginBottom: hp(2) }, 
-  catCircle: { width: wp(16), height: wp(16), borderRadius: wp(8), backgroundColor: 'rgba(224, 242, 254, 0.7)', justifyContent: 'center', alignItems: 'center' },
+  catCircle: { width: wp(16), height: wp(16), borderRadius: wp(8), backgroundColor: colors.primarySoft, justifyContent: 'center', alignItems: 'center' },
   catImage: { width: wp(9), height: wp(9) },
-  catName: { marginTop: hp(0.8), fontSize: wp(2.6), fontWeight: '600', color: '#333', textAlign: 'center' },
+  catName: { marginTop: hp(0.8), fontSize: wp(2.6), fontWeight: '600', color: colors.text, textAlign: 'center' },
   
-  popularCard: { width: width * 0.82, marginRight: wp(4), borderRadius: wp(6), backgroundColor: '#fff', elevation: 4, overflow: 'hidden' },
+  popularCard: { width: width * 0.82, marginRight: wp(4), borderRadius: wp(6), backgroundColor: colors.surface, elevation: 4, overflow: 'hidden' },
   verticalCard: { width: '100%', marginBottom: hp(2), marginRight: 0 },
   popularImage: { width: '100%', height: hp(22) },
   verticalImage: { height: hp(18) },
   statusBadge: { position: 'absolute', top: 12, left: 12, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
-  statusText: { color: '#FFF', fontSize: wp(2.5), fontWeight: '900' },
+  statusText: { color: colors.textInverse, fontSize: wp(2.5), fontWeight: '900' },
   popularInfo: { padding: wp(4) },
   popularName: { fontSize: wp(4), fontWeight: 'bold' },
-  popularSubtext: { fontSize: wp(3), color: '#666' },
+  popularSubtext: { fontSize: wp(3), color: colors.textSecondary },
   imageContainer: { position: 'relative' },
-  heartBtn: { position: 'absolute', top: 12, right: 12, backgroundColor: 'rgba(255,255,255,0.9)', padding: 8, borderRadius: 20 },
+  heartBtn: { position: 'absolute', top: 12, right: 12, backgroundColor: colors.overlay, padding: 8, borderRadius: 20 },
 
   // SAVED LIST
   favListContainer: { paddingHorizontal: wp(5) },
-  favListItem: { flexDirection: 'row', backgroundColor: BABY_BLUE_OPACITY, borderRadius: 18, padding: 12, marginBottom: 12, alignItems: 'center', borderWidth: 1, borderColor: 'rgba(0, 48, 135, 0.05)' },
+  favListItem: { flexDirection: 'row', backgroundColor: colors.primarySoft, borderRadius: 18, padding: 12, marginBottom: 12, alignItems: 'center', borderWidth: 1, borderColor: colors.border },
   favListImage: { width: wp(12), height: wp(12), borderRadius: 10 },
   favListInfo: { flex: 1, marginLeft: 15 },
   favListTitle: { fontSize: wp(3.5), fontWeight: 'bold' },
-  favListSub: { fontSize: wp(2.8), color: '#555' },
-  removeBtn: { backgroundColor: THEME_BLUE, padding: 8, borderRadius: 10 },
+  favListSub: { fontSize: wp(2.8), color: colors.textSecondary },
+  removeBtn: { backgroundColor: colors.primary, padding: 8, borderRadius: 10 },
 
   // TIMELINE
   timelineWrapper: { position: 'relative', width: '100%', paddingVertical: hp(2) },
-  centeredLine: { position: 'absolute', left: '50%', top: 0, bottom: 0, width: 2, backgroundColor: THEME_BLUE, opacity: 0.15, marginLeft: -1, zIndex: 1 },
+  centeredLine: { position: 'absolute', left: '50%', top: 0, bottom: 0, width: 2, backgroundColor: colors.primary, opacity: 0.15, marginLeft: -1, zIndex: 1 },
   stepRow: { flexDirection: 'row', width: '100%', alignItems: 'center', marginBottom: hp(8) },
   sideColumn: { flex: 1, paddingHorizontal: wp(4) },
   middlePoint: { width: wp(12), alignItems: 'center', justifyContent: 'center', zIndex: 10 },
-  numberCircle: { width: wp(9), height: wp(9), borderRadius: wp(4.5), backgroundColor: THEME_BLUE, justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: '#FFF', elevation: 3 },
-  numberText: { color: '#FFF', fontWeight: 'bold', fontSize: wp(3.5) },
+  numberCircle: { width: wp(9), height: wp(9), borderRadius: wp(4.5), backgroundColor: colors.primary, justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: colors.surface, elevation: 3 },
+  numberText: { color: colors.textInverse, fontWeight: 'bold', fontSize: wp(3.5) },
   textBlock: { width: '100%' },
-  stageTitle: { fontSize: wp(2.8), fontWeight: '800', color: THEME_BLUE, marginBottom: 4 },
-  descriptionText: { fontSize: wp(2.4), color: '#666', lineHeight: wp(3.4) },
+  stageTitle: { fontSize: wp(2.8), fontWeight: '800', color: colors.primaryText, marginBottom: 4 },
+  descriptionText: { fontSize: wp(2.4), color: colors.textSecondary, lineHeight: wp(3.4) },
 
   // DETAILS VIEW STYLES
   detailsHeader: { height: hp(40), width: '100%' },
   detailsMainImg: { width: '100%', height: '100%', borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
-  backCircle: { position: 'absolute', top: 20, left: 20, backgroundColor: 'white', padding: 10, borderRadius: 25, elevation: 2 },
-  detailsHeart: { position: 'absolute', top: 20, right: 20, backgroundColor: 'white', padding: 10, borderRadius: 25, elevation: 2 },
+  backCircle: { position: 'absolute', top: 20, left: 20, backgroundColor: colors.surface, padding: 10, borderRadius: 25, elevation: 2 },
+  detailsHeart: { position: 'absolute', top: 20, right: 20, backgroundColor: colors.surface, padding: 10, borderRadius: 25, elevation: 2 },
   detailsContent: { padding: wp(6) },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  catBadge: { color: THEME_BLUE, fontWeight: 'bold', fontSize: 16 },
-  ratingText: { marginLeft: 5, color: TEXT_GRAY, fontSize: 13 },
+  catBadge: { color: colors.primaryText, fontWeight: 'bold', fontSize: 16 },
+  ratingText: { marginLeft: 5, color: colors.textSecondary, fontSize: 13 },
   detailsTitle: { fontSize: 24, fontWeight: 'bold', marginTop: 10 },
-  detailsAddress: { color: TEXT_GRAY, marginTop: 4, fontSize: 14 },
+  detailsAddress: { color: colors.textSecondary, marginTop: 4, fontSize: 14 },
   featuresRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 },
   featureItem: { flexDirection: 'row', alignItems: 'center' },
-  featureText: { marginLeft: 6, color: TEXT_GRAY, fontWeight: '500' },
+  featureText: { marginLeft: 6, color: colors.textSecondary, fontWeight: '500' },
   sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: 25 },
-  descText: { color: TEXT_GRAY, lineHeight: 22, marginTop: 10 },
+  descText: { color: colors.textSecondary, lineHeight: 22, marginTop: 10 },
   footer: { 
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', 
-    padding: wp(6), borderTopWidth: 1, borderColor: '#EEE', backgroundColor: 'white' 
+    padding: wp(6), borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface 
   },
-  priceLabel: { color: TEXT_GRAY, fontSize: 13 },
-  priceValue: { fontSize: 20, fontWeight: 'bold', color: THEME_BLUE },
-  pricePeriod: { fontSize: 14, fontWeight: 'normal', color: TEXT_GRAY },
-  bookBtn: { backgroundColor: '#3B82F6', paddingVertical: 15, paddingHorizontal: 35, borderRadius: 15 },
-  bookBtnText: { color: 'white', fontWeight: 'bold', fontSize: 16 },
+  priceLabel: { color: colors.textSecondary, fontSize: 13 },
+  priceValue: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
+  pricePeriod: { fontSize: 14, fontWeight: 'normal', color: colors.textSecondary },
+  bookBtn: { backgroundColor: colors.info, paddingVertical: 15, paddingHorizontal: 35, borderRadius: 15 },
+  bookBtnText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
   
   row: { flexDirection: 'row', alignItems: 'center' },
-  moreText: { fontSize: wp(3.5), fontWeight: 'bold', color: THEME_BLUE, marginRight: 4 },
+  moreText: { fontSize: wp(3.5), fontWeight: 'bold', color: colors.primaryText, marginRight: 4 },
   toggleBtn: { flexDirection: 'row', alignItems: 'center' },
 });
 

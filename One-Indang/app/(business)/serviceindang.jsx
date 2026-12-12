@@ -22,7 +22,7 @@ const { width: deviceWidth, height: deviceHeight } = Dimensions.get("window");
 const hp = (p) => (p * deviceHeight) / 100;
 const wp = (p) => (p * deviceWidth) / 100;
 
-import { COLORS } from '../../constants/theme';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 // --- DATA ---
 const BASE_DATA = [
@@ -56,6 +56,8 @@ const REVIEWS_DATA = [
 ];
 
 export default function ServicesScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const router = useRouter();
   const [selectedItem, setSelectedItem] = useState(null); 
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,15 +104,15 @@ export default function ServicesScreen() {
     <View style={{ marginTop: hp(2) }}>
       <View style={styles.amenitiesRow}>
         <View style={styles.amenity}>
-          <Ionicons name="time-outline" size={22} color={COLORS.secondary} />
+          <Ionicons name="time-outline" size={22} color={colors.accentText} />
           <Text style={styles.amenityText}>{selectedItem?.time}</Text>
         </View>
         <View style={styles.amenity}>
-          <MaterialCommunityIcons name="shield-check-outline" size={22} color={COLORS.secondary} />
+          <MaterialCommunityIcons name="shield-check-outline" size={22} color={colors.accentText} />
           <Text style={styles.amenityText}>Verified</Text>
         </View>
         <View style={styles.amenity}>
-          <MaterialCommunityIcons name="account-group-outline" size={22} color={COLORS.secondary} />
+          <MaterialCommunityIcons name="account-group-outline" size={22} color={colors.accentText} />
           <Text style={styles.amenityText}>{selectedItem?.staff}</Text>
         </View>
       </View>
@@ -131,7 +133,7 @@ export default function ServicesScreen() {
         </View>
         <View style={styles.agentActions}>
           <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${selectedItem?.name}`} style={styles.agentActionBtn} onPress={() => handleCall(selectedItem?.phone)}>
-            <Ionicons name="call-outline" size={20} color={COLORS.secondary} />
+            <Ionicons name="call-outline" size={20} color={colors.accentText} />
           </TouchableOpacity>
         </View>
       </View>
@@ -154,14 +156,14 @@ export default function ServicesScreen() {
         <View key={review.id} style={styles.reviewItem}>
           <View style={styles.reviewHeader}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-               <View style={styles.reviewAvatar}><Text style={{color: COLORS.primary, fontWeight: 'bold'}}>{review.user[0]}</Text></View>
+               <View style={styles.reviewAvatar}><Text style={{color: colors.primaryText, fontWeight: 'bold'}}>{review.user[0]}</Text></View>
                <Text style={styles.reviewUser}>{review.user}</Text>
             </View>
             <Text style={styles.reviewDate}>{review.date}</Text>
           </View>
           <View style={{ flexDirection: 'row', marginBottom: 5, paddingLeft: 52 }}>
             {[1,2,3,4,5].map(s => (
-              <Ionicons key={s} name="star" size={14} color={s <= review.rating ? "#FFB800" : "#DDD"} />
+              <Ionicons key={s} name="star" size={14} color={s <= review.rating ? colors.star : colors.textTertiary} />
             ))}
           </View>
           <Text style={styles.reviewComment}>{review.comment}</Text>
@@ -182,14 +184,14 @@ export default function ServicesScreen() {
             <Image source={{ uri: selectedItem?.image }} style={styles.mainImage} />
             <SafeAreaView style={styles.headerOverlay} edges={['top']}>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={() => setSelectedItem(null)}>
-                <Ionicons name="arrow-back" size={20} color={COLORS.text} />
+                <Ionicons name="arrow-back" size={20} color={colors.primaryText} />
               </TouchableOpacity>
               <View style={{ flexDirection: 'row' }}>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={[styles.circleBtn, { marginRight: 10 }]} onPress={() => handleShare(selectedItem)}>
-                  <Ionicons name="share-social-outline" size={20} color={COLORS.text} />
+                  <Ionicons name="share-social-outline" size={20} color={colors.primaryText} />
                 </TouchableOpacity>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.circleBtn}>
-                  <Ionicons name="heart-outline" size={20} color={COLORS.secondary} />
+                  <Ionicons name="heart-outline" size={20} color={colors.accentText} />
                 </TouchableOpacity>
               </View>
             </SafeAreaView>
@@ -199,7 +201,7 @@ export default function ServicesScreen() {
             <View style={styles.rowBetween}>
               <View style={styles.typeBadge}><Text style={styles.typeText}>{selectedItem?.category}</Text></View>
               <View style={styles.ratingRow}>
-                <Ionicons name="star" size={16} color="#FFB800" />
+                <Ionicons name="star" size={16} color={colors.star} />
                 <Text style={styles.ratingText}> {selectedItem?.rating} (Rating)</Text>
               </View>
             </View>
@@ -234,7 +236,7 @@ export default function ServicesScreen() {
             <Text style={styles.priceText}>₱{selectedItem?.price} <Text style={styles.perMonth}>/fee</Text></Text>
           </View>
           <TouchableOpacity accessibilityRole="button" 
-            style={[styles.bookBtn, {backgroundColor: COLORS.secondary}]}
+            style={[styles.bookBtn, {backgroundColor: colors.accent}]}
             onPress={handleBook}
           >
             <Text style={styles.bookBtnText}>Book Service</Text>
@@ -269,7 +271,7 @@ export default function ServicesScreen() {
         {/* Index 0: Header (Scrolls Away) */}
         <View style={styles.headerBox}>
           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+            <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Services</Text>
         </View>
@@ -281,11 +283,11 @@ export default function ServicesScreen() {
               <TextInput accessibilityLabel="Search for a service" 
                 placeholder="Search for a service..." 
                 style={styles.searchInput}
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textTertiary}
                 value={searchQuery}
                 onChangeText={setSearchQuery}
               />
-              <Ionicons name="search-outline" size={20} color={COLORS.text} />
+              <Ionicons name="search-outline" size={20} color={colors.primaryText} />
             </View>
           </View>
 
@@ -312,7 +314,7 @@ export default function ServicesScreen() {
                 <Image source={{ uri: item.image }} style={styles.bizImage} />
                 {item.verified && (
                   <View style={styles.checkBadge}>
-                    <Ionicons name="shield-checkmark" size={14} color={COLORS.secondary} />
+                    <Ionicons name="shield-checkmark" size={14} color={colors.accentText} />
                   </View>
                 )}
               </View>
@@ -326,12 +328,12 @@ export default function ServicesScreen() {
                 </View>
                 <Text style={styles.bizSub} numberOfLines={1}>{item.sub}</Text>
                 <View style={styles.locationRow}>
-                  <Ionicons name="location-sharp" size={14} color="#888" />
+                  <Ionicons name="location-sharp" size={14} color={colors.textTertiary} />
                   <Text style={styles.locationText} numberOfLines={1}>{item.location}</Text>
                 </View>
                 <View style={styles.metaRow}>
                   <Text style={styles.ratingTextSmall}>{item.rating} ★  •  {item.distance}</Text>
-                  <Ionicons name="heart-outline" size={22} color={COLORS.secondary} />
+                  <Ionicons name="heart-outline" size={22} color={colors.accentText} />
                 </View>
               </View>
             </TouchableOpacity>
@@ -345,9 +347,9 @@ export default function ServicesScreen() {
   return selectedItem ? renderDetails() : renderList();
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   // CONTAINER
-  container: { flex: 1, backgroundColor: '#FFF' },
+  container: { flex: 1, backgroundColor: colors.surface },
   
   // HEADER
   headerBox: { 
@@ -356,110 +358,110 @@ const styles = StyleSheet.create({
     paddingHorizontal: wp(4), 
     paddingTop: hp(1), 
     paddingBottom: hp(1),
-    backgroundColor: '#FFF'
+    backgroundColor: colors.surface
   },
-  headerTitle: { fontSize: wp(6), fontWeight: 'bold', marginLeft: wp(2), color: COLORS.text },
+  headerTitle: { fontSize: wp(6), fontWeight: 'bold', marginLeft: wp(2), color: colors.primaryText },
   backBtn: { padding: 4 },
 
   // STICKY CONTAINER
   stickyContainer: {
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     paddingBottom: hp(1),
     paddingTop: hp(1),
     elevation: 4, 
-    shadowColor: '#000', 
+    shadowColor: colors.shadow, 
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
     zIndex: 10,
   },
   searchContainer: { paddingHorizontal: wp(4), marginBottom: hp(1.5) },
-  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F9F9F9', borderRadius: 25, paddingHorizontal: 15, height: 45, borderWidth: 1, borderColor: '#EEE' },
-  searchInput: { flex: 1, fontSize: wp(3.8), color: '#333' },
+  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceMuted, borderRadius: 25, paddingHorizontal: 15, height: 45, borderWidth: 1, borderColor: colors.border },
+  searchInput: { flex: 1, fontSize: wp(3.8), color: colors.text },
   
   filterRowContainer: { marginBottom: 5 },
   filterScroll: { paddingHorizontal: wp(4) },
-  filterPill: { paddingHorizontal: 18, paddingVertical: 8, borderRadius: 20, backgroundColor: '#FFF', marginRight: 10, borderWidth: 1, borderColor: '#DDD' },
-  activePill: { backgroundColor: COLORS.secondary, borderColor: COLORS.secondary },
-  filterText: { color: COLORS.textGray, fontWeight: '600', fontSize: wp(3.5) },
-  activeFilterText: { color: '#FFF' },
+  filterPill: { paddingHorizontal: 18, paddingVertical: 8, borderRadius: 20, backgroundColor: colors.surface, marginRight: 10, borderWidth: 1, borderColor: colors.border },
+  activePill: { backgroundColor: colors.accent, borderColor: colors.accent },
+  filterText: { color: colors.textSecondary, fontWeight: '600', fontSize: wp(3.5) },
+  activeFilterText: { color: colors.textInverse },
 
   // LIST CONTENT
   listContent: { paddingHorizontal: wp(4), marginTop: hp(1) },
   itemContainer: { flexDirection: 'row', marginBottom: hp(2.5), alignItems: 'center' },
   imageWrapper: { position: 'relative' },
-  bizImage: { width: wp(32), height: wp(28), borderRadius: 16, backgroundColor: '#EEE' },
-  checkBadge: { position: 'absolute', bottom: -5, right: -5, backgroundColor: '#FFF', borderRadius: 12, padding: 4, elevation: 2 },
+  bizImage: { width: wp(32), height: wp(28), borderRadius: 16, backgroundColor: colors.surfaceSunken },
+  checkBadge: { position: 'absolute', bottom: -5, right: -5, backgroundColor: colors.surface, borderRadius: 12, padding: 4, elevation: 2 },
   infoWrapper: { flex: 1, marginLeft: wp(4), justifyContent: 'center' },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  bizName: { fontSize: wp(4.1), fontWeight: 'bold', color: '#111', flex: 1, marginRight: 8 },
-  labelBadge: { backgroundColor: COLORS.lightRedBg, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-  labelText: { color: COLORS.secondary, fontSize: wp(2.4), fontWeight: 'bold', textTransform: 'uppercase' },
-  bizSub: { fontSize: wp(3.3), color: COLORS.textGray, marginTop: 2 },
+  bizName: { fontSize: wp(4.1), fontWeight: 'bold', color: colors.text, flex: 1, marginRight: 8 },
+  labelBadge: { backgroundColor: colors.accentSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
+  labelText: { color: colors.accentText, fontSize: wp(2.4), fontWeight: 'bold', textTransform: 'uppercase' },
+  bizSub: { fontSize: wp(3.3), color: colors.textSecondary, marginTop: 2 },
   locationRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
-  locationText: { fontSize: wp(3), color: COLORS.textGray, marginLeft: 2 },
+  locationText: { fontSize: wp(3), color: colors.textSecondary, marginLeft: 2 },
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
-  ratingTextSmall: { fontSize: wp(3.5), color: COLORS.textGray, fontWeight: '600' },
+  ratingTextSmall: { fontSize: wp(3.5), color: colors.textSecondary, fontWeight: '600' },
 
   // DETAIL VIEW STYLES
-  detailContainer: { flex: 1, backgroundColor: '#FFF' },
+  detailContainer: { flex: 1, backgroundColor: colors.surface },
   imageContainer: { width: wp(100), height: hp(40) },
   mainImage: { width: '100%', height: '100%' },
   headerOverlay: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(5) },
-  circleBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.9)', justifyContent: 'center', alignItems: 'center' },
+  circleBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.overlay, justifyContent: 'center', alignItems: 'center' },
   contentPadding: { paddingHorizontal: wp(5), paddingTop: hp(2) },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  typeBadge: { backgroundColor: COLORS.lightRedBg, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 },
-  typeText: { color: COLORS.secondary, fontWeight: '600' },
+  typeBadge: { backgroundColor: colors.accentSoft, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 },
+  typeText: { color: colors.accentText, fontWeight: '600' },
   ratingRow: { flexDirection: 'row', alignItems: 'center' },
-  ratingText: { color: COLORS.textGray, fontSize: 13 },
+  ratingText: { color: colors.textSecondary, fontSize: 13 },
   title: { fontSize: 24, fontWeight: 'bold', marginTop: 10 },
-  address: { color: COLORS.textGray },
+  address: { color: colors.textSecondary },
   
   // TABS
-  tabContainer: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#EEE', marginTop: hp(2) },
+  tabContainer: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border, marginTop: hp(2) },
   tabItem: { paddingVertical: 12, marginRight: wp(8) },
-  activeTabItem: { borderBottomWidth: 3, borderBottomColor: COLORS.secondary },
-  tabText: { color: COLORS.textGray, fontSize: 16, fontWeight: '600' },
-  activeTabText: { color: COLORS.secondary },
+  activeTabItem: { borderBottomWidth: 3, borderBottomColor: colors.accent },
+  tabText: { color: colors.textSecondary, fontSize: 16, fontWeight: '600' },
+  activeTabText: { color: colors.accentText },
 
   // AMENITIES
   amenitiesRow: { flexDirection: 'row', marginTop: hp(2), justifyContent: 'space-between' },
   amenity: { flexDirection: 'row', alignItems: 'center' },
-  amenityText: { marginLeft: 6, fontWeight: '500', color: COLORS.text },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: hp(3), color: COLORS.text },
-  description: { color: COLORS.textGray, lineHeight: 22 },
-  readMore: { color: COLORS.secondary, fontWeight: '600' },
+  amenityText: { marginLeft: 6, fontWeight: '500', color: colors.primaryText },
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: hp(3), color: colors.primaryText },
+  description: { color: colors.textSecondary, lineHeight: 22 },
+  readMore: { color: colors.accentText, fontWeight: '600' },
   agentRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
   agentAvatar: { width: 50, height: 50, borderRadius: 25 },
-  agentName: { fontWeight: 'bold', fontSize: 16, color: COLORS.text },
-  agentTitle: { color: COLORS.textGray },
+  agentName: { fontWeight: 'bold', fontSize: 16, color: colors.primaryText },
+  agentTitle: { color: colors.textSecondary },
   agentActions: { flexDirection: 'row' },
-  agentActionBtn: { width: 40, height: 40, borderRadius: 10, backgroundColor: COLORS.lightRedBg, justifyContent: 'center', alignItems: 'center', marginLeft: 10 },
+  agentActionBtn: { width: 40, height: 40, borderRadius: 10, backgroundColor: colors.accentSoft, justifyContent: 'center', alignItems: 'center', marginLeft: 10 },
   
   // GALLERY
   galleryGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: hp(2) },
-  galleryImg: { width: wp(43), height: wp(43), borderRadius: 15, marginBottom: 15, backgroundColor: '#EEE' },
+  galleryImg: { width: wp(43), height: wp(43), borderRadius: 15, marginBottom: 15, backgroundColor: colors.surfaceSunken },
 
   // REVIEWS
-  reviewItem: { marginBottom: 20, paddingBottom: 20, borderBottomWidth: 1, borderBottomColor: '#F5F5F5' },
+  reviewItem: { marginBottom: 20, paddingBottom: 20, borderBottomWidth: 1, borderBottomColor: colors.border },
   reviewHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  reviewAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.lightBlueBg, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
-  reviewUser: { fontWeight: 'bold', fontSize: 15, color: '#333' },
-  reviewDate: { color: '#999', fontSize: 12 },
-  reviewComment: { color: '#555', lineHeight: 20, paddingLeft: 52 },
+  reviewAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primarySoft, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
+  reviewUser: { fontWeight: 'bold', fontSize: 15, color: colors.text },
+  reviewDate: { color: colors.textTertiary, fontSize: 12 },
+  reviewComment: { color: colors.textSecondary, lineHeight: 20, paddingLeft: 52 },
 
   // FOOTER
   footer: { 
-    position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#FFF', 
+    position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.surface, 
     paddingHorizontal: wp(5), paddingBottom: hp(4), paddingTop: 15, 
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', 
     borderTopLeftRadius: 30, borderTopRightRadius: 30, elevation: 20,
-    shadowColor: '#000', shadowOffset: { width: 0, height: -10 }, shadowOpacity: 0.1, shadowRadius: 10,
+    shadowColor: colors.shadow, shadowOffset: { width: 0, height: -10 }, shadowOpacity: 0.1, shadowRadius: 10,
   },
-  footerLabel: { color: COLORS.textGray },
-  priceText: { fontSize: 20, fontWeight: 'bold', color: COLORS.secondary },
-  perMonth: { fontSize: 14, fontWeight: 'normal', color: COLORS.textGray },
+  footerLabel: { color: colors.textSecondary },
+  priceText: { fontSize: 20, fontWeight: 'bold', color: colors.accentText },
+  perMonth: { fontSize: 14, fontWeight: 'normal', color: colors.textSecondary },
   bookBtn: { paddingHorizontal: wp(10), paddingVertical: hp(2), borderRadius: 15 },
-  bookBtnText: { color: '#FFF', fontWeight: 'bold' }
+  bookBtnText: { color: colors.textInverse, fontWeight: 'bold' }
 });

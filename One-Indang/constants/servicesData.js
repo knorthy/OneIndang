@@ -1,18 +1,17 @@
-import { COLORS } from './theme';
 
 export const E_SERVICES = [
-  { id: 1, title: 'Business Permit', icon: 'briefcase-outline', color: COLORS.secondary },
-  { id: 2, title: 'Real Property Tax', icon: 'home-city-outline', color: COLORS.primary },
-  { id: 3, title: 'Local Civil Registry', icon: 'file-document-outline', color: COLORS.secondary },
+  { id: 1, title: 'Business Permit', icon: 'briefcase-outline', tone: 'accent' },
+  { id: 2, title: 'Real Property Tax', icon: 'home-city-outline', tone: 'primary' },
+  { id: 3, title: 'Local Civil Registry', icon: 'file-document-outline', tone: 'accent' },
 ];
 
 export const FEATURED_SERVICES = [
-  { id: 'livelihood', title: 'Livelihood Training & Loan Assistance', icon: 'toolbox', library: 'MaterialCommunityIcons', color: COLORS.secondary },
-  { id: 'medical_cert', title: 'Medical Certificate', icon: 'stethoscope', library: 'MaterialCommunityIcons', color: COLORS.primary },
-  { id: 'solo_parent', title: 'Solo Parent ID', icon: 'card-account-details-outline', library: 'MaterialCommunityIcons', color: COLORS.secondary },
-  { id: 'hiking', title: 'River Resort & Eco-Tourism', icon: 'landscape', library: 'MaterialIcons', color: COLORS.primary },
-  { id: 'senior', title: 'Senior Citizen ID', icon: 'account-tie', library: 'MaterialCommunityIcons', color: COLORS.secondary },
-  { id: 'summer_job', title: 'Summer Employment', icon: 'school', library: 'MaterialCommunityIcons', color: COLORS.primary },
+  { id: 'livelihood', title: 'Livelihood Training & Loan Assistance', icon: 'toolbox', library: 'MaterialCommunityIcons', tone: 'accent' },
+  { id: 'medical_cert', title: 'Medical Certificate', icon: 'stethoscope', library: 'MaterialCommunityIcons', tone: 'primary' },
+  { id: 'solo_parent', title: 'Solo Parent ID', icon: 'card-account-details-outline', library: 'MaterialCommunityIcons', tone: 'accent' },
+  { id: 'hiking', title: 'River Resort & Eco-Tourism', icon: 'landscape', library: 'MaterialIcons', tone: 'primary' },
+  { id: 'senior', title: 'Senior Citizen ID', icon: 'account-tie', library: 'MaterialCommunityIcons', tone: 'accent' },
+  { id: 'summer_job', title: 'Summer Employment', icon: 'school', library: 'MaterialCommunityIcons', tone: 'primary' },
 ];
 
 export const POPULAR_SERVICES = [
@@ -21,35 +20,35 @@ export const POPULAR_SERVICES = [
     title: 'Use of Government Facilities',
     subtitle: 'Book venues for your programs.',
     icon: 'office-building',
-    color: COLORS.primary
+    tone: 'primary'
   },
   {
     id: 'medical',
     title: 'Medical Assistance',
     subtitle: 'Get aid for medical expenses.',
     icon: 'heart-pulse',
-    color: COLORS.secondary
+    tone: 'accent'
   },
   {
     id: 'transport',
     title: 'Transportation Assistance',
     subtitle: 'Request a ride for urgent needs.',
     icon: 'bus',
-    color: COLORS.primary
+    tone: 'primary'
   },
   {
     id: 'training',
     title: 'Request for Training',
     subtitle: 'Request training from city experts.',
     icon: 'school',
-    color: COLORS.secondary
+    tone: 'accent'
   },
   {
     id: 'grow',
     title: 'Negosyo Center / SME Support',
     subtitle: 'Get support for business growth and development.',
     icon: 'chart-line-variant',
-    color: COLORS.primary
+    tone: 'primary'
   },
 ];
 

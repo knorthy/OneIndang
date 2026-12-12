@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFF",
+    backgroundColor: colors.canvas,
   },
   mapHeader: {
     height: hp(33),
@@ -20,14 +20,14 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 0.98,
-    backgroundColor: "white",
+    backgroundColor: colors.surface,
     flexDirection: "row",
     alignItems: "center",
     borderRadius: 30,
     paddingHorizontal: wp(4),
     paddingVertical: hp(0.5),
     marginLeft: wp(2.5),
-    shadowColor: "#001A4D",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.18,
     shadowRadius: 12,
@@ -37,15 +37,15 @@ const styles = StyleSheet.create({
     marginRight: wp(2),
   },
   searchPlaceholder: {
-    color: "#999",
+    color: colors.textTertiary,
     fontSize: 16,
   },
   avatarButton: {
-    backgroundColor: "white",
+    backgroundColor: colors.surface,
     padding: 8,
     borderRadius: 30,
     marginRight: wp(2),
-    shadowColor: "#001A4D",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.18,
     shadowRadius: 12,
@@ -54,13 +54,13 @@ const styles = StyleSheet.create({
   mainTitle: {
     fontSize: 35,
     fontWeight: "900",
-    color: "#003087",
+    color: colors.primaryText,
     marginLeft: wp(5),
     marginTop: hp(2.5),
     letterSpacing: 0.5,
   },
   createAccountButton: {
-    backgroundColor: "white",
+    backgroundColor: colors.surface,
     alignSelf: "flex-start",
     marginLeft: wp(5),
     marginTop: hp(2),
@@ -70,13 +70,13 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     flexDirection: "row",
     alignItems: "center",
-    shadowColor: "#000",
+    shadowColor: colors.shadow,
     shadowOpacity: 0.2,
     shadowRadius: 12,
     elevation: 10,
   },
   createAccountText: {
-    color: "#D32F2F",
+    color: colors.accentText,
     fontWeight: "700",
     fontSize: 16,
   },
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#003087",
+    color: colors.primaryText,
     marginTop: hp(3),
     marginBottom: hp(2),
   },
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   },
   serviceCard: {
     width: "31%",
-    backgroundColor: "white",
+    backgroundColor: colors.surface,
     borderRadius: 20,
     paddingVertical: 16,
     paddingHorizontal: 6,
@@ -108,8 +108,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#E6ECF8",
-    shadowColor: "#001A4D",
+    borderColor: colors.border,
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.08,
     shadowRadius: 8,
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 16,
-    backgroundColor: "#FFEBEE",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -128,13 +128,13 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 17,
     fontWeight: "700",
-    color: "#003087",
+    color: colors.primaryText,
     textAlign: "center",
   },
   bottomBanner: {
     marginHorizontal: wp(5),
     marginTop: hp(5),
-    backgroundColor: "#003087",
+    backgroundColor: colors.primary,
     borderRadius: 24,
     paddingVertical: hp(6),
     paddingHorizontal: wp(6),
@@ -143,25 +143,25 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: 26,
     fontWeight: "bold",
-    color: "white",
+    color: colors.textInverse,
     textAlign: "center",
   },
   bannerSubtitle: {
     fontSize: 16,
-    color: "#BBDEFB",
+    color: colors.onPrimaryMuted,
     textAlign: "center",
     marginTop: 12,
     lineHeight: 24,
   },
   signInButton: {
     marginTop: hp(3),
-    backgroundColor: "white",
+    backgroundColor: colors.surface,
     paddingHorizontal: wp(25),
     paddingVertical: 16,
     borderRadius: 30,
   },
   signInText: {
-    color: "#D32F2F",
+    color: colors.accentText,
     fontWeight: "bold",
     fontSize: 18,
   },
@@ -178,4 +178,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default styles;
+export default makeStyles;

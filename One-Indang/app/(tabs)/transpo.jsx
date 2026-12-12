@@ -28,21 +28,30 @@ import { hp, wp } from "../../helpers/common";
 import { calculateFare, fetchRouteDetails, PLACES_API_KEY, getGoogleMapsUrl } from '../../services/transportService';
 import { recommendations } from '../../constants/recommendations';
 import { popularDestinations, searchDestinations } from '../../constants/popularDestinations';
-import { styles, autocompleteStyles } from '../../styles/transpoStyles';
+import { styles as stylesMaker, autocompleteStyles as autocompleteStylesMaker } from '../../styles/transpoStyles';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 // Ignore specific warnings
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
 
-const TransportIcon = ({ name, icon, onPress, isSelected }) => (
+const TransportIcon = ({ name, icon, onPress, isSelected }) => {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
+  return (
   <TouchableOpacity accessibilityRole="button" onPress={onPress} style={styles.transportItem}>
     <View style={[styles.transportIconContainer, isSelected && styles.selectedTransportIcon]}>
-      <Icon name={icon} size={32} color={isSelected ? "#FFF" : "#D32F2F"} />
+      <Icon name={icon} size={32} color={isSelected ? colors.textInverse : colors.accentText} />
     </View>
     <Text style={styles.transportName}>{name}</Text>
   </TouchableOpacity>
 );
+};
 
 export default function App() {
+  const colors = useColors();
+  const localStyles = useStyles(makeLocalStyles);
+  const styles = useStyles(stylesMaker);
+  const autocompleteStyles = useStyles(autocompleteStylesMaker);
   const router = useRouter();
   const [userName, setUserName] = useState(null);
   const [timeGreeting, setTimeGreeting] = useState('');
@@ -337,7 +346,7 @@ export default function App() {
           {/* Header with place info */}
           <View style={localStyles.placeModalHeader}>
             <View style={localStyles.placeIconCircle}>
-              <Icon name="place" size={28} color="#D32F2F" />
+              <Icon name="place" size={28} color={colors.accentText} />
             </View>
             <Text style={localStyles.placeModalTitle}>{selectedPlace?.title}</Text>
             <Text style={localStyles.placeModalSubtitle}>{selectedPlace?.distance}</Text>
@@ -354,14 +363,14 @@ export default function App() {
               onPress={handleSetAsOrigin}
               activeOpacity={0.7}
             >
-              <View style={[localStyles.placeActionIconCircle, { backgroundColor: '#E8F5E9' }]}>
-                <Icon name="trip-origin" size={22} color="#4CAF50" />
+              <View style={[localStyles.placeActionIconCircle, { backgroundColor: colors.successSoft }]}>
+                <Icon name="trip-origin" size={22} color={colors.success} />
               </View>
               <View style={localStyles.placeActionTextContainer}>
                 <Text style={localStyles.placeActionTitle}>Set as Origin</Text>
                 <Text style={localStyles.placeActionSubtitle}>Start your trip from here</Text>
               </View>
-              <Icon name="chevron-right" size={24} color="#CCC" />
+              <Icon name="chevron-right" size={24} color={colors.textTertiary} />
             </TouchableOpacity>
 
             {/* Set as Destination Button */}
@@ -370,14 +379,14 @@ export default function App() {
               onPress={handleSetAsDestination}
               activeOpacity={0.7}
             >
-              <View style={[localStyles.placeActionIconCircle, { backgroundColor: '#FFEBEE' }]}>
-                <Icon name="flag" size={22} color="#D32F2F" />
+              <View style={[localStyles.placeActionIconCircle, { backgroundColor: colors.accentSoft }]}>
+                <Icon name="flag" size={22} color={colors.accentText} />
               </View>
               <View style={localStyles.placeActionTextContainer}>
                 <Text style={localStyles.placeActionTitle}>Set as Destination</Text>
                 <Text style={localStyles.placeActionSubtitle}>End your trip here</Text>
               </View>
-              <Icon name="chevron-right" size={24} color="#CCC" />
+              <Icon name="chevron-right" size={24} color={colors.textTertiary} />
             </TouchableOpacity>
           </View>
 
@@ -411,7 +420,7 @@ export default function App() {
               onPress={() => setShowReceiptModal(false)}
               style={styles.closeButton}
             >
-              <Icon name="close" size={24} color="#666" />
+              <Icon name="close" size={24} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
@@ -425,7 +434,7 @@ export default function App() {
                   receiptData?.transportType === 'Jeep' ? 'directions-car' : 'drive-eta'
                 } 
                 size={20} 
-                color="#D32F2F" 
+                color={colors.accentText} 
               />
               <Text style={styles.transportBadgeText}>{receiptData?.transportType}</Text>
             </View>
@@ -434,7 +443,7 @@ export default function App() {
           {/* Trip Details */}
           <View style={styles.receiptSection}>
             <View style={styles.receiptRow}>
-              <Icon name="radio-button-unchecked" size={16} color="#666" />
+              <Icon name="radio-button-unchecked" size={16} color={colors.textSecondary} />
               <Text style={styles.receiptLabel}>From:</Text>
               <Text style={styles.receiptValue} numberOfLines={2}>{receiptData?.origin}</Text>
             </View>
@@ -442,7 +451,7 @@ export default function App() {
             <View style={styles.receiptDivider} />
             
             <View style={styles.receiptRow}>
-              <Icon name="location-on" size={16} color="#D32F2F" />
+              <Icon name="location-on" size={16} color={colors.accentText} />
               <Text style={styles.receiptLabel}>To:</Text>
               <Text style={styles.receiptValue} numberOfLines={2}>{receiptData?.destination}</Text>
             </View>
@@ -451,13 +460,13 @@ export default function App() {
           {/* Trip Info */}
           <View style={styles.receiptSection}>
             <View style={styles.receiptRow}>
-              <Icon name="straighten" size={16} color="#666" />
+              <Icon name="straighten" size={16} color={colors.textSecondary} />
               <Text style={styles.receiptLabel}>Distance:</Text>
               <Text style={styles.receiptValue}>{receiptData?.distance} km</Text>
             </View>
             
             <View style={styles.receiptRow}>
-              <Icon name="schedule" size={16} color="#666" />
+              <Icon name="schedule" size={16} color={colors.textSecondary} />
               <Text style={styles.receiptLabel}>Duration:</Text>
               <Text style={styles.receiptValue}>{receiptData?.duration}</Text>
             </View>
@@ -467,13 +476,13 @@ export default function App() {
           {receiptData?.tricycleType && (
             <View style={styles.receiptSection}>
               <View style={styles.receiptRow}>
-                <Icon name="info" size={16} color="#666" />
+                <Icon name="info" size={16} color={colors.textSecondary} />
                 <Text style={styles.receiptLabel}>Type:</Text>
                 <Text style={styles.receiptValue}>{receiptData.tricycleType}</Text>
               </View>
               {receiptData.passengerCount && (
                 <View style={styles.receiptRow}>
-                  <Icon name="group" size={16} color="#666" />
+                  <Icon name="group" size={16} color={colors.textSecondary} />
                   <Text style={styles.receiptLabel}>Passengers:</Text>
                   <Text style={styles.receiptValue}>{receiptData.passengerCount}</Text>
                 </View>
@@ -484,7 +493,7 @@ export default function App() {
           {receiptData?.isDiscounted && (
             <View style={styles.receiptSection}>
               <View style={styles.discountBadge}>
-                <Icon name="local-offer" size={16} color="#4CAF50" />
+                <Icon name="local-offer" size={16} color={colors.success} />
                 <Text style={styles.discountBadgeText}>20% Student/Senior/PWD Discount Applied</Text>
               </View>
             </View>
@@ -522,7 +531,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={colors.statusBar} />
 
       {/* Receipt Modal */}
       <ReceiptModal />
@@ -564,7 +573,7 @@ export default function App() {
           ) : (
             <TouchableOpacity accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
               <View style={styles.avatar}>
-                <Icon name="person" size={24} color="#D32F2F" />
+                <Icon name="person" size={24} color={colors.accentText} />
               </View>
               <View>
                 <Text style={styles.greeting}>Welcome to One-Indang</Text>
@@ -577,14 +586,14 @@ export default function App() {
         {/* Search Bar - Local search for Indang recommendations */}
         <View style={styles.searchContainer}>
           <View style={[styles.searchBar, { zIndex: 1100 }]}>
-            <Icon name="search" size={18} color="#D32F2F" style={{marginRight: 10}} />
+            <Icon name="search" size={18} color={colors.accentText} style={{marginRight: 10}} />
             <TextInput
               accessibilityLabel="Search Indang places"
               placeholder='Search Indang places...'
               value={searchQuery}
               onChangeText={setSearchQuery}
               style={autocompleteStyles.textInput}
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textTertiary}
             />
           </View>
         </View>
@@ -643,11 +652,11 @@ export default function App() {
                             <Text style={styles.tricycleLabel}>Passengers:</Text>
                             <View style={styles.counterContainer}>
                                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove passenger" onPress={decrementPassenger} style={styles.counterBtn}>
-                                    <Icon name="remove" size={20} color="white" />
+                                    <Icon name="remove" size={20} color={colors.textInverse} />
                                 </TouchableOpacity>
                                 <Text style={styles.counterText}>{passengerCount}</Text>
                                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add passenger" onPress={incrementPassenger} style={styles.counterBtn}>
-                                    <Icon name="add" size={20} color="white" />
+                                    <Icon name="add" size={20} color={colors.textInverse} />
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -661,9 +670,9 @@ export default function App() {
                  <View style={styles.discountRow}>
                     <Text style={styles.tricycleLabel}>Student/Senior/PWD (20% off):</Text>
                     <Switch
-                        trackColor={{ false: "#767577", true: "#ffadad" }}
-                        thumbColor={isDiscounted ? "#D32F2F" : "#f4f3f4"}
-                        ios_backgroundColor="#3e3e3e"
+                        trackColor={{ false: colors.disabledFill, true: colors.accentSoft }}
+                        thumbColor={isDiscounted ? colors.accent : colors.surfaceMuted}
+                        ios_backgroundColor={colors.fillStrong}
                         onValueChange={() => setIsDiscounted(!isDiscounted)}
                         value={isDiscounted}
                     />
@@ -672,9 +681,9 @@ export default function App() {
 
             <View style={styles.calculatorRow}>
               <View style={styles.leftIconsColumn}>
-                <Icon name="radio-button-unchecked" size={20} color="#333" style={{marginTop: 15}} />
+                <Icon name="radio-button-unchecked" size={20} color={colors.text} style={{marginTop: 15}} />
                 <View style={styles.verticalLine} />
-                <Icon name="location-on" size={20} color="#D32F2F" style={{marginBottom: 15}}/>
+                <Icon name="location-on" size={20} color={colors.accentText} style={{marginBottom: 15}}/>
               </View>
 
               <View style={styles.inputsColumn}>
@@ -696,7 +705,7 @@ export default function App() {
                       getCurrentLocation();
                     }}
                   >
-                    <Icon name="my-location" size={16} color="#D32F2F" />
+                    <Icon name="my-location" size={16} color={colors.accentText} />
                   </TouchableOpacity>
                 </TouchableOpacity>
 
@@ -711,22 +720,22 @@ export default function App() {
                   >
                     {destination?.desc || 'Select destination'}
                   </Text>
-                  <Icon name="chevron-right" size={20} color="#999" />
+                  <Icon name="chevron-right" size={20} color={colors.textTertiary} />
                 </TouchableOpacity>
               </View>
 
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Swap origin and destination" onPress={swapLocations} style={styles.swapButton}>
-                <Icon name="swap-vert" size={24} color="#333" />
+                <Icon name="swap-vert" size={24} color={colors.text} />
               </TouchableOpacity>
             </View>
 
             {distance !== '' && (
                  <View style={{marginTop: 10, flexDirection: 'row', alignItems: 'center'}}>
-                     <Text style={{fontSize: hp(1.6), color: '#666'}}>
-                         Dist: <Text style={{fontWeight:'bold', color: 'black'}}>{distance} km</Text>
+                     <Text style={{fontSize: hp(1.6), color: colors.textSecondary}}>
+                         Dist: <Text style={{fontWeight:'bold', color: colors.text}}>{distance} km</Text>
                      </Text>
-                     <Text style={{fontSize: hp(1.6), color: '#666', marginLeft: 10}}>
-                         Time: <Text style={{fontWeight:'bold', color: 'black'}}>{duration}</Text>
+                     <Text style={{fontSize: hp(1.6), color: colors.textSecondary, marginLeft: 10}}>
+                         Time: <Text style={{fontWeight:'bold', color: colors.text}}>{duration}</Text>
                      </Text>
                  </View>
             )}
@@ -762,14 +771,14 @@ export default function App() {
                       <Image source={item.image} style={styles.fullCardImage} contentFit="cover" />
                     ) : (
                       <View style={styles.cardImagePlaceholder}>
-                        <Icon name="photo" size={Math.round(hp(3))} color="#BDBDBD" />
+                        <Icon name="photo" size={Math.round(hp(3))} color={colors.textTertiary} />
                       </View>
                     )}
                   </View>
                   <View style={styles.fullCardContent}>
                     <Text style={styles.fullCardTitle}>{item.title}</Text>
                     <View style={styles.row}>
-                      <Icon name="location-on" size={Math.round(hp(2.6))} color="#BBDEFB" />
+                      <Icon name="location-on" size={Math.round(hp(2.6))} color={colors.onPrimaryMuted} />
                       <Text style={styles.fullCardDistance}>{item.distance}</Text>
                     </View>
                   </View>
@@ -815,19 +824,19 @@ export default function App() {
 }
 
 // Local styles for Place Selection Modal
-const localStyles = StyleSheet.create({
+const makeLocalStyles = (colors) => StyleSheet.create({
   placeModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   placeModalContainer: {
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingTop: hp(2),
     paddingBottom: hp(4),
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: -4 },
     shadowOpacity: 0.15,
     shadowRadius: 12,
@@ -842,28 +851,28 @@ const localStyles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#FFF5F5',
+    backgroundColor: colors.accentSoft,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: hp(1.5),
     borderWidth: 2,
-    borderColor: '#FFEBEE',
+    borderColor: colors.accentSoft,
   },
   placeModalTitle: {
     fontSize: hp(2.4),
     fontWeight: 'bold',
-    color: '#003087',
+    color: colors.primaryText,
     textAlign: 'center',
     marginBottom: hp(0.5),
   },
   placeModalSubtitle: {
     fontSize: hp(1.6),
-    color: '#666',
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   placeModalDivider: {
     height: 1,
-    backgroundColor: '#F0F0F0',
+    backgroundColor: colors.surfaceSunken,
     marginHorizontal: wp(5),
     marginVertical: hp(1),
   },
@@ -873,13 +882,13 @@ const localStyles = StyleSheet.create({
   placeActionButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFF',
+    backgroundColor: colors.canvas,
     paddingVertical: hp(2),
     paddingHorizontal: wp(4),
     borderRadius: 16,
     marginBottom: hp(1.5),
     borderWidth: 1,
-    borderColor: '#E8EEF8',
+    borderColor: colors.border,
   },
   placeActionIconCircle: {
     width: 46,
@@ -895,26 +904,26 @@ const localStyles = StyleSheet.create({
   placeActionTitle: {
     fontSize: hp(1.9),
     fontWeight: '600',
-    color: '#003087',
+    color: colors.primaryText,
     marginBottom: 2,
   },
   placeActionSubtitle: {
     fontSize: hp(1.4),
-    color: '#888',
+    color: colors.textTertiary,
   },
   placeCancelButton: {
     marginTop: hp(1),
     marginHorizontal: wp(5),
     paddingVertical: hp(1.8),
     borderRadius: 14,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: colors.surfaceMuted,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: colors.border,
   },
   placeCancelText: {
     fontSize: hp(1.8),
     fontWeight: '600',
-    color: '#666',
+    color: colors.textSecondary,
   },
 });

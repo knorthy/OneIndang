@@ -17,7 +17,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { hp, wp } from '../../helpers/common'; 
 import { useCart } from '../../context/CartContext'; 
-import { COLORS } from '../../constants/theme';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -54,6 +54,8 @@ const RESTAURANT_MENUS = {
 const DEFAULT_MENU = RESTAURANT_MENUS["Jollibee Indang"];
 
 export default function OrderScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const router = useRouter();
   const params = useLocalSearchParams();
   const { name = "Jollibee Indang" } = params;
@@ -107,20 +109,20 @@ export default function OrderScreen() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" transparent translucent />
+        <StatusBar barStyle={colors.statusBar} transparent translucent />
         
         <View style={styles.fixedHeaderWrapper}>
             <Animated.View style={[styles.headerBackground, { opacity: headerBgOpacity }]} />
             <View style={styles.headerNav}>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={handleBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                  <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+                  <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
                 </TouchableOpacity>
                 <View style={styles.rightHeaderBtns}>
                   <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isFavorite }} style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                    <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={24} color={isFavorite ? COLORS.secondary : COLORS.text} />
+                    <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={24} color={isFavorite ? colors.accentText : colors.primaryText} />
                   </TouchableOpacity>
                   <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.circleBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                    <Ionicons name="share-outline" size={24} color={COLORS.text} />
+                    <Ionicons name="share-outline" size={24} color={colors.primaryText} />
                   </TouchableOpacity>
                 </View>
             </View>
@@ -143,13 +145,13 @@ export default function OrderScreen() {
           <View style={styles.infoSection}>
             <Text style={styles.restaurantName}>{name}</Text>
             <View style={styles.mainRatingRow}>
-              <Ionicons name="star" size={16} color="#FFB800" />
+              <Ionicons name="star" size={16} color={colors.star} />
               <Text style={styles.ratingValue}> 4.8 (Verified)</Text>
             </View>
             
             <TouchableOpacity accessibilityRole="button" style={styles.deliveryBox}>
               <View style={styles.deliveryContent}>
-                <View style={styles.iconWrapper}><MaterialCommunityIcons name="moped" size={24} color={COLORS.secondary} /></View>
+                <View style={styles.iconWrapper}><MaterialCommunityIcons name="moped" size={24} color={colors.accentText} /></View>
                 <View style={styles.deliveryTextContainer}>
                   <Text style={styles.deliveryTitle}>Delivery</Text>
                   <Text style={styles.deliverySub}>₱ 59.00 • 25-50 min</Text>
@@ -211,7 +213,10 @@ export default function OrderScreen() {
   );
 }
 
-const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => (
+const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
+  return (
   <View style={styles.foodCard}>
     <View style={styles.imageContainer}>
       <Image source={img} style={styles.foodImg} contentFit="contain" />
@@ -222,70 +227,71 @@ const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => (
         
         {qty === 0 ? (
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add one more" style={styles.addBtnCircle} onPress={onAdd}>
-                <Ionicons name="add" size={24} color={COLORS.secondary} />
+                <Ionicons name="add" size={24} color={colors.accentText} />
             </TouchableOpacity>
         ) : (
             <View style={styles.counterControl}>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove one" onPress={onRemove} style={styles.counterBtn}>
-                    <Ionicons name="remove" size={18} color="white" />
+                    <Ionicons name="remove" size={18} color={colors.textInverse} />
                 </TouchableOpacity>
                 <Text style={styles.counterVal}>{qty}</Text>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add one more" onPress={onAdd} style={styles.counterBtn}>
-                    <Ionicons name="add" size={18} color="white" />
+                    <Ionicons name="add" size={18} color={colors.textInverse} />
                 </TouchableOpacity>
             </View>
         )}
     </View>
   </View>
 );
+};
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const makeStyles = (colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surface },
   fixedHeaderWrapper: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1000, paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 10 : 50, paddingHorizontal: wp(4), paddingBottom: 10 },
-  headerBackground: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#FFF', shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 3, elevation: 4 },
+  headerBackground: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.surface, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 3, elevation: 4 },
   headerNav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   rightHeaderBtns: { flexDirection: 'row', gap: 12 },
-  circleBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#FFF', justifyContent: 'center', alignItems: 'center', elevation: 4, shadowColor: "#000", shadowOpacity: 0.1, shadowRadius: 4 },
-  heroContainer: { height: hp(22), backgroundColor: '#E5E7EB' },
+  circleBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.surface, justifyContent: 'center', alignItems: 'center', elevation: 4, shadowColor: colors.shadow, shadowOpacity: 0.1, shadowRadius: 4 },
+  heroContainer: { height: hp(22), backgroundColor: colors.surfaceSunken },
   heroImage: { width: '100%', height: '100%', resizeMode: 'cover' },
-  logoBadge: { position: 'absolute', bottom: -30, alignSelf: 'center', width: 70, height: 70, backgroundColor: '#FFF', borderRadius: 35, elevation: 5, justifyContent: 'center', alignItems: 'center' },
+  logoBadge: { position: 'absolute', bottom: -30, alignSelf: 'center', width: 70, height: 70, backgroundColor: colors.surface, borderRadius: 35, elevation: 5, justifyContent: 'center', alignItems: 'center' },
   logoImg: { width: '80%', height: '80%' },
   infoSection: { paddingHorizontal: wp(5), marginTop: 40, alignItems: 'center' },
-  restaurantName: { fontSize: 22, fontWeight: 'bold', color: COLORS.text },
+  restaurantName: { fontSize: 22, fontWeight: 'bold', color: colors.primaryText },
   mainRatingRow: { flexDirection: 'row', marginTop: 4, marginBottom: 15, alignItems: 'center' },
-  ratingValue: { color: COLORS.textGray, fontSize: 13 },
-  deliveryBox: { width: '100%', borderRadius: 12, padding: 12, backgroundColor: '#FFF', elevation: 2 },
+  ratingValue: { color: colors.textSecondary, fontSize: 13 },
+  deliveryBox: { width: '100%', borderRadius: 12, padding: 12, backgroundColor: colors.surface, elevation: 2 },
   deliveryContent: { flexDirection: 'row', alignItems: 'center' },
   iconWrapper: { marginRight: 10 },
   deliveryTextContainer: { flex: 1 },
-  deliveryTitle: { fontWeight: 'bold', fontSize: 14, color: COLORS.text },
-  deliverySub: { color: COLORS.textGray, fontSize: 12 },
-  changeText: { color: COLORS.secondary, fontWeight: 'bold', fontSize: 13 },
-  stickyArea: { backgroundColor: COLORS.background, zIndex: 100, paddingTop: 10 },
+  deliveryTitle: { fontWeight: 'bold', fontSize: 14, color: colors.primaryText },
+  deliverySub: { color: colors.textSecondary, fontSize: 12 },
+  changeText: { color: colors.accentText, fontWeight: 'bold', fontSize: 13 },
+  stickyArea: { backgroundColor: colors.surface, zIndex: 100, paddingTop: 10 },
   tabScroll: { paddingHorizontal: wp(5), paddingBottom: 10 },
   tabBtn: { marginRight: 20, paddingBottom: 8, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  activeTab: { borderBottomColor: COLORS.secondary },
-  tabText: { fontWeight: '600', color: COLORS.textGray, fontSize: 14 },
-  activeTabText: { color: COLORS.secondary },
+  activeTab: { borderBottomColor: colors.accent },
+  tabText: { fontWeight: '600', color: colors.textSecondary, fontSize: 14 },
+  activeTabText: { color: colors.accentText },
   menuPage: { width: SCREEN_WIDTH, paddingHorizontal: wp(5), paddingTop: 20 },
-  sectionHeader: { fontSize: 20, fontWeight: 'bold', marginBottom: 15, color: COLORS.text },
+  sectionHeader: { fontSize: 20, fontWeight: 'bold', marginBottom: 15, color: colors.primaryText },
   menuGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  foodCard: { width: wp(43), backgroundColor: '#FFF', borderRadius: 12, marginBottom: 20, elevation: 3, overflow: 'hidden' },
-  imageContainer: { height: wp(30), width: '100%', backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  foodCard: { width: wp(43), backgroundColor: colors.surface, borderRadius: 12, marginBottom: 20, elevation: 3, overflow: 'hidden' },
+  imageContainer: { height: wp(30), width: '100%', backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   foodImg: { width: '90%', height: '90%' },
   foodContent: { padding: 10 },
-  foodName: { fontWeight: '700', fontSize: 13, color: '#333', height: 35 },
-  foodPrice: { fontWeight: '600', color: '#555', marginTop: 4, fontSize: 13 },
-  addBtnCircle: { alignSelf: 'flex-end', marginTop: 5, backgroundColor: '#FFF', borderRadius: 20, width: 32, height: 32, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#DDD', elevation: 2 },
-  counterControl: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end', marginTop: 5, backgroundColor: COLORS.secondary, borderRadius: 20, paddingHorizontal: 4, paddingVertical: 2 },
+  foodName: { fontWeight: '700', fontSize: 13, color: colors.text, height: 35 },
+  foodPrice: { fontWeight: '600', color: colors.textSecondary, marginTop: 4, fontSize: 13 },
+  addBtnCircle: { alignSelf: 'flex-end', marginTop: 5, backgroundColor: colors.surface, borderRadius: 20, width: 32, height: 32, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.border, elevation: 2 },
+  counterControl: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end', marginTop: 5, backgroundColor: colors.accent, borderRadius: 20, paddingHorizontal: 4, paddingVertical: 2 },
   counterBtn: { padding: 4 },
-  counterVal: { color: 'white', fontWeight: 'bold', marginHorizontal: 6, fontSize: 13 },
+  counterVal: { color: colors.textInverse, fontWeight: 'bold', marginHorizontal: 6, fontSize: 13 },
   cartBarContainer: { position: 'absolute', bottom: 20, left: 0, right: 0, paddingHorizontal: wp(4) },
-  cartBar: { backgroundColor: COLORS.primary, height: 65, borderRadius: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, elevation: 8 },
+  cartBar: { backgroundColor: colors.primary, height: 65, borderRadius: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, elevation: 8 },
   cartLeft: { flexDirection: 'row', alignItems: 'center' },
-  cartBadge: { backgroundColor: '#FFF', width: 26, height: 26, borderRadius: 13, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: COLORS.primary },
-  cartBadgeText: { color: COLORS.primary, fontWeight: 'bold', fontSize: 12 },
-  viewOrderText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
-  restaurantSubText: { color: 'rgba(255,255,255,0.8)', fontSize: 11 },
-  cartPriceText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
+  cartBadge: { backgroundColor: colors.surface, width: 26, height: 26, borderRadius: 13, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.primaryText },
+  cartBadgeText: { color: colors.primaryText, fontWeight: 'bold', fontSize: 12 },
+  viewOrderText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  restaurantSubText: { color: colors.overlay, fontSize: 11 },
+  cartPriceText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
 });

@@ -1,10 +1,13 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, TouchableOpacity, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useColors, useStyles } from '../hooks/use-colors';
 
 let showToastFunction = null;
 
 const Toast = () => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState('');
   const slideAnim = useRef(new Animated.Value(-100)).current;
@@ -41,14 +44,14 @@ const Toast = () => {
       <View style={styles.toastContent}>
         <Text style={styles.toastText}>{message}</Text>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={hide} style={styles.closeButton}>
-          <Ionicons name="close" size={20} color="white" />
+          <Ionicons name="close" size={20} color={colors.textInverse} />
         </TouchableOpacity>
       </View>
     </Animated.View>
   );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   toastContainer: {
     position: 'absolute',
     top: 50,
@@ -57,7 +60,7 @@ const styles = StyleSheet.create({
     zIndex: 1000,
   },
   toastContent: {
-    backgroundColor: '#333',
+    backgroundColor: colors.fillStrong,
     padding: 15,
     borderRadius: 8,
     flexDirection: 'row',
@@ -65,7 +68,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   toastText: {
-    color: 'white',
+    color: colors.textInverse,
     fontSize: 16,
     flex: 1,
   },

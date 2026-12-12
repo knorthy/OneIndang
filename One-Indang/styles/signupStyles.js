@@ -1,14 +1,10 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
 
-const BRAND_RED = '#D32F2F'; 
-const SUCCESS_COLOR = '#388E3C';
-const DISABLED_RED = '#FFB4A9'; 
-
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFF',
+    backgroundColor: colors.canvas,
   },
   mainWrapper: {
     flex: 1,
@@ -46,13 +42,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: hp(3), 
     fontWeight: '800',
-    color: '#003087',
+    color: colors.primaryText,
     marginBottom: hp(3), 
     marginTop: hp(2),   
   },
   subtitle: {
     fontSize: hp(1.9),
-    color: '#333',
+    color: colors.text,
     lineHeight: hp(3),
     marginBottom: hp(4),
   },
@@ -63,7 +59,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: hp(1.8),
     fontWeight: '600',
-    color: '#111',
+    color: colors.text,
     marginBottom: hp(0.8),
   },
   phoneRow: {
@@ -73,39 +69,39 @@ const styles = StyleSheet.create({
   countryCodeContainer: {
     width: wp(17),
     height: hp(5.8),
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: wp(3),
   },
   countryCodeText: {
     fontSize: hp(2),
-    color: '#111',
+    color: colors.text,
     fontWeight: '500',
   },
   phoneInput: {
     flex: 1,
     height: hp(5.8),
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     paddingHorizontal: wp(4),
     fontSize: hp(2),
-    color: '#111',
+    color: colors.text,
   },
   input: {
     width: '100%',
     height: hp(5.8),
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     paddingHorizontal: wp(4),
     fontSize: hp(1.9),
-    color: '#111',
+    color: colors.text,
   },
   passwordContainer: {
     flexDirection: 'row',
@@ -114,20 +110,20 @@ const styles = StyleSheet.create({
     height: hp(5.8),
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     paddingHorizontal: wp(4),
   },
   passwordInput: {
     flex: 1,
     fontSize: hp(1.9),
-    color: '#111',
+    color: colors.text,
     height: '100%',
   },
   eyeIcon: {
     padding: wp(1),
   },
   inputError: {
-    borderColor: '#FF4D32',
+    borderColor: colors.accent,
     borderWidth: 1.5,
   },
 
@@ -142,10 +138,10 @@ const styles = StyleSheet.create({
   criteriaText: {
     marginLeft: wp(2),
     fontSize: hp(1.6),
-    color: '#555',
+    color: colors.textSecondary,
   },
   criteriaTextSuccess: {
-    color: '#388E3C',
+    color: colors.success,
   },
 
   otpContainer: {
@@ -163,8 +159,8 @@ const styles = StyleSheet.create({
     padding: 0, 
     fontSize: hp(3),
     fontWeight: '600',
-    color: '#111',
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   
   timerContainer: {
@@ -172,11 +168,11 @@ const styles = StyleSheet.create({
   },
   timerText: {
     fontSize: hp(1.8),
-    color: '#111',
+    color: colors.text,
   },
   resendLinkText: {
     fontSize: hp(1.9),
-    color: '#D32F2F',
+    color: colors.accentText,
     fontWeight: '700',
     textDecorationLine: 'underline',
   },
@@ -195,14 +191,14 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#D32F2F',
+    shadowColor: colors.accent,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 4,
   },
   buttonText: {
-    color: '#fff',
+    color: colors.textInverse,
     fontSize: hp(2),
     fontWeight: '700',
   },
@@ -213,15 +209,15 @@ const styles = StyleSheet.create({
     marginTop: hp(2),
   },
   signinText: {
-    color: '#111',
+    color: colors.text,
     fontSize: hp(1.8),
   },
   signinLinkText: {
-    color: '#D32F2F',
+    color: colors.accentText,
     fontSize: hp(1.8),
     fontWeight: 'bold',
     textDecorationLine: 'underline',
   },
 });
 
-export { styles, BRAND_RED, SUCCESS_COLOR, DISABLED_RED };
+export { makeStyles as styles };

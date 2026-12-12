@@ -10,11 +10,13 @@ import {
 import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { hp, wp } from '../../helpers/common';
-import styles from '../../styles/detailStyles';
+import makeStyles from '../../styles/detailStyles';
 import { SERVICES_DB } from '../../constants/detailData';
-import { COLORS } from '../../constants/theme';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function ServiceDetailScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const { id } = useLocalSearchParams();
   const data = SERVICES_DB[id];
 
@@ -22,19 +24,19 @@ export default function ServiceDetailScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <Text style={{padding: wp(5)}}>Service not found.</Text>
-        <TouchableOpacity accessibilityRole="button" onPress={() => router.back()}><Text style={{color: COLORS.primary}}>Go Back</Text></TouchableOpacity>
+        <TouchableOpacity accessibilityRole="button" onPress={() => router.back()}><Text style={{color: colors.primaryText}}>Go Back</Text></TouchableOpacity>
       </SafeAreaView>
     );
   }
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
 
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={hp(3)} color="#1a1a1a" />
+          <Ionicons name="arrow-back" size={hp(3)} color={colors.text} />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>{data.title}</Text>
         <View style={{ width: wp(10) }} />
@@ -46,19 +48,19 @@ export default function ServiceDetailScreen() {
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <View style={styles.logoPlaceholder}>
-               <MaterialCommunityIcons name="bank-outline" size={hp(3.5)} color={COLORS.primary} />
+               <MaterialCommunityIcons name="bank-outline" size={hp(3.5)} color={colors.primaryText} />
             </View>
             <Text style={styles.officeName}>{data.office}</Text>
           </View>
 
           <View style={styles.contactRow}>
-            <Ionicons name="location-outline" size={hp(2.5)} color="#555" style={{marginRight: wp(2)}} />
+            <Ionicons name="location-outline" size={hp(2.5)} color={colors.textSecondary} style={{marginRight: wp(2)}} />
             <Text style={styles.contactText}>{data.address}</Text>
           </View>
 
           <View style={styles.contactRow}>
-            <Ionicons name="mail-outline" size={hp(2.5)} color="#555" style={{marginRight: wp(2)}} />
-            <Text style={[styles.contactText, {color: COLORS.primary}]}>{data.email}</Text>
+            <Ionicons name="mail-outline" size={hp(2.5)} color={colors.textSecondary} style={{marginRight: wp(2)}} />
+            <Text style={[styles.contactText, {color: colors.primaryText}]}>{data.email}</Text>
           </View>
         </View>
 

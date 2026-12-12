@@ -15,7 +15,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { hp, wp } from '../../helpers/common';
 import { useCart } from '../../context/CartContext';
-import { COLORS } from '../../constants/theme';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 // --- UPSELL DATA ---
 const UPSELL_ITEMS = [
@@ -25,6 +25,8 @@ const UPSELL_ITEMS = [
 ];
 
 export default function CartScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const router = useRouter();
   
   const { cartItems, addToCart, removeFromCart, cartTotal } = useCart();
@@ -53,7 +55,7 @@ export default function CartScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close cart" onPress={() => router.back()} style={styles.closeBtn}>
-          <Ionicons name="close" size={24} color={COLORS.text} />
+          <Ionicons name="close" size={24} color={colors.primaryText} />
         </TouchableOpacity>
         <View>
             <Text style={styles.headerTitle}>Cart</Text>
@@ -80,11 +82,11 @@ export default function CartScreen() {
                         
                         <View style={styles.qtyContainer}>
                             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Decrease quantity" onPress={() => removeFromCart(item.id)} style={styles.qtyBtn}>
-                                <Ionicons name="remove" size={16} color={COLORS.textGray} />
+                                <Ionicons name="remove" size={16} color={colors.textSecondary} />
                             </TouchableOpacity>
                             <Text style={styles.qtyText}>{item.qty}</Text>
                             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Increase quantity" onPress={() => addToCart(item, item.restaurant)} style={styles.qtyBtn}>
-                                <Ionicons name="add" size={16} color={COLORS.textGray} />
+                                <Ionicons name="add" size={16} color={colors.textSecondary} />
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -101,7 +103,7 @@ export default function CartScreen() {
                         <Text style={styles.upsellName} numberOfLines={1}>{item.name}</Text>
                         <Text style={styles.upsellPrice}>+ ₱{item.price.toFixed(2)}</Text>
                         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Increase quantity" style={styles.upsellAdd} onPress={() => handleAddUpsell(item)}>
-                            <Ionicons name="add" color="white" size={18} />
+                            <Ionicons name="add" color={colors.textInverse} size={18} />
                         </TouchableOpacity>
                     </View>
                 ))}
@@ -116,30 +118,30 @@ export default function CartScreen() {
             <View style={styles.summaryRow}>
                 <View style={{flexDirection:'row', alignItems:'center'}}>
                     <Text style={styles.summaryLabel}>Standard delivery</Text>
-                    <Ionicons name="information-circle-outline" size={16} color={COLORS.textGray} style={{marginLeft:4}} />
+                    <Ionicons name="information-circle-outline" size={16} color={colors.textSecondary} style={{marginLeft:4}} />
                 </View>
                 <Text style={styles.summaryValue}>₱ {DELIVERY_FEE.toFixed(2)}</Text>
             </View>
             <View style={styles.summaryRow}>
                 <View style={{flexDirection:'row', alignItems:'center'}}>
                     <Text style={styles.summaryLabel}>Service fee</Text>
-                    <Ionicons name="information-circle-outline" size={16} color={COLORS.textGray} style={{marginLeft:4}} />
+                    <Ionicons name="information-circle-outline" size={16} color={colors.textSecondary} style={{marginLeft:4}} />
                 </View>
                 <Text style={styles.summaryValue}>₱ {SERVICE_FEE.toFixed(2)}</Text>
             </View>
         </View>
 
         <TouchableOpacity accessibilityRole="button" style={styles.voucherBtn}>
-            <MaterialCommunityIcons name="ticket-percent-outline" size={24} color={COLORS.textGray} />
+            <MaterialCommunityIcons name="ticket-percent-outline" size={24} color={colors.textSecondary} />
             <Text style={styles.voucherText}>Apply a voucher</Text>
         </TouchableOpacity>
 
         <View style={styles.cutleryRow}>
             <View style={{flexDirection:'row', alignItems:'center'}}>
-                <MaterialCommunityIcons name="silverware-fork-knife" size={20} color={COLORS.textGray} />
+                <MaterialCommunityIcons name="silverware-fork-knife" size={20} color={colors.textSecondary} />
                 <Text style={styles.cutleryText}>Cutlery</Text>
             </View>
-            <Ionicons name="toggle" size={40} color={COLORS.secondary} />
+            <Ionicons name="toggle" size={40} color={colors.accentText} />
         </View>
 
       </ScrollView>
@@ -157,43 +159,43 @@ export default function CartScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
-  header: { padding: wp(5), paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: '#F0F0F0', flexDirection: 'row', alignItems: 'center' },
+const makeStyles = (colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surface },
+  header: { padding: wp(5), paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: 'row', alignItems: 'center' },
   closeBtn: { marginRight: 15 },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: COLORS.text },
-  headerSub: { fontSize: 12, color: COLORS.textGray },
+  headerTitle: { fontSize: 18, fontWeight: 'bold', color: colors.primaryText },
+  headerSub: { fontSize: 12, color: colors.textSecondary },
   scrollContent: { paddingBottom: hp(20) },
-  section: { padding: wp(5), borderBottomWidth: 8, borderBottomColor: '#F8F9FA' },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15, color: COLORS.text },
+  section: { padding: wp(5), borderBottomWidth: 8, borderBottomColor: colors.border },
+  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15, color: colors.primaryText },
   cartItem: { flexDirection: 'row', alignItems: 'center', marginBottom: 15 },
-  itemImageContainer: { width: 60, height: 60, borderRadius: 8, backgroundColor: '#F5F5F5', justifyContent:'center', alignItems:'center', marginRight: 12 },
+  itemImageContainer: { width: 60, height: 60, borderRadius: 8, backgroundColor: colors.surfaceMuted, justifyContent:'center', alignItems:'center', marginRight: 12 },
   itemImage: { width: '90%', height: '90%' },
   itemInfo: { flex: 1 },
-  itemName: { fontSize: 14, fontWeight: 'bold', color: COLORS.text },
-  itemPrice: { fontSize: 13, color: COLORS.textGray, marginTop: 4 },
-  qtyContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFF', borderWidth: 1, borderColor: '#DDD', borderRadius: 8 },
+  itemName: { fontSize: 14, fontWeight: 'bold', color: colors.primaryText },
+  itemPrice: { fontSize: 13, color: colors.textSecondary, marginTop: 4 },
+  qtyContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8 },
   qtyBtn: { padding: 5, width: 30, alignItems: 'center' },
-  qtyText: { fontSize: 14, fontWeight: 'bold', paddingHorizontal: 5, color: COLORS.text },
+  qtyText: { fontSize: 14, fontWeight: 'bold', paddingHorizontal: 5, color: colors.primaryText },
   upsellScroll: { flexDirection: 'row' },
-  upsellCard: { width: 130, marginRight: 10, borderWidth: 1, borderColor: '#EEE', borderRadius: 10, padding: 10, alignItems: 'center' },
+  upsellCard: { width: 130, marginRight: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 10, alignItems: 'center' },
   upsellImg: { width: 70, height: 70, marginBottom: 5 },
-  upsellName: { fontSize: 12, fontWeight: 'bold', textAlign: 'center', marginBottom: 2, color: COLORS.text },
-  upsellPrice: { fontSize: 11, color: COLORS.textGray, marginBottom: 5 },
-  upsellAdd: { position: 'absolute', right: 5, bottom: 5, backgroundColor: COLORS.secondary, borderRadius: 15, padding: 4, elevation: 2 },
+  upsellName: { fontSize: 12, fontWeight: 'bold', textAlign: 'center', marginBottom: 2, color: colors.primaryText },
+  upsellPrice: { fontSize: 11, color: colors.textSecondary, marginBottom: 5 },
+  upsellAdd: { position: 'absolute', right: 5, bottom: 5, backgroundColor: colors.accent, borderRadius: 15, padding: 4, elevation: 2 },
   summaryContainer: { padding: wp(5) },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
-  summaryLabel: { fontSize: 14, color: COLORS.text },
-  summaryValue: { fontSize: 14, color: COLORS.text },
-  voucherBtn: { flexDirection: 'row', alignItems: 'center', marginHorizontal: wp(5), padding: 12, borderWidth: 1, borderColor: '#DDD', borderRadius: 8, justifyContent: 'center', marginBottom: 20 },
-  voucherText: { marginLeft: 8, fontWeight: 'bold', color: COLORS.text },
+  summaryLabel: { fontSize: 14, color: colors.primaryText },
+  summaryValue: { fontSize: 14, color: colors.primaryText },
+  voucherBtn: { flexDirection: 'row', alignItems: 'center', marginHorizontal: wp(5), padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 8, justifyContent: 'center', marginBottom: 20 },
+  voucherText: { marginLeft: 8, fontWeight: 'bold', color: colors.primaryText },
   cutleryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: wp(5), marginBottom: 10 },
-  cutleryText: { marginLeft: 10, fontSize: 14, fontWeight: 'bold', color: COLORS.text },
-  footer: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#FFF', borderTopWidth: 1, borderTopColor: '#EEE', padding: wp(5), elevation: 20 },
+  cutleryText: { marginLeft: 10, fontSize: 14, fontWeight: 'bold', color: colors.primaryText },
+  footer: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, padding: wp(5), elevation: 20 },
   footerTotalRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15 },
-  footerTotalLabel: { fontSize: 16, fontWeight: 'bold', color: COLORS.text },
-  footerTotalValue: { fontSize: 18, fontWeight: 'bold', color: COLORS.text },
-  checkoutBtn: { backgroundColor: COLORS.primary, paddingVertical: 15, borderRadius: 8, alignItems: 'center' },
-  checkoutText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
-  emptyText: { color: COLORS.textGray, textAlign: 'center', marginTop: 10 }
+  footerTotalLabel: { fontSize: 16, fontWeight: 'bold', color: colors.primaryText },
+  footerTotalValue: { fontSize: 18, fontWeight: 'bold', color: colors.primaryText },
+  checkoutBtn: { backgroundColor: colors.primary, paddingVertical: 15, borderRadius: 8, alignItems: 'center' },
+  checkoutText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  emptyText: { color: colors.textSecondary, textAlign: 'center', marginTop: 10 }
 });

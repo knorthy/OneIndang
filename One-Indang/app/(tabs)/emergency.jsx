@@ -14,7 +14,7 @@ import { Stack } from "expo-router";
 import { hp, wp } from "../../helpers/common";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Clipboard from 'expo-clipboard';
-import styles from '../../styles/emergencyStyles';
+import stylesMaker from '../../styles/emergencyStyles';
 
 // GORHOM BOTTOM SHEET IMPORTS
 import BottomSheet, { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
@@ -28,8 +28,11 @@ import FireProtectionContent from "../../components/fireprotection";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function EmergencyScreen() {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const [searchQuery, setSearchQuery] = useState("");
   const [contentType, setContentType] = useState("hospitals");
   const bottomSheetRef = useRef(null);
@@ -91,13 +94,13 @@ export default function EmergencyScreen() {
         <View style={styles.appHeader}>
           <Text style={styles.headerTitle}>Emergency</Text>
           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle}>
-            <Ionicons name="notifications-outline" size={wp(6)} color="#003087" />
+            <Ionicons name="notifications-outline" size={wp(6)} color={colors.primaryText} />
           </TouchableOpacity>
         </View>
 
         <View style={styles.searchSection}>
           <View style={styles.searchBar}>
-            <Ionicons name="search-outline" size={wp(5)} color="#999" />
+            <Ionicons name="search-outline" size={wp(5)} color={colors.textTertiary} />
             <TextInput accessibilityLabel="Search local services"
               style={styles.searchInput}
               placeholder="Search local services..."
@@ -111,7 +114,7 @@ export default function EmergencyScreen() {
           
           <View style={styles.mainCard}>
             <View style={styles.cardHeaderRow}>
-              <MaterialCommunityIcons name="alarm-light" size={wp(6)} color="#D32F2F" />
+              <MaterialCommunityIcons name="alarm-light" size={wp(6)} color={colors.accentText} />
               <Text style={styles.cardHeaderText}>For Emergencies, Call 911</Text>
             </View>
             <SlideToCall911 onCall={() => dialNumber("911")} />
@@ -134,10 +137,10 @@ export default function EmergencyScreen() {
                   </View>
                   <View style={styles.rowActions}>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.label}`} style={styles.actionIcon} onPress={() => dialNumber(item.rawNumber)}>
-                      <Ionicons name="call" size={wp(4.5)} color="#D32F2F" />
+                      <Ionicons name="call" size={wp(4.5)} color={colors.accentText} />
                     </TouchableOpacity>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${item.label} number`} style={styles.actionIcon} onPress={() => copyToClipboard(item.number, item.label)}>
-                      <Ionicons name="copy-outline" size={wp(4.5)} color="#003087" />
+                      <Ionicons name="copy-outline" size={wp(4.5)} color={colors.primaryText} />
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -150,7 +153,7 @@ export default function EmergencyScreen() {
               style={styles.actionBox} 
               onPress={() => handleOpenSheet("hospitals")}
             >
-              <MaterialCommunityIcons name="hospital-building" size={wp(8)} color="#00C2A0" />
+              <MaterialCommunityIcons name="hospital-building" size={wp(8)} color={colors.teal} />
               <Text style={styles.actionBoxText}>Hospitals</Text>
             </TouchableOpacity>
 
@@ -158,7 +161,7 @@ export default function EmergencyScreen() {
               style={styles.actionBox} 
               onPress={() => handleOpenSheet("fire")}
             >
-              <MaterialIcons name="local-fire-department" size={wp(8)} color="#00C2A0" />
+              <MaterialIcons name="local-fire-department" size={wp(8)} color={colors.teal} />
               <Text style={styles.actionBoxText}>Fire Protection</Text>
             </TouchableOpacity>
           </View>
@@ -170,7 +173,7 @@ export default function EmergencyScreen() {
           snapPoints={snapPoints}
           enablePanDownToClose
           backdropComponent={renderBackdrop}
-          handleIndicatorStyle={{ backgroundColor: "#333", width: wp(12) }}
+          handleIndicatorStyle={{ backgroundColor: colors.fillStrong, width: wp(12) }}
           backgroundStyle={{ borderRadius: wp(10) }}
         >
           <View style={{ flex: 1 }}>

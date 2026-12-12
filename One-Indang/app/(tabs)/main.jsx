@@ -14,11 +14,10 @@ import { Image, ImageBackground } from 'expo-image';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { hp, wp } from "../../helpers/common";
-import styles from '../../styles/mainStyles';
-import { styles as serviceStyles } from '../../styles/servicesStyles';
+import stylesMaker from '../../styles/mainStyles';
+import { styles as serviceStylesMaker } from '../../styles/servicesStyles';
 import { auth } from '../../services/supabase';
 import { E_SERVICES, FEATURED_SERVICES, POPULAR_SERVICES, SERVICE_GUIDES, MAIN_SERVICES } from '../../constants/mainData';
-import { COLORS } from '../../constants/theme';
 import UserProfileSheet from '../../components/UserProfileSheet';
 import * as ImagePicker from 'expo-image-picker';
 
@@ -28,10 +27,15 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 const headerBg = require('../../assets/images/mainbg.webp');
 
 export default function HomeScreen() {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
+  const localStyles = useStyles(makeLocalStyles);
+  const serviceStyles = useStyles(serviceStylesMaker);
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
@@ -181,7 +185,8 @@ export default function HomeScreen() {
   };
 
   const renderMainIcon = (service) => {
-    const { icon, iconName, size, color } = service;
+    const { icon, iconName, size } = service;
+    const color = colors.accentText;
     if (icon === 'Ionicons') return <Ionicons name={iconName} size={size} color={color} />;
     if (icon === 'MaterialIcons') return <MaterialIcons name={iconName} size={size} color={color} />;
     if (icon === 'MaterialCommunityIcons') return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
@@ -195,8 +200,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Changed StatusBar to light-content for better visibility on the new background */}
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <StatusBar barStyle={colors.statusBar} backgroundColor="transparent" translucent />
 
       {/* --- MODAL 1: IMAGE PICKER (For Logged In Users) --- */}
       <Modal
@@ -218,15 +222,15 @@ export default function HomeScreen() {
 
             <View style={localStyles.optionsContainer}>
               <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={openCamera}>
-                <View style={[localStyles.iconCircle, { backgroundColor: '#E3F2FD' }]}>
-                  <Ionicons name="camera" size={28} color="#003087" />
+                <View style={[localStyles.iconCircle, { backgroundColor: colors.primarySoft }]}>
+                  <Ionicons name="camera" size={28} color={colors.primaryText} />
                 </View>
                 <Text style={localStyles.optionText}>Take Photo</Text>
               </TouchableOpacity>
 
               <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={openGallery}>
-                <View style={[localStyles.iconCircle, { backgroundColor: '#FFEBEE' }]}>
-                  <Ionicons name="images" size={28} color="#D32F2F" />
+                <View style={[localStyles.iconCircle, { backgroundColor: colors.accentSoft }]}>
+                  <Ionicons name="images" size={28} color={colors.accentText} />
                 </View>
                 <Text style={localStyles.optionText}>Gallery</Text>
               </TouchableOpacity>
@@ -262,15 +266,15 @@ export default function HomeScreen() {
 
             <View style={localStyles.optionsContainer}>
               <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={handleGuestLogin}>
-                <View style={[localStyles.iconCircle, { backgroundColor: '#E3F2FD' }]}>
-                  <Ionicons name="log-in" size={28} color="#003087" />
+                <View style={[localStyles.iconCircle, { backgroundColor: colors.primarySoft }]}>
+                  <Ionicons name="log-in" size={28} color={colors.primaryText} />
                 </View>
                 <Text style={localStyles.optionText}>Log In</Text>
               </TouchableOpacity>
 
               <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={handleGuestSignup}>
-                <View style={[localStyles.iconCircle, { backgroundColor: '#FFEBEE' }]}>
-                  <Ionicons name="person-add" size={28} color="#D32F2F" />
+                <View style={[localStyles.iconCircle, { backgroundColor: colors.accentSoft }]}>
+                  <Ionicons name="person-add" size={28} color={colors.accentText} />
                 </View>
                 <Text style={localStyles.optionText}>Sign Up</Text>
               </TouchableOpacity>
@@ -298,6 +302,7 @@ export default function HomeScreen() {
           style={[styles.headerBackground, { paddingTop: insets.top }]}
           contentFit="cover"
         >
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.headerScrim }]} />
           {/* Header Search Bar */}
           <View style={styles.headerContainer}>
             <View style={styles.searchBarContainer}>
@@ -308,16 +313,16 @@ export default function HomeScreen() {
                     style={{ width: 32, height: 32, borderRadius: 16 }}
                   />
                 ) : (
-                  <Ionicons name="person-circle-outline" size={32} color="#003087" />
+                  <Ionicons name="person-circle-outline" size={32} color={colors.primaryText} />
                 )}
               </TouchableOpacity>
 
               <View style={styles.searchInput}>
-                <Ionicons name="search" size={20} color={COLORS.textGray} style={styles.searchIcon} />
+                <Ionicons name="search" size={20} color={colors.textSecondary} style={styles.searchIcon} />
                 <TextInput
-                  style={{ flex: 1, color: '#111', fontSize: 16, minHeight: 44 }}
+                  style={{ flex: 1, color: colors.text, fontSize: 16, minHeight: 44 }}
                   placeholder="Search services..."
-                  placeholderTextColor={COLORS.textGray}
+                  placeholderTextColor={colors.textSecondary}
                   accessibilityLabel="Search services"
                   returnKeyType="search"
                   value={searchQuery}
@@ -330,7 +335,7 @@ export default function HomeScreen() {
                     accessibilityLabel="Clear search"
                     hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                   >
-                    <Ionicons name="close-circle" size={20} color={COLORS.textGray} />
+                    <Ionicons name="close-circle" size={20} color={colors.textSecondary} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -348,7 +353,7 @@ export default function HomeScreen() {
                   onPress={() => router.push('/signup')}
                 >
                   <Text style={styles.createAccountText}>Create your account</Text>
-                  <Ionicons name="arrow-forward" size={20} color="#D32F2F" style={styles.arrowIcon} />
+                  <Ionicons name="arrow-forward" size={20} color={colors.accentText} style={styles.arrowIcon} />
                 </TouchableOpacity>
               )}
             </View>
@@ -384,12 +389,12 @@ export default function HomeScreen() {
           )}
 
           {/* Divider */}
-          <View style={{ height: 1, backgroundColor: '#E0E0E0', marginVertical: 20 }} />
+          <View style={{ height: 1, backgroundColor: colors.surfaceSunken, marginVertical: 20 }} />
 
           {/* 1. Popular Services */}
           {filteredPopular.length > 0 && (
             <View style={serviceStyles.section}>
-              <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>Popular Services</Text>
+              <Text style={[serviceStyles.sectionTitle, { color: colors.primaryText }]}>Popular Services</Text>
               {searchQuery === '' && <Text style={serviceStyles.sectionSubtitle}>Avail municipal services in just a few taps.</Text>}
 
               {filteredPopular.map((service) => (
@@ -398,11 +403,11 @@ export default function HomeScreen() {
                   style={serviceStyles.card}
                   onPress={() => router.push({ pathname: '/(services)/detail', params: { id: service.id } })}
                 >
-                  <View style={[serviceStyles.cardIconBox, { backgroundColor: service.color === COLORS.primary ? COLORS.lightBlueBg : COLORS.lightRedBg }]}>
-                    <MaterialCommunityIcons name={service.icon} size={hp(3)} color={service.color} />
+                  <View style={[serviceStyles.cardIconBox, { backgroundColor: colors[service.tone + 'Soft'] }]}>
+                    <MaterialCommunityIcons name={service.icon} size={hp(3)} color={colors[service.tone + 'Text']} />
                   </View>
                   <View style={serviceStyles.cardContent}>
-                    <Text style={[serviceStyles.cardTitle, { color: '#333' }]}>{service.title}</Text>
+                    <Text style={[serviceStyles.cardTitle, { color: colors.text }]}>{service.title}</Text>
                     <Text style={serviceStyles.cardSubtitle}>{service.subtitle}</Text>
                   </View>
                 </TouchableOpacity>
@@ -413,14 +418,14 @@ export default function HomeScreen() {
           {/* 2. e-Services */}
           {filteredEServices.length > 0 && (
             <View style={serviceStyles.section}>
-              <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>e-Services</Text>
+              <Text style={[serviceStyles.sectionTitle, { color: colors.primaryText }]}>e-Services</Text>
               <View style={serviceStyles.eServicesGrid}>
                 {filteredEServices.map((item) => (
                   <TouchableOpacity accessibilityRole="button" key={item.id} style={serviceStyles.eServiceItem}>
-                    <View style={[serviceStyles.iconBox, { backgroundColor: item.color === COLORS.primary ? COLORS.lightBlueBg : COLORS.lightRedBg }]}>
-                      <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={item.color} />
+                    <View style={[serviceStyles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
+                      <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                     </View>
-                    <Text style={[serviceStyles.gridLabel, { color: COLORS.textGray }]}>{item.title}</Text>
+                    <Text style={[serviceStyles.gridLabel, { color: colors.textSecondary }]}>{item.title}</Text>
                   </TouchableOpacity>
                 ))}
                 {filteredEServices.length === 1 && <View style={{ width: '30%' }} />}
@@ -432,7 +437,7 @@ export default function HomeScreen() {
           {/* 3. Featured Services */}
           {filteredFeatured.length > 0 && (
             <View style={serviceStyles.section}>
-              <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>Featured Services</Text>
+              <Text style={[serviceStyles.sectionTitle, { color: colors.primaryText }]}>Featured Services</Text>
               <View style={serviceStyles.featuredGrid}>
                 {filteredFeatured.map((item) => (
                   <TouchableOpacity accessibilityRole="button"
@@ -441,9 +446,9 @@ export default function HomeScreen() {
                     onPress={() => router.push({ pathname: '/(services)/detail', params: { id: item.id } })}
                   >
                     <View style={serviceStyles.featuredIconContainer}>
-                      {renderIcon(item.library, item.icon, hp(3.5), item.color)}
+                      {renderIcon(item.library, item.icon, hp(3.5), colors[item.tone + 'Text'])}
                     </View>
-                    <Text style={[serviceStyles.featuredTitle, { color: COLORS.textGray }]}>{item.title}</Text>
+                    <Text style={[serviceStyles.featuredTitle, { color: colors.textSecondary }]}>{item.title}</Text>
                   </TouchableOpacity>
                 ))}
                 {filteredFeatured.length % 2 !== 0 && <View style={serviceStyles.featuredCardHidden} />}
@@ -454,7 +459,7 @@ export default function HomeScreen() {
           {/* 4. Guide to All Services */}
           {filteredGuides.length > 0 && (
             <View style={serviceStyles.section}>
-              <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>Guide to All Services</Text>
+              <Text style={[serviceStyles.sectionTitle, { color: colors.primaryText }]}>Guide to All Services</Text>
               <View style={serviceStyles.listContainer}>
                 {filteredGuides.map((guide) => (
                   <TouchableOpacity accessibilityRole="button"
@@ -462,8 +467,8 @@ export default function HomeScreen() {
                     style={serviceStyles.listItem}
                     onPress={() => router.push({ pathname: '/(services)/guide', params: { categoryId: guide.id } })}
                   >
-                    <Text style={[serviceStyles.listItemText, { color: '#333' }]}>{guide.title}</Text>
-                    <Ionicons name="chevron-forward" size={hp(2.5)} color={COLORS.secondary} />
+                    <Text style={[serviceStyles.listItemText, { color: colors.text }]}>{guide.title}</Text>
+                    <Ionicons name="chevron-forward" size={hp(2.5)} color={colors.accentText} />
                   </TouchableOpacity>
                 ))}
               </View>
@@ -487,20 +492,20 @@ export default function HomeScreen() {
 }
 
 // --- MODAL STYLES ---
-const localStyles = StyleSheet.create({
+const makeLocalStyles = (colors) => StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: colors.scrim,
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalContent: {
     width: '85%',
-    backgroundColor: 'white',
+    backgroundColor: colors.surface,
     borderRadius: 24,
     padding: 24,
     elevation: 10,
-    shadowColor: "#000",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 10,
@@ -512,13 +517,13 @@ const localStyles = StyleSheet.create({
   modalTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 8,
     textAlign: 'center',
   },
   modalSubtitle: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -529,12 +534,12 @@ const localStyles = StyleSheet.create({
   },
   optionCard: {
     width: '47%',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 16,
     padding: 16,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
   },
   iconCircle: {
     width: 56,
@@ -547,7 +552,7 @@ const localStyles = StyleSheet.create({
   optionText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#374151',
+    color: colors.text,
     textAlign: 'center',
   },
   cancelButton: {
@@ -559,6 +564,6 @@ const localStyles = StyleSheet.create({
   cancelText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#6B7280',
+    color: colors.textSecondary,
   }
 });

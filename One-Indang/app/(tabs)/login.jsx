@@ -14,12 +14,15 @@ import {
 import { Ionicons } from '@expo/vector-icons'; 
 import { hp, wp } from "../../helpers/common";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import styles from '../../styles/loginStyles';
+import stylesMaker from '../../styles/loginStyles';
 import { auth } from '../../services/supabase';
 import { showToast } from '../../components/Toast';
-import { useRouter, useLocalSearchParams } from 'expo-router'; // Added useLocalSearchParams
+import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useColors, useStyles } from '../../hooks/use-colors'; // Added useLocalSearchParams
 
 export default function LoginScreen() {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const router = useRouter(); 
   const insets = useSafeAreaInsets();
   
@@ -86,7 +89,7 @@ export default function LoginScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={colors.statusBar} />
       
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.mainWrapper}>
@@ -94,7 +97,7 @@ export default function LoginScreen() {
           {/* Header */}
           <View style={styles.header}>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
-              <Ionicons name="chevron-back" size={hp(3.5)} color="black" />
+              <Ionicons name="chevron-back" size={hp(3.5)} color={colors.text} />
             </TouchableOpacity>
           </View>
 
@@ -126,7 +129,7 @@ export default function LoginScreen() {
                     <TextInput accessibilityLabel="example@email.com"
                       style={styles.input}
                       placeholder="example@email.com"
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={colors.textTertiary}
                       value={email}
                       onChangeText={setEmail}
                       keyboardType="email-address"
@@ -142,7 +145,7 @@ export default function LoginScreen() {
                     <TextInput accessibilityLabel="Password"
                       style={styles.input}
                       placeholder="Password"
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={colors.textTertiary}
                       value={password}
                       onChangeText={setPassword}
                       secureTextEntry={!showPassword}
@@ -154,7 +157,7 @@ export default function LoginScreen() {
                       <Ionicons 
                         name={showPassword ? "eye-off-outline" : "eye-outline"} 
                         size={hp(2.5)} 
-                        color="black" 
+                        color={colors.text} 
                       />
                     </TouchableOpacity>
                   </View>
@@ -167,7 +170,7 @@ export default function LoginScreen() {
                     onPress={() => setRememberMe(!rememberMe)}
                   >
                     <View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
-                      {rememberMe && <Ionicons name="checkmark" size={hp(1.8)} color="#FFF" />}
+                      {rememberMe && <Ionicons name="checkmark" size={hp(1.8)} color={colors.textInverse} />}
                     </View>
                     <Text style={styles.rememberText}>Remember me</Text>
                   </TouchableOpacity>

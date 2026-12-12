@@ -4,8 +4,11 @@ import * as Clipboard from 'expo-clipboard';
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { wp, hp } from '../helpers/common';
 import Ionicons from "react-native-vector-icons/Ionicons";
+import { useColors, useStyles } from '../hooks/use-colors';
 
 const HospitalsContent = ({ onCall, onClose }) => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const data = [
     {
       title: "MV Santiago Medical & Diagnostic Center",
@@ -34,7 +37,7 @@ const HospitalsContent = ({ onCall, onClose }) => {
       <View style={styles.header}>
         <Text style={styles.title}>Indang Medical</Text>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose}>
-          <Ionicons name="close" size={wp(7)} color="#333" />
+          <Ionicons name="close" size={wp(7)} color={colors.text} />
         </TouchableOpacity>
       </View>
       <BottomSheetScrollView showsVerticalScrollIndicator={false}>
@@ -47,10 +50,10 @@ const HospitalsContent = ({ onCall, onClose }) => {
                 <Text style={styles.numberText}>{num}</Text>
                 <View style={styles.actions}>
                   <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.title} ${num}`} onPress={() => onCall(num)}>
-                    <Ionicons name="call" size={wp(5.5)} color="#00C2A0" style={{marginRight: 15}} />
+                    <Ionicons name="call" size={wp(5.5)} color={colors.teal} style={{marginRight: 15}} />
                   </TouchableOpacity>
                   <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${num}`} onPress={() => copyToClipboard(num)}>
-                    <Ionicons name="copy-outline" size={wp(5.5)} color="#333" />
+                    <Ionicons name="copy-outline" size={wp(5.5)} color={colors.text} />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -63,15 +66,15 @@ const HospitalsContent = ({ onCall, onClose }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, paddingHorizontal: wp(6) },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: hp(2) },
   title: { fontSize: wp(6), fontWeight: 'bold' },
   section: { marginBottom: hp(3) },
-  stationName: { fontSize: wp(4.5), fontWeight: 'bold', color: '#333' },
-  address: { fontSize: wp(3.5), color: '#666', marginVertical: hp(0.5) },
-  numberRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F8F9FA', padding: wp(4), borderRadius: wp(5), marginTop: hp(1) },
-  numberText: { fontSize: wp(4), color: '#333' },
+  stationName: { fontSize: wp(4.5), fontWeight: 'bold', color: colors.text },
+  address: { fontSize: wp(3.5), color: colors.textSecondary, marginVertical: hp(0.5) },
+  numberRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surfaceMuted, padding: wp(4), borderRadius: wp(5), marginTop: hp(1) },
+  numberText: { fontSize: wp(4), color: colors.text },
   actions: { flexDirection: 'row' }
 });
 

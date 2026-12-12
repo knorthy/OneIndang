@@ -1,11 +1,10 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { hp, wp } from '../helpers/common';
-import { COLORS } from '../constants/theme';
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   scrollContent: {
@@ -18,32 +17,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: wp(5),
     paddingVertical: hp(2),
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   headerTitle: {
     fontSize: hp(3.5),
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: colors.primaryText,
   },
   notificationBtn: {
     padding: wp(2),
     borderRadius: 50,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: colors.border,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: colors.border,
     paddingHorizontal: wp(4),
     height: hp(6.5),
     marginBottom: hp(3),
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOpacity: 0.05,
     shadowRadius: 5,
   },
@@ -53,7 +52,7 @@ const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: hp(2),
-    color: '#333',
+    color: colors.text,
   },
   section: {
     marginBottom: hp(4),
@@ -61,12 +60,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: hp(2.6),
     fontWeight: '800',
-    color: COLORS.primary,
+    color: colors.primaryText,
     marginBottom: hp(0.5),
   },
   sectionSubtitle: {
     fontSize: hp(1.8),
-    color: COLORS.textGray,
+    color: colors.textSecondary,
     marginBottom: hp(2),
     lineHeight: hp(2.5),
   },
@@ -88,13 +87,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: hp(1),
     elevation: 2,
-    shadowColor: "#000",
+    shadowColor: colors.shadow,
     shadowOpacity: 0.1,
   },
   gridLabel: {
     fontSize: hp(1.6),
     textAlign: 'center',
-    color: '#333',
+    color: colors.text,
     fontWeight: '500',
   },
   featuredGrid: {
@@ -105,7 +104,7 @@ const styles = StyleSheet.create({
   },
   featuredCard: {
     width: wp(43),
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 16,
     padding: wp(4),
     marginBottom: hp(1.5),
@@ -123,18 +122,18 @@ const styles = StyleSheet.create({
   featuredTitle: {
     fontSize: hp(1.8),
     fontWeight: '600',
-    color: '#333',
+    color: colors.text,
     lineHeight: hp(2.5),
   },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 16,
     padding: wp(4),
     marginBottom: hp(1.5),
     borderWidth: 1,
-    borderColor: '#EEF1F6',
+    borderColor: colors.border,
   },
   cardIconBox: {
     width: hp(6),
@@ -150,16 +149,16 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: hp(2),
     fontWeight: '600',
-    color: '#333',
+    color: colors.text,
     marginBottom: hp(0.5),
   },
   cardSubtitle: {
     fontSize: hp(1.6),
-    color: '#5F6368',
+    color: colors.textSecondary,
   },
   listContainer: {
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.border,
   },
   listItem: {
     flexDirection: 'row',
@@ -167,14 +166,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: hp(2.2),
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.border,
   },
   listItemText: {
     fontSize: hp(2),
-    color: '#333',
+    color: colors.text,
     flex: 1, 
     paddingRight: wp(2),
   },
 });
 
-export { styles, COLORS };
+export { makeStyles as styles };

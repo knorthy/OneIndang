@@ -1,11 +1,10 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { hp, wp } from '../helpers/common';
-import { COLORS } from '../constants/theme';
 
-export default StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   header: {
@@ -15,12 +14,12 @@ export default StyleSheet.create({
     paddingHorizontal: wp(5),
     paddingVertical: hp(2),
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: colors.border,
   },
   headerTitle: {
     fontSize: hp(2.2),
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: colors.primaryText,
     flex: 1,
     textAlign: 'center',
     marginHorizontal: wp(2),
@@ -31,15 +30,15 @@ export default StyleSheet.create({
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 30,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     paddingHorizontal: wp(4),
     height: hp(6.5),
     marginBottom: hp(3),
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOpacity: 0.05,
     shadowRadius: 5,
   },
@@ -49,11 +48,11 @@ export default StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: hp(2),
-    color: COLORS.text,
+    color: colors.primaryText,
   },
   officeContainer: {
     marginBottom: hp(1.5),
-    backgroundColor: COLORS.lightGray,
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     overflow: 'hidden',
   },
@@ -62,20 +61,20 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: wp(5),
-    backgroundColor: COLORS.lightGray,
+    backgroundColor: colors.surfaceMuted,
   },
   officeHeaderExpanded: {
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.border,
   },
   officeTitle: {
     fontSize: hp(1.9),
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.primaryText,
     width: '90%',
   },
   itemsContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingHorizontal: wp(5),
   },
   itemRow: {
@@ -83,14 +82,14 @@ export default StyleSheet.create({
     alignItems: 'center',
     paddingVertical: hp(2),
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: colors.border,
   },
   pdfIcon: {
     marginRight: wp(3),
   },
   itemText: {
     fontSize: hp(1.8),
-    color: COLORS.primary,
+    color: colors.primaryText,
     flex: 1,
     lineHeight: hp(2.5),
     marginRight: wp(2),
@@ -100,8 +99,10 @@ export default StyleSheet.create({
     marginTop: hp(5),
   },
   emptyText: {
-    color: COLORS.gray,
+    color: colors.textTertiary,
     marginTop: 10,
     fontSize: hp(1.8),
   }
 });
+
+export default makeStyles;

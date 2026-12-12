@@ -27,8 +27,11 @@ import FireProtectionContent from "../../components/fireprotection";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function EmergencyScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const [searchQuery, setSearchQuery] = useState("");
   const [contentType, setContentType] = useState("hospitals");
   const bottomSheetRef = useRef(null);
@@ -89,13 +92,13 @@ export default function EmergencyScreen() {
         <View style={styles.appHeader}>
           <Text style={styles.headerTitle}>Emergency</Text>
           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle} onPress={() => Alert.alert("Notifications", "No new emergency alerts at this time.")}>
-            <Ionicons name="notifications-outline" size={wp(6)} color="#003087" />
+            <Ionicons name="notifications-outline" size={wp(6)} color={colors.primaryText} />
           </TouchableOpacity>
         </View>
 
         <View style={styles.searchSection}>
           <View style={styles.searchBar}>
-            <Ionicons name="search-outline" size={wp(5)} color="#999" />
+            <Ionicons name="search-outline" size={wp(5)} color={colors.textTertiary} />
             <TextInput accessibilityLabel="Search local services"
               style={styles.searchInput}
               placeholder="Search local services..."
@@ -109,7 +112,7 @@ export default function EmergencyScreen() {
           
           <View style={styles.mainCard}>
             <View style={styles.cardHeaderRow}>
-              <MaterialCommunityIcons name="alarm-light" size={wp(6)} color="#D32F2F" />
+              <MaterialCommunityIcons name="alarm-light" size={wp(6)} color={colors.accentText} />
               <Text style={styles.cardHeaderText}>For Emergencies, Call 911</Text>
             </View>
             <SlideToCall911 onCall={() => dialNumber("911")} />
@@ -132,10 +135,10 @@ export default function EmergencyScreen() {
                   </View>
                   <View style={styles.rowActions}>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.label}`} style={styles.actionIcon} onPress={() => dialNumber(item.rawNumber)}>
-                      <Ionicons name="call" size={wp(4.5)} color="#D32F2F" />
+                      <Ionicons name="call" size={wp(4.5)} color={colors.accentText} />
                     </TouchableOpacity>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${item.label} number`} style={styles.actionIcon} onPress={() => copyToClipboard(item.number, item.label)}>
-                      <Ionicons name="copy-outline" size={wp(4.5)} color="#003087" />
+                      <Ionicons name="copy-outline" size={wp(4.5)} color={colors.primaryText} />
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -148,7 +151,7 @@ export default function EmergencyScreen() {
               style={styles.actionBox} 
               onPress={() => handleSheetOpen("hospitals")}
             >
-              <MaterialCommunityIcons name="hospital-building" size={wp(8)} color="#00C2A0" />
+              <MaterialCommunityIcons name="hospital-building" size={wp(8)} color={colors.teal} />
               <Text style={styles.actionBoxText}>Hospitals</Text>
             </TouchableOpacity>
 
@@ -156,7 +159,7 @@ export default function EmergencyScreen() {
               style={styles.actionBox} 
               onPress={() => handleSheetOpen("fire")}
             >
-              <MaterialIcons name="local-fire-department" size={wp(8)} color="#00C2A0" />
+              <MaterialIcons name="local-fire-department" size={wp(8)} color={colors.teal} />
               <Text style={styles.actionBoxText}>Fire Protection</Text>
             </TouchableOpacity>
           </View>
@@ -168,7 +171,7 @@ export default function EmergencyScreen() {
           enablePanDownToClose
           onClose={handleSheetClose}
           backdropComponent={renderBackdrop}
-          handleIndicatorStyle={{ backgroundColor: "#333", width: wp(12) }}
+          handleIndicatorStyle={{ backgroundColor: colors.fillStrong, width: wp(12) }}
           backgroundStyle={{ borderRadius: wp(10) }}
         >
           <View style={{ flex: 1 }}>
@@ -183,34 +186,34 @@ export default function EmergencyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   
-  container: { flex: 1, backgroundColor: "#F8FAFF" },
+  container: { flex: 1, backgroundColor: colors.canvas },
   appHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: wp(5), paddingTop: hp(4), paddingBottom: hp(1) },
-  headerTitle: { fontSize: wp(8), fontWeight: "900", color: "#003087" },
-  iconCircle: { backgroundColor: "#FFF", padding: wp(2.5), borderRadius: wp(10), elevation: 3 },
+  headerTitle: { fontSize: wp(8), fontWeight: "900", color: colors.primaryText },
+  iconCircle: { backgroundColor: colors.surface, padding: wp(2.5), borderRadius: wp(10), elevation: 3 },
   searchSection: { paddingHorizontal: wp(5), marginVertical: hp(2) },
-  searchBar: { flexDirection: "row", alignItems: "center", backgroundColor: "#FFF", paddingHorizontal: wp(4), height: hp(6), borderRadius: wp(10), elevation: 2 },
+  searchBar: { flexDirection: "row", alignItems: "center", backgroundColor: colors.surface, paddingHorizontal: wp(4), height: hp(6), borderRadius: wp(10), elevation: 2 },
   searchInput: { flex: 1, marginLeft: wp(2), fontSize: wp(4) },
   scrollPadding: { paddingBottom: hp(5) },
-  mainCard: { backgroundColor: "#FFF", marginHorizontal: wp(5), marginBottom: hp(2), borderRadius: wp(5), padding: wp(5), elevation: 2 },
+  mainCard: { backgroundColor: colors.surface, marginHorizontal: wp(5), marginBottom: hp(2), borderRadius: wp(5), padding: wp(5), elevation: 2 },
   cardHeaderRow: { flexDirection: "row", alignItems: "center", marginBottom: hp(2) },
-  cardHeaderText: { fontSize: wp(4.2), fontWeight: "700", marginLeft: wp(2), color: "#333" },
-  sliderTrack: { height: hp(7), backgroundColor: "#FFF1F1", borderRadius: wp(10), borderWidth: 1, borderColor: "#FFDADA", justifyContent: "center", alignItems: "center", overflow: "hidden", position: 'relative' },
+  cardHeaderText: { fontSize: wp(4.2), fontWeight: "700", marginLeft: wp(2), color: colors.text },
+  sliderTrack: { height: hp(7), backgroundColor: colors.accentSoft, borderRadius: wp(10), borderWidth: 1, borderColor: colors.accentSoft, justifyContent: "center", alignItems: "center", overflow: "hidden", position: 'relative' },
   sliderContent: { width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
-  sliderText: { color: "#D32F2F", fontWeight: "700", fontSize: wp(4) },
+  sliderText: { color: colors.accentText, fontWeight: "700", fontSize: wp(4) },
   arrowPos: { position: "absolute", right: wp(5) },
-  sliderKnob: { position: "absolute", left: 5, width: hp(6), height: hp(6), backgroundColor: "#D32F2F", borderRadius: wp(10), justifyContent: "center", alignItems: "center", elevation: 5, zIndex: 10 },
-  sectionTitle: { fontSize: wp(5.5), fontWeight: "900", color: "#003087", marginBottom: hp(0.8) },
-  comcenDescription: { fontSize: wp(3.4), color: "#666", lineHeight: wp(4.8), marginBottom: hp(1) },
+  sliderKnob: { position: "absolute", left: 5, width: hp(6), height: hp(6), backgroundColor: colors.accent, borderRadius: wp(10), justifyContent: "center", alignItems: "center", elevation: 5, zIndex: 10 },
+  sectionTitle: { fontSize: wp(5.5), fontWeight: "900", color: colors.primaryText, marginBottom: hp(0.8) },
+  comcenDescription: { fontSize: wp(3.4), color: colors.textSecondary, lineHeight: wp(4.8), marginBottom: hp(1) },
   hotlineListContainer: { marginTop: hp(0.5) },
-  hotlineRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", backgroundColor: "#FDFDFD", padding: wp(3), borderRadius: wp(4), borderWidth: 1, borderColor: "#F0F0F0", marginTop: hp(1) },
+  hotlineRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", backgroundColor: colors.surfaceMuted, padding: wp(3), borderRadius: wp(4), borderWidth: 1, borderColor: colors.border, marginTop: hp(1) },
   hotlineInfo: { flex: 1, marginRight: wp(2) },
-  hotlineText: { fontSize: wp(3.5), color: "#003087" },
+  hotlineText: { fontSize: wp(3.5), color: colors.primaryText },
   boldLabel: { fontWeight: "900" },
   rowActions: { flexDirection: "row", alignItems: "center" },
-  actionIcon: { backgroundColor: "#F8FAFF", padding: wp(2.5), borderRadius: wp(4), marginLeft: wp(2), borderWidth: 1, borderColor: "#E0E0E0" },
+  actionIcon: { backgroundColor: colors.canvas, padding: wp(2.5), borderRadius: wp(4), marginLeft: wp(2), borderWidth: 1, borderColor: colors.border },
   quickActionsRow: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: wp(5) },
-  actionBox: { backgroundColor: "#FFF", width: wp(43), paddingVertical: hp(3), alignItems: "center", borderRadius: wp(5), elevation: 2 },
-  actionBoxText: { marginTop: hp(1), fontWeight: "700", color: "#003087" },
+  actionBox: { backgroundColor: colors.surface, width: wp(43), paddingVertical: hp(3), alignItems: "center", borderRadius: wp(5), elevation: 2 },
+  actionBoxText: { marginTop: hp(1), fontWeight: "700", color: colors.primaryText },
 });

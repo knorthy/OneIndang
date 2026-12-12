@@ -13,10 +13,13 @@ import {
 import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { hp, wp } from '../../helpers/common';
-import styles from '../../styles/guideStyles';
+import makeStyles from '../../styles/guideStyles';
 import { GUIDE_DATA } from '../../constants/guideData';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function GuideScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const { categoryId } = useLocalSearchParams();
   const data = GUIDE_DATA[categoryId];
   
@@ -71,12 +74,12 @@ export default function GuideScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
 
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="chevron-back" size={hp(3.5)} color="#003087" />
+          <Ionicons name="chevron-back" size={hp(3.5)} color={colors.primaryText} />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>{data.title}</Text>
         <View style={{ width: wp(8) }} /> 
@@ -89,18 +92,18 @@ export default function GuideScreen() {
       >
         {/* Search Bar */}
         <View style={styles.searchContainer}>
-          <Ionicons name="search" size={hp(2.5)} color="#999" style={styles.searchIcon} />
+          <Ionicons name="search" size={hp(2.5)} color={colors.textTertiary} style={styles.searchIcon} />
           <TextInput accessibilityLabel="Search Services" 
             style={styles.searchInput} 
             placeholder="Search Services..." 
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textTertiary}
             value={searchText}
             onChangeText={setSearchText}
             autoCorrect={false}
           />
           {searchText.length > 0 && (
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => { setSearchText(''); Keyboard.dismiss(); }}>
-               <Ionicons name="close-circle" size={hp(2.5)} color="#999" />
+               <Ionicons name="close-circle" size={hp(2.5)} color={colors.textTertiary} />
             </TouchableOpacity>
           )}
         </View>
@@ -124,7 +127,7 @@ export default function GuideScreen() {
                     <Ionicons 
                       name={isExpanded ? "remove" : "add"} 
                       size={hp(3)} 
-                      color="#333" 
+                      color={colors.text} 
                     />
                   )}
                 </TouchableOpacity>
@@ -138,10 +141,10 @@ export default function GuideScreen() {
                         onPress={() => openPdf(item)}
                       >
                         <View style={styles.pdfIcon}>
-                          <MaterialCommunityIcons name="file-document-outline" size={hp(3)} color="#D32F2F" />
+                          <MaterialCommunityIcons name="file-document-outline" size={hp(3)} color={colors.accentText} />
                         </View>
                         <Text style={styles.itemText}>{item}</Text>
-                        <Ionicons name="arrow-forward-outline" size={hp(2)} color="#999" style={{marginLeft: 'auto'}} />
+                        <Ionicons name="arrow-forward-outline" size={hp(2)} color={colors.textTertiary} style={{marginLeft: 'auto'}} />
                       </TouchableOpacity>
                     ))}
                   </View>
@@ -151,7 +154,7 @@ export default function GuideScreen() {
           })
         ) : (
           <View style={styles.emptyState}>
-            <Ionicons name="search-outline" size={hp(6)} color="#eee" />
+            <Ionicons name="search-outline" size={hp(6)} color={colors.textTertiary} />
             <Text style={styles.emptyText}>No results found for "{searchText}"</Text>
           </View>
         )}

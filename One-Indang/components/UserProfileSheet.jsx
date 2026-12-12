@@ -3,10 +3,12 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { hp, wp } from '../helpers/common';
-import { COLORS } from '../constants/theme';
+import { useColors, useStyles } from '../hooks/use-colors';
 
 const UserProfileSheet = React.forwardRef(
   ({ onEditProfile, onLogout }, ref) => {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
     
     const snapPoints = useMemo(() => ['25%'], []); 
 
@@ -37,7 +39,7 @@ const UserProfileSheet = React.forwardRef(
             <MaterialIcons
               name="edit"
               size={hp(2.5)}
-              color={COLORS.primary || '#000'} 
+              color={colors.primaryText || colors.text} 
               style={styles.icon}
             />
             <Text style={styles.buttonText}>Edit Profile</Text>
@@ -51,7 +53,7 @@ const UserProfileSheet = React.forwardRef(
             <MaterialIcons
               name="logout"
               size={hp(2.5)}
-              color="#FF6B6B"
+              color={colors.accentText}
               style={styles.icon}
             />
             <Text style={[styles.buttonText, styles.logoutText]}>Logout</Text>
@@ -65,17 +67,17 @@ const UserProfileSheet = React.forwardRef(
 
 UserProfileSheet.displayName = 'UserProfileSheet';
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   background: {
-    backgroundColor: '#fff',
-    shadowColor: "#000",
+    backgroundColor: colors.surface,
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 5,
     elevation: 5,
   },
   indicator: {
-    backgroundColor: '#ccc',
+    backgroundColor: colors.surfaceSunken,
     width: wp(10),
     height: 4,
   },
@@ -92,10 +94,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: wp(7),
     marginVertical: hp(1),
     borderRadius: 20,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: colors.surfaceMuted,
   },
   logoutButton: {
-    backgroundColor: '#FFE5E5',
+    backgroundColor: colors.accentSoft,
   },
   icon: {
     marginRight: wp(4),
@@ -103,10 +105,10 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: hp(2),
     fontWeight: '600',
-    color: COLORS.black || '#000',
+    color: colors.text || colors.text,
   },
   logoutText: {
-    color: '#FF6B6B',
+    color: colors.accentText,
   },
 });
 

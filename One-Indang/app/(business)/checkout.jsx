@@ -10,7 +10,7 @@ import * as Location from 'expo-location';
 
 import { hp, wp } from '../../helpers/common';
 import { useCart } from '../../context/CartContext';
-import { COLORS } from '../../constants/theme';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 // Default Map Region (Indang, Cavite)
 const INITIAL_REGION = {
@@ -21,6 +21,8 @@ const INITIAL_REGION = {
 };
 
 export default function CheckoutScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const router = useRouter();
   
   const { cartTotal, placeOrder, cartItems } = useCart();
@@ -162,13 +164,13 @@ export default function CheckoutScreen() {
             <MaterialCommunityIcons 
                 name={icon} 
                 size={24} 
-                color={paymentMethod === method ? COLORS.secondary : (isUnavailable ? "#999" : "#555")} 
+                color={paymentMethod === method ? colors.accentText : (isUnavailable ? colors.textTertiary : colors.textSecondary)} 
             />
             <View>
                 <Text style={[
                     styles.paymentText, 
                     paymentMethod === method && styles.activePaymentText,
-                    isUnavailable && { color: '#999' }
+                    isUnavailable && { color: colors.textTertiary }
                 ]}>
                     {label}
                 </Text>
@@ -196,12 +198,12 @@ export default function CheckoutScreen() {
         <View style={styles.modalOverlay}>
             <View style={styles.successCard}>
                 <View style={styles.successIconContainer}>
-                    <Ionicons name="checkmark-circle" size={80} color="#4CAF50" />
+                    <Ionicons name="checkmark-circle" size={80} color={colors.success} />
                 </View>
                 
                 <Text style={styles.successTitle}>Order Placed!</Text>
                 <Text style={styles.successSubtitle}>
-                    Your order from <Text style={{fontWeight: 'bold', color: COLORS.primary}}>{restaurantName}</Text> has been received and is being prepared.
+                    Your order from <Text style={{fontWeight: 'bold', color: colors.primaryText}}>{restaurantName}</Text> has been received and is being prepared.
                 </Text>
 
                 <View style={styles.orderSummaryBox}>
@@ -240,12 +242,12 @@ export default function CheckoutScreen() {
             />
             
             <View style={styles.markerFixed}>
-                <Ionicons name="location" size={48} color={COLORS.secondary} style={{ marginBottom: 24 }} />
+                <Ionicons name="location" size={48} color={colors.accentText} style={{ marginBottom: 24 }} />
             </View>
 
             <View style={styles.mapHeader}>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close map" onPress={() => setModalVisible(false)} style={styles.closeMapBtn}>
-                    <Ionicons name="close" size={24} color="#333" />
+                    <Ionicons name="close" size={24} color={colors.text} />
                 </TouchableOpacity>
                 <Text style={styles.mapTitle}>Pin Location</Text>
             </View>
@@ -254,7 +256,7 @@ export default function CheckoutScreen() {
                 <Text style={styles.mapInstruction}>Drag map to pin your exact location</Text>
                 <TouchableOpacity accessibilityRole="button" style={styles.confirmLocationBtn} onPress={confirmLocation} disabled={isGeocoding}>
                     {isGeocoding ? (
-                        <ActivityIndicator color="#FFF" />
+                        <ActivityIndicator color={colors.textInverse} />
                     ) : (
                         <Text style={styles.confirmLocationText}>Confirm Location</Text>
                     )}
@@ -271,7 +273,7 @@ export default function CheckoutScreen() {
           
           <View style={styles.header}>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
-              <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+              <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Checkout</Text>
           </View>
@@ -292,7 +294,7 @@ export default function CheckoutScreen() {
 
               <View style={styles.addressBox}>
                 <View style={styles.mapPreview}>
-                  <Ionicons name="location" size={28} color={COLORS.secondary} />
+                  <Ionicons name="location" size={28} color={colors.accentText} />
                 </View>
                 <View style={styles.addressInputContainer}>
                   <Text style={styles.addressLabel}>Street / Area</Text>
@@ -310,7 +312,7 @@ export default function CheckoutScreen() {
               </View>
 
               <View style={styles.noteContainer}>
-                <Ionicons name="create-outline" size={20} color={COLORS.textGray} style={{marginRight: 8}} />
+                <Ionicons name="create-outline" size={20} color={colors.textSecondary} style={{marginRight: 8}} />
                 <TextInput accessibilityLabel="Add a note (e.g. Red gate)" 
                   style={styles.noteInput}
                   value={note}
@@ -351,7 +353,7 @@ export default function CheckoutScreen() {
                 disabled={isProcessing}
             >
               {isProcessing ? (
-                  <ActivityIndicator size="small" color="#FFF" />
+                  <ActivityIndicator size="small" color={colors.textInverse} />
               ) : (
                   <Text style={styles.placeOrderText}>Place Order</Text>
               )}
@@ -364,69 +366,69 @@ export default function CheckoutScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const makeStyles = (colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surface },
   flexContainer: { flex: 1, flexDirection: 'column' },
-  header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: '#FFF', elevation: 2 },
+  header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface, elevation: 2 },
   backBtn: { marginRight: 15 },
-  headerTitle: { fontSize: 20, fontWeight: 'bold', color: COLORS.text },
+  headerTitle: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
   scrollContent: { padding: wp(5) },
   section: { marginBottom: 25 },
   sectionHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', color: COLORS.text },
-  mapLinkText: { color: COLORS.secondary, fontWeight: 'bold', fontSize: 14 },
-  addressBox: { flexDirection: 'row', backgroundColor: '#FFF', borderRadius: 12, padding: 15, elevation: 2, alignItems: 'center' },
-  mapPreview: { width: 45, height: 45, borderRadius: 25, backgroundColor: COLORS.lightRedBg, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
+  sectionTitle: { fontSize: 16, fontWeight: 'bold', color: colors.primaryText },
+  mapLinkText: { color: colors.accentText, fontWeight: 'bold', fontSize: 14 },
+  addressBox: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 12, padding: 15, elevation: 2, alignItems: 'center' },
+  mapPreview: { width: 45, height: 45, borderRadius: 25, backgroundColor: colors.accentSoft, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
   addressInputContainer: { flex: 1 },
-  addressLabel: { fontSize: 12, color: COLORS.textGray, marginBottom: 2 },
-  addressInput: { fontSize: 15, color: '#333', fontWeight: '500', padding: 0, maxHeight: 60 },
-  noteContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 12, backgroundColor: '#FFF', padding: 12, borderRadius: 12, elevation: 1 },
-  noteInput: { flex: 1, fontSize: 14, color: '#333', padding: 0 },
-  paymentOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#FFF', padding: 15, borderRadius: 12, marginBottom: 10, elevation: 1, borderWidth: 1, borderColor: 'transparent' },
-  activePaymentOption: { borderColor: COLORS.secondary, backgroundColor: COLORS.lightRedBg },
-  unavailableOption: { opacity: 0.7, backgroundColor: '#F5F5F5' },
-  paymentText: { fontSize: 15, color: '#333', marginLeft: 12, fontWeight: '500' },
-  activePaymentText: { color: COLORS.secondary, fontWeight: '700' },
-  unavailableText: { fontSize: 10, color: '#999', marginLeft: 12, marginTop: 2 },
-  radioCircle: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#BBB', justifyContent: 'center', alignItems: 'center' },
-  activeRadioCircle: { borderColor: COLORS.secondary },
-  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: COLORS.secondary },
-  summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#FFF', padding: 15, borderRadius: 12 },
-  summaryLabel: { fontSize: 16, color: COLORS.text },
-  summaryTotal: { fontSize: 18, fontWeight: 'bold', color: COLORS.secondary },
-  footer: { backgroundColor: '#FFF', padding: wp(5), borderTopWidth: 1, borderTopColor: '#EEE', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', elevation: 10 },
+  addressLabel: { fontSize: 12, color: colors.textSecondary, marginBottom: 2 },
+  addressInput: { fontSize: 15, color: colors.text, fontWeight: '500', padding: 0, maxHeight: 60 },
+  noteContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 12, backgroundColor: colors.surface, padding: 12, borderRadius: 12, elevation: 1 },
+  noteInput: { flex: 1, fontSize: 14, color: colors.text, padding: 0 },
+  paymentOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12, marginBottom: 10, elevation: 1, borderWidth: 1, borderColor: 'transparent' },
+  activePaymentOption: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
+  unavailableOption: { opacity: 0.7, backgroundColor: colors.surfaceMuted },
+  paymentText: { fontSize: 15, color: colors.text, marginLeft: 12, fontWeight: '500' },
+  activePaymentText: { color: colors.accentText, fontWeight: '700' },
+  unavailableText: { fontSize: 10, color: colors.textTertiary, marginLeft: 12, marginTop: 2 },
+  radioCircle: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.borderStrong, justifyContent: 'center', alignItems: 'center' },
+  activeRadioCircle: { borderColor: colors.accent },
+  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.accent },
+  summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12 },
+  summaryLabel: { fontSize: 16, color: colors.primaryText },
+  summaryTotal: { fontSize: 18, fontWeight: 'bold', color: colors.accentText },
+  footer: { backgroundColor: colors.surface, padding: wp(5), borderTopWidth: 1, borderTopColor: colors.border, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', elevation: 10 },
   footerTextContainer: { justifyContent: 'center' },
-  footerTotalLabel: { fontSize: 12, color: COLORS.textGray },
-  footerTotalValue: { fontSize: 20, fontWeight: 'bold', color: COLORS.text },
-  placeOrderBtn: { backgroundColor: COLORS.secondary, paddingVertical: 14, paddingHorizontal: 30, borderRadius: 10, elevation: 3 },
-  placeOrderText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
+  footerTotalLabel: { fontSize: 12, color: colors.textSecondary },
+  footerTotalValue: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
+  placeOrderBtn: { backgroundColor: colors.accent, paddingVertical: 14, paddingHorizontal: 30, borderRadius: 10, elevation: 3 },
+  placeOrderText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
   mapContainer: { flex: 1, position: 'relative' },
   map: { flex: 1 },
   markerFixed: { position: 'absolute', top: '50%', left: '50%', marginLeft: -24, marginTop: -48, alignItems: 'center', justifyContent: 'center' },
-  mapHeader: { position: 'absolute', top: Platform.OS === 'ios' ? 50 : 40, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.9)', padding: 10, borderRadius: 8, elevation: 4 },
+  mapHeader: { position: 'absolute', top: Platform.OS === 'ios' ? 50 : 40, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.overlay, padding: 10, borderRadius: 8, elevation: 4 },
   closeMapBtn: { padding: 5 },
-  mapTitle: { fontSize: 16, fontWeight: 'bold', marginLeft: 15, color: '#333' },
-  mapFooter: { position: 'absolute', bottom: 30, left: 20, right: 20, backgroundColor: '#FFF', padding: 20, borderRadius: 15, elevation: 10, alignItems: 'center' },
-  mapInstruction: { fontSize: 14, color: '#666', marginBottom: 15 },
-  confirmLocationBtn: { backgroundColor: COLORS.secondary, width: '100%', paddingVertical: 15, borderRadius: 10, alignItems: 'center' },
-  confirmLocationText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
+  mapTitle: { fontSize: 16, fontWeight: 'bold', marginLeft: 15, color: colors.text },
+  mapFooter: { position: 'absolute', bottom: 30, left: 20, right: 20, backgroundColor: colors.surface, padding: 20, borderRadius: 15, elevation: 10, alignItems: 'center' },
+  mapInstruction: { fontSize: 14, color: colors.textSecondary, marginBottom: 15 },
+  confirmLocationBtn: { backgroundColor: colors.accent, width: '100%', paddingVertical: 15, borderRadius: 10, alignItems: 'center' },
+  confirmLocationText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
 
   // --- MODAL STYLES ---
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: colors.scrim,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20
   },
   successCard: {
     width: '85%',
-    backgroundColor: 'white',
+    backgroundColor: colors.surface,
     borderRadius: 20,
     padding: 25,
     alignItems: 'center',
     elevation: 10,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.3,
     shadowRadius: 10,
@@ -437,19 +439,19 @@ const styles = StyleSheet.create({
   successTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#333',
+    color: colors.text,
     marginBottom: 8,
   },
   successSubtitle: {
     fontSize: 14,
-    color: '#666',
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 20,
     lineHeight: 20
   },
   orderSummaryBox: {
     width: '100%',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     padding: 15,
     marginBottom: 20
@@ -461,23 +463,23 @@ const styles = StyleSheet.create({
   },
   summaryLabelSimple: {
     fontSize: 14,
-    color: '#666'
+    color: colors.textSecondary
   },
   summaryValueSimple: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#333'
+    color: colors.text
   },
   trackOrderBtn: {
     width: '100%',
-    backgroundColor: COLORS.secondary,
+    backgroundColor: colors.accent,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
     elevation: 2
   },
   trackOrderText: {
-    color: 'white',
+    color: colors.textInverse,
     fontSize: 16,
     fontWeight: '700'
   }

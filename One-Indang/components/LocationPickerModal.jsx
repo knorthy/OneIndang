@@ -18,6 +18,7 @@ import * as Location from 'expo-location';
 import { hp, wp } from '../helpers/common';
 import { PLACES_API_KEY } from '../services/transportService';
 import { popularDestinations } from '../constants/popularDestinations';
+import { useColors, useStyles } from '../hooks/use-colors';
 
 const INDANG_CENTER = {
   latitude: 14.1947,
@@ -32,6 +33,8 @@ export default function LocationPickerModal({
   onSelectLocation, 
   type = 'destination' // 'origin' or 'destination'
 }) {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [selectedLocation, setSelectedLocation] = useState(null);
@@ -288,7 +291,7 @@ export default function LocationPickerModal({
         <Icon 
           name={item.isLocal ? 'place' : 'search'} 
           size={20} 
-          color={item.isLocal ? '#D32F2F' : '#666'} 
+          color={item.isLocal ? colors.accentText : colors.textSecondary} 
         />
       </View>
       <View style={styles.resultTextContainer}>
@@ -319,7 +322,7 @@ export default function LocationPickerModal({
             onPress={() => handleSelectResult({ ...item, isLocal: true })}
           >
             <View style={styles.popularIcon}>
-              <Icon name={getCategoryIcon(item.category)} size={24} color="#D32F2F" />
+              <Icon name={getCategoryIcon(item.category)} size={24} color={colors.accentText} />
             </View>
             <Text style={styles.popularName} numberOfLines={2}>{item.name}</Text>
             <Text style={styles.popularCategory}>{item.category}</Text>
@@ -341,7 +344,7 @@ export default function LocationPickerModal({
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.backButton}>
-            <Icon name="arrow-back" size={24} color="#003087" />
+            <Icon name="arrow-back" size={24} color={colors.primaryText} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>
             Select {type === 'origin' ? 'Starting Point' : 'Destination'}
@@ -352,7 +355,7 @@ export default function LocationPickerModal({
         {/* Search Bar */}
         <View style={styles.searchContainer}>
           <View style={styles.searchInputContainer}>
-            <Icon name="search" size={20} color="#666" style={styles.searchIcon} />
+            <Icon name="search" size={20} color={colors.textSecondary} style={styles.searchIcon} />
             <TextInput
               accessibilityLabel={`Search for ${type === 'origin' ? 'starting point' : 'destination'}`}
               style={styles.searchInput}
@@ -360,7 +363,7 @@ export default function LocationPickerModal({
               value={searchQuery}
               onChangeText={handleSearchChange}
               onFocus={() => setShowSuggestions(true)}
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textTertiary}
             />
             {searchQuery.length > 0 && (
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" 
@@ -370,7 +373,7 @@ export default function LocationPickerModal({
                   setShowSuggestions(false);
                 }}
               >
-                <Icon name="close" size={20} color="#666" />
+                <Icon name="close" size={20} color={colors.textSecondary} />
               </TouchableOpacity>
             )}
           </View>
@@ -380,7 +383,7 @@ export default function LocationPickerModal({
               style={styles.currentLocationButton}
               onPress={handleGetCurrentLocation}
             >
-              <Icon name="my-location" size={20} color="#D32F2F" />
+              <Icon name="my-location" size={20} color={colors.accentText} />
             </TouchableOpacity>
           )}
         </View>
@@ -390,7 +393,7 @@ export default function LocationPickerModal({
           <View style={styles.resultsContainer}>
             {isLoading && (
               <View style={styles.loadingContainer}>
-                <ActivityIndicator size="small" color="#D32F2F" />
+                <ActivityIndicator size="small" color={colors.accentText} />
               </View>
             )}
             <FlatList
@@ -409,6 +412,7 @@ export default function LocationPickerModal({
             ref={mapRef}
             style={styles.map}
             provider={PROVIDER_GOOGLE}
+            userInterfaceStyle={colors.isDark ? 'dark' : 'light'}
             initialRegion={mapRegion}
             onPress={handleMapPress}
             showsUserLocation
@@ -421,21 +425,21 @@ export default function LocationPickerModal({
                   longitude: selectedLocation.lng,
                 }}
                 title={selectedLocation.desc}
-                pinColor={type === 'origin' ? '#003087' : '#D32F2F'}
+                pinColor={type === 'origin' ? colors.primaryText : colors.accentText}
               />
             )}
           </MapView>
 
           {/* Map Instructions */}
           <View style={styles.mapInstructions}>
-            <Icon name="touch-app" size={16} color="#666" />
+            <Icon name="touch-app" size={16} color={colors.textSecondary} />
             <Text style={styles.instructionText}>Tap on the map to select a location</Text>
           </View>
 
           {/* Loading Overlay */}
           {isLoading && (
             <View style={styles.mapLoadingOverlay}>
-              <ActivityIndicator size="large" color="#D32F2F" />
+              <ActivityIndicator size="large" color={colors.accentText} />
             </View>
           )}
         </View>
@@ -450,7 +454,7 @@ export default function LocationPickerModal({
               <Icon 
                 name={type === 'origin' ? 'radio-button-unchecked' : 'location-on'} 
                 size={24} 
-                color={type === 'origin' ? '#003087' : '#D32F2F'} 
+                color={type === 'origin' ? colors.primaryText : colors.accentText} 
               />
               <View style={styles.selectedTextContainer}>
                 <Text style={styles.selectedName} numberOfLines={1}>
@@ -468,7 +472,7 @@ export default function LocationPickerModal({
               onPress={handleConfirm}
             >
               <Text style={styles.confirmButtonText}>Confirm</Text>
-              <Icon name="check" size={20} color="#FFF" />
+              <Icon name="check" size={20} color={colors.textInverse} />
             </TouchableOpacity>
           </View>
         )}
@@ -494,10 +498,10 @@ const getCategoryIcon = (category) => {
   return icons[category] || icons.default;
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFF',
+    backgroundColor: colors.canvas,
   },
   header: {
     flexDirection: 'row',
@@ -506,9 +510,9 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === 'ios' ? hp(6) : hp(4),
     paddingHorizontal: wp(4),
     paddingBottom: hp(2),
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: '#EEE',
+    borderBottomColor: colors.border,
   },
   backButton: {
     padding: 8,
@@ -516,13 +520,13 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: hp(2.2),
     fontWeight: '600',
-    color: '#003087',
+    color: colors.primaryText,
   },
   searchContainer: {
     flexDirection: 'row',
     paddingHorizontal: wp(4),
     paddingVertical: hp(1.5),
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     gap: 10,
   },
@@ -530,7 +534,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F5F5F5',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     paddingHorizontal: 15,
     height: hp(6),
@@ -541,29 +545,29 @@ const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: hp(1.8),
-    color: '#333',
+    color: colors.text,
   },
   currentLocationButton: {
     width: hp(6),
     height: hp(6),
     borderRadius: 12,
-    backgroundColor: '#FFF5F5',
+    backgroundColor: colors.accentSoft,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#D32F2F',
+    borderColor: colors.accent,
   },
   resultsContainer: {
     position: 'absolute',
     top: Platform.OS === 'ios' ? hp(18) : hp(16),
     left: wp(4),
     right: wp(4),
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     maxHeight: hp(30),
     zIndex: 1000,
     elevation: 10,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 8,
@@ -580,13 +584,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: colors.border,
   },
   resultIcon: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: colors.surfaceMuted,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -597,24 +601,24 @@ const styles = StyleSheet.create({
   resultName: {
     fontSize: hp(1.8),
     fontWeight: '500',
-    color: '#333',
+    color: colors.text,
   },
   resultAddress: {
     fontSize: hp(1.5),
-    color: '#666',
+    color: colors.textSecondary,
     marginTop: 2,
   },
   localBadge: {
-    backgroundColor: '#FFF5F5',
+    backgroundColor: colors.accentSoft,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#FFE5E5',
+    borderColor: colors.accentSoft,
   },
   localBadgeText: {
     fontSize: hp(1.3),
-    color: '#D32F2F',
+    color: colors.accentText,
     fontWeight: '500',
   },
   mapContainer: {
@@ -623,7 +627,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     overflow: 'hidden',
     elevation: 5,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -637,7 +641,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.95)',
+    backgroundColor: colors.overlay,
     paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: 20,
@@ -645,11 +649,11 @@ const styles = StyleSheet.create({
   },
   instructionText: {
     fontSize: hp(1.5),
-    color: '#666',
+    color: colors.textSecondary,
   },
   mapLoadingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(255,255,255,0.7)',
+    backgroundColor: colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -660,18 +664,18 @@ const styles = StyleSheet.create({
   popularTitle: {
     fontSize: hp(1.8),
     fontWeight: '600',
-    color: '#003087',
+    color: colors.primaryText,
     marginBottom: hp(1.5),
   },
   popularItem: {
     flex: 1,
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     margin: 5,
     padding: 15,
     borderRadius: 12,
     alignItems: 'center',
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 4,
@@ -680,7 +684,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#FFF5F5',
+    backgroundColor: colors.accentSoft,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
@@ -688,16 +692,16 @@ const styles = StyleSheet.create({
   popularName: {
     fontSize: hp(1.5),
     fontWeight: '500',
-    color: '#333',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 4,
   },
   popularCategory: {
     fontSize: hp(1.3),
-    color: '#666',
+    color: colors.textSecondary,
   },
   selectedCard: {
-    backgroundColor: '#FFF',
+    backgroundColor: colors.surface,
     margin: wp(4),
     marginTop: 0,
     padding: wp(4),
@@ -706,7 +710,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     elevation: 5,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -724,24 +728,24 @@ const styles = StyleSheet.create({
   selectedName: {
     fontSize: hp(1.8),
     fontWeight: '600',
-    color: '#333',
+    color: colors.text,
   },
   selectedAddress: {
     fontSize: hp(1.5),
-    color: '#666',
+    color: colors.textSecondary,
     marginTop: 2,
   },
   confirmButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#D32F2F',
+    backgroundColor: colors.accent,
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 12,
     gap: 6,
   },
   confirmButtonText: {
-    color: '#FFF',
+    color: colors.textInverse,
     fontSize: hp(1.8),
     fontWeight: '600',
   },

@@ -14,12 +14,15 @@ import {
 import { Ionicons } from '@expo/vector-icons'; 
 import { hp, wp } from "../../helpers/common";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import styles from '../../styles/forgotPasswordStyles';
+import stylesMaker from '../../styles/forgotPasswordStyles';
 import { auth } from '../../services/supabase';
 import { showToast } from '../../components/Toast';
 import { useRouter } from 'expo-router';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function ForgotPasswordScreen() {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const router = useRouter(); 
   const insets = useSafeAreaInsets();
 
@@ -71,7 +74,7 @@ export default function ForgotPasswordScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={colors.statusBar} />
       
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.mainWrapper}>
@@ -79,7 +82,7 @@ export default function ForgotPasswordScreen() {
           {/* Header */}
           <View style={styles.header}>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
-              <Ionicons name="chevron-back" size={hp(3.5)} color="black" />
+              <Ionicons name="chevron-back" size={hp(3.5)} color={colors.text} />
             </TouchableOpacity>
           </View>
 
@@ -110,7 +113,7 @@ export default function ForgotPasswordScreen() {
                 // Success State
                 <View style={styles.successContainer}>
                   <View style={styles.successIconContainer}>
-                    <Ionicons name="mail-outline" size={hp(8)} color="#D32F2F" />
+                    <Ionicons name="mail-outline" size={hp(8)} color={colors.accentText} />
                   </View>
                   <Text style={styles.successTitle}>Check your email</Text>
                   <Text style={styles.successText}>
@@ -130,19 +133,19 @@ export default function ForgotPasswordScreen() {
                       <TextInput accessibilityLabel="example@email.com"
                         style={styles.input}
                         placeholder="example@email.com"
-                        placeholderTextColor="#9CA3AF"
+                        placeholderTextColor={colors.textTertiary}
                         value={email}
                         onChangeText={setEmail}
                         keyboardType="email-address"
                         autoCapitalize="none"
                       />
-                      <Ionicons name="mail-outline" size={hp(2.5)} color="#9CA3AF" />
+                      <Ionicons name="mail-outline" size={hp(2.5)} color={colors.textTertiary} />
                     </View>
                   </View>
 
                   {/* Info */}
                   <View style={styles.infoContainer}>
-                    <Ionicons name="information-circle-outline" size={hp(2)} color="#6B7280" />
+                    <Ionicons name="information-circle-outline" size={hp(2)} color={colors.textSecondary} />
                     <Text style={styles.infoText}>
                       Enter the email address associated with your account.
                     </Text>

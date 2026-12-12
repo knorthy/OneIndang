@@ -1,11 +1,10 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { hp, wp } from '../helpers/common';
-import { COLORS } from '../constants/theme';
 
-export default StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   header: {
@@ -14,12 +13,12 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: wp(5),
     paddingVertical: hp(2),
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   headerTitle: {
     fontSize: hp(2.2),
     fontWeight: '700',
-    color: COLORS.primary, // Brand Blue
+    color: colors.primaryText, // Brand Blue
     flex: 1,
     textAlign: 'center',
     marginHorizontal: wp(2),
@@ -28,14 +27,14 @@ export default StyleSheet.create({
     padding: wp(5),
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: wp(5),
     marginBottom: hp(3),
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: colors.border,
     elevation: 3,
-    shadowColor: "#000",
+    shadowColor: colors.shadow,
     shadowOpacity: 0.05,
     shadowRadius: 8,
   },
@@ -48,7 +47,7 @@ export default StyleSheet.create({
     width: hp(6),
     height: hp(6),
     borderRadius: hp(3),
-    backgroundColor: COLORS.lightBlueBg,
+    backgroundColor: colors.primarySoft,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: wp(4),
@@ -57,7 +56,7 @@ export default StyleSheet.create({
     flex: 1,
     fontSize: hp(2),
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: colors.text,
   },
   contactRow: {
     flexDirection: 'row',
@@ -67,19 +66,19 @@ export default StyleSheet.create({
   contactText: {
     flex: 1,
     fontSize: hp(1.8),
-    color: '#333',
+    color: colors.text,
     lineHeight: hp(2.5),
   },
   sectionTitle: {
     fontSize: hp(2.2),
     fontWeight: '700',
-    color: COLORS.primary, // Brand Blue
+    color: colors.primaryText, // Brand Blue
     marginBottom: hp(1.5),
     marginTop: hp(0.5),
   },
   description: {
     fontSize: hp(1.9),
-    color: '#444',
+    color: colors.text,
     lineHeight: hp(3),
     marginBottom: hp(2),
   },
@@ -94,14 +93,14 @@ export default StyleSheet.create({
   bulletPoint: {
     fontSize: hp(2.2),
     marginRight: wp(2),
-    color: '#333',
+    color: colors.text,
     lineHeight: hp(3),
     width: wp(6), 
   },
   bulletText: {
     flex: 1,
     fontSize: hp(1.9),
-    color: '#444',
+    color: colors.text,
     lineHeight: hp(3),
   },
   footer: {
@@ -109,24 +108,26 @@ export default StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: wp(5),
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.border,
   },
   applyButton: {
-    backgroundColor: COLORS.secondary, // Brand Red
+    backgroundColor: colors.accent, // Brand Red
     paddingVertical: hp(2),
     borderRadius: 30,
     alignItems: 'center',
     elevation: 5,
-    shadowColor: COLORS.secondary,
+    shadowColor: colors.accent,
     shadowOpacity: 0.3,
     shadowRadius: 5,
   },
   applyButtonText: {
-    color: '#fff',
+    color: colors.textInverse,
     fontSize: hp(2),
     fontWeight: 'bold',
   },
 });
+
+export default makeStyles;

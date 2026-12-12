@@ -3,9 +3,12 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, StatusBar, Alert, 
 import { useRouter } from 'expo-router';
 import { supabase } from '../services/supabase'; 
 import { Ionicons } from '@expo/vector-icons';
-import * as Linking from 'expo-linking'; 
+import * as Linking from 'expo-linking';
+import { useColors, useStyles } from '../hooks/use-colors'; 
 
 export default function ResetPasswordScreen() {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const router = useRouter();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -135,11 +138,11 @@ export default function ResetPasswordScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={colors.statusBar} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.iconContainer}>
-            <Ionicons name="lock-closed-outline" size={80} color="#003087" />
+            <Ionicons name="lock-closed-outline" size={80} color={colors.primaryText} />
         </View>
         
         <Text style={styles.title}>Set New Password</Text>
@@ -147,8 +150,8 @@ export default function ResetPasswordScreen() {
         {/* Status Indicator */}
         <Text accessibilityLiveRegion="polite" style={[
             styles.statusText, 
-            status.includes('Error') ? {color: 'red', backgroundColor: '#FFEBEE'} : 
-            status.includes('Verified') || status.includes('active') ? {color: 'green', backgroundColor: '#E8F5E9'} : {}
+            status.includes('Error') ? {color: 'red', backgroundColor: colors.accentSoft} : 
+            status.includes('Verified') || status.includes('active') ? {color: 'green', backgroundColor: colors.successSoft} : {}
         ]}>
             {status}
         </Text>
@@ -160,7 +163,7 @@ export default function ResetPasswordScreen() {
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textTertiary}
             />
         </View>
 
@@ -171,7 +174,7 @@ export default function ResetPasswordScreen() {
                 secureTextEntry
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textTertiary}
             />
         </View>
 
@@ -188,14 +191,14 @@ export default function ResetPasswordScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: 'white' },
+const makeStyles = (colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surface },
   content: { flexGrow: 1, padding: 20, justifyContent: 'center' },
   iconContainer: { alignItems: 'center', marginBottom: 20 },
-  title: { fontSize: 24, fontWeight: 'bold', color: '#003087', marginBottom: 10, textAlign: 'center' },
-  statusText: { fontSize: 14, color: '#666', marginBottom: 20, textAlign: 'center', backgroundColor: '#F3F4F6', padding: 8, borderRadius: 8, overflow: 'hidden' },
+  title: { fontSize: 24, fontWeight: 'bold', color: colors.primaryText, marginBottom: 10, textAlign: 'center' },
+  statusText: { fontSize: 14, color: colors.textSecondary, marginBottom: 20, textAlign: 'center', backgroundColor: colors.surfaceMuted, padding: 8, borderRadius: 8, overflow: 'hidden' },
   inputContainer: { marginBottom: 15 },
-  input: { height: 50, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 15, fontSize: 16, backgroundColor: '#F9FAFB', color: '#333' },
-  button: { backgroundColor: '#D32F2F', height: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 10, shadowColor: "#D32F2F", shadowOffset: {width: 0, height: 4}, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
-  buttonText: { color: 'white', fontSize: 16, fontWeight: 'bold' }
+  input: { height: 50, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 15, fontSize: 16, backgroundColor: colors.surfaceMuted, color: colors.text },
+  button: { backgroundColor: colors.accent, height: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 10, shadowColor: colors.accent, shadowOffset: {width: 0, height: 4}, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
+  buttonText: { color: colors.textInverse, fontSize: 16, fontWeight: 'bold' }
 });

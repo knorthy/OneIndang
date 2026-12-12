@@ -15,11 +15,14 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router'; 
 import { hp, wp } from '../../helpers/common'; 
-import { styles, BRAND_RED, SUCCESS_COLOR, DISABLED_RED } from '../../styles/signupStyles';
+import { styles as stylesMaker } from '../../styles/signupStyles';
 import { showToast } from '../../components/Toast';
 import { auth } from '../../services/supabase';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 const AccountSetupScreen = () => {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const insets = useSafeAreaInsets();
   const router = useRouter(); 
   
@@ -260,19 +263,19 @@ const AccountSetupScreen = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar style="dark" />
+      <StatusBar style={colors.isDark ? 'light' : 'dark'} />
       
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.mainWrapper}>
             
           <View style={styles.header}>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={handleBack}>
-              <Ionicons name="chevron-back" size={hp(3.5)} color="black" />
+              <Ionicons name="chevron-back" size={hp(3.5)} color={colors.text} />
             </TouchableOpacity>
             
             <View style={styles.progressContainer}>
-                <View style={[styles.progressSegment, { backgroundColor: BRAND_RED }]} />
-                <View style={[styles.progressSegment, { backgroundColor: currentStep === 2 ? BRAND_RED : '#F0F0F0' }]} />
+                <View style={[styles.progressSegment, { backgroundColor: colors.accent }]} />
+                <View style={[styles.progressSegment, { backgroundColor: currentStep === 2 ? colors.accent : colors.surfaceSunken }]} />
             </View>
           </View>
 
@@ -301,7 +304,7 @@ const AccountSetupScreen = () => {
                                     style={[styles.phoneInput, errors.phone && styles.inputError]}
                                     value={phone}
                                     placeholder="Enter mobile number" 
-                                    placeholderTextColor="#9CA3AF"
+                                    placeholderTextColor={colors.textTertiary}
                                     onChangeText={handlePhoneChange}
                                     keyboardType="number-pad"
                                     maxLength={10} 
@@ -314,7 +317,7 @@ const AccountSetupScreen = () => {
                                 <TextInput accessibilityLabel="Enter your full name"
                                     style={[styles.input, errors.fullName && styles.inputError]}
                                     placeholder="Enter your full name"
-                                    placeholderTextColor="#9CA3AF"
+                                    placeholderTextColor={colors.textTertiary}
                                     value={fullName}
                                     onChangeText={handleNameChange}
                                 />
@@ -326,7 +329,7 @@ const AccountSetupScreen = () => {
                                     style={[styles.input, errors.email && styles.inputError]}
                                     value={email}
                                     placeholder="Enter your email"
-                                    placeholderTextColor="#9CA3AF"
+                                    placeholderTextColor={colors.textTertiary}
                                     onChangeText={handleEmailChange}
                                     keyboardType="email-address"
                                     autoCapitalize="none"
@@ -339,7 +342,7 @@ const AccountSetupScreen = () => {
                                 <TextInput accessibilityLabel="Password"
                                     style={styles.passwordInput}
                                     placeholder="Password"
-                                    placeholderTextColor="#9CA3AF"
+                                    placeholderTextColor={colors.textTertiary}
                                     secureTextEntry={!showPassword}
                                     value={password}
                                     onChangeText={(t) => {
@@ -348,17 +351,17 @@ const AccountSetupScreen = () => {
                                     }}
                                 />
                                 <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
-                                    <Ionicons name={showPassword ? "eye-outline" : "eye-off-outline"} size={hp(2.5)} color="black" />
+                                    <Ionicons name={showPassword ? "eye-outline" : "eye-off-outline"} size={hp(2.5)} color={colors.text} />
                                 </TouchableOpacity>
                                 </View>
 
                                 <View style={styles.criteriaContainer}>
                                 <View style={styles.criteriaRow}>
-                                    <Feather name={passwordCriteria.length ? "check" : "x"} size={hp(1.8)} color={passwordCriteria.length ? SUCCESS_COLOR : BRAND_RED} />
+                                    <Feather name={passwordCriteria.length ? "check" : "x"} size={hp(1.8)} color={passwordCriteria.length ? colors.success : colors.accentText} />
                                     <Text style={[styles.criteriaText, passwordCriteria.length && styles.criteriaTextSuccess]}>At least 8 characters</Text>
                                 </View>
                                 <View style={styles.criteriaRow}>
-                                    <Feather name={passwordCriteria.format ? "check" : "x"} size={hp(1.8)} color={passwordCriteria.format ? SUCCESS_COLOR : BRAND_RED} />
+                                    <Feather name={passwordCriteria.format ? "check" : "x"} size={hp(1.8)} color={passwordCriteria.format ? colors.success : colors.accentText} />
                                     <Text style={[styles.criteriaText, passwordCriteria.format && styles.criteriaTextSuccess]}>Must include letters and numbers</Text>
                                 </View>
                                 </View>
@@ -384,7 +387,7 @@ const AccountSetupScreen = () => {
                               ref={(ref) => (inputRefs.current[index] = ref)}
                               style={[
                                 styles.otpBox,
-                                { borderColor: digit ? BRAND_RED : '#E5E7EB' }
+                                { borderColor: digit ? colors.accent : colors.border }
                               ]}
                               keyboardType="number-pad"
                               maxLength={1}
@@ -419,7 +422,7 @@ const AccountSetupScreen = () => {
                             activeOpacity={0.8}
                             onPress={validateAndSubmit}
                             disabled={isLoading}
-                            style={[styles.button, { backgroundColor: isLoading ? DISABLED_RED : BRAND_RED }]}
+                            style={[styles.button, { backgroundColor: isLoading ? colors.disabledFill : colors.accent }]}
                         >
                             <Text style={styles.buttonText}>
                                 {isLoading ? 'Creating Account...' : 'Create Account'}
@@ -432,7 +435,7 @@ const AccountSetupScreen = () => {
                             onPress={handleVerifyOtp} 
                             style={[
                                 styles.button, 
-                                { backgroundColor: isFullCode ? BRAND_RED : DISABLED_RED }
+                                { backgroundColor: isFullCode ? colors.accent : colors.disabledFill }
                             ]}
                         >
                             <Text style={styles.buttonText}>

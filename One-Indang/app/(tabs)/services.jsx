@@ -11,10 +11,13 @@ import {
 import { router } from 'expo-router'; 
 import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 import { hp, wp } from '../../helpers/common';
-import { styles, COLORS } from '../../styles/servicesStyles';
+import { styles as stylesMaker } from '../../styles/servicesStyles';
 import { E_SERVICES, FEATURED_SERVICES, POPULAR_SERVICES, SERVICE_GUIDES } from '../../constants/servicesData';
+import { useColors, useStyles } from '../../hooks/use-colors';
 
 export default function ServicesScreen() {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
   const [searchQuery, setSearchQuery] = useState('');
 
   // --- FILTER LOGIC ---
@@ -46,13 +49,13 @@ export default function ServicesScreen() {
   return (
     <SafeAreaView style={styles.container}>
       {/* Note: We removed Stack.Screen here because _layout handles it now */}
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Services</Text>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn}>
-          <Ionicons name="notifications-outline" size={hp(3)} color={COLORS.primary} />
+          <Ionicons name="notifications-outline" size={hp(3)} color={colors.primaryText} />
         </TouchableOpacity>
       </View>
 
@@ -63,17 +66,17 @@ export default function ServicesScreen() {
       >
         {/* Search Bar */}
         <View style={styles.searchContainer}>
-          <Ionicons name="search" size={hp(2.5)} color="#999" style={styles.searchIcon} />
+          <Ionicons name="search" size={hp(2.5)} color={colors.textTertiary} style={styles.searchIcon} />
           <TextInput accessibilityLabel="Search" 
             style={styles.searchInput} 
             placeholder="Search..." 
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textTertiary}
             value={searchQuery}
             onChangeText={text => setSearchQuery(text)}
           />
           {searchQuery.length > 0 && (
             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
-               <Ionicons name="close-circle" size={hp(2.5)} color="#999" />
+               <Ionicons name="close-circle" size={hp(2.5)} color={colors.textTertiary} />
             </TouchableOpacity>
           )}
         </View>
@@ -95,8 +98,8 @@ export default function ServicesScreen() {
                   params: { id: service.id }
                 })}
               >
-                <View style={[styles.cardIconBox, { backgroundColor: service.color === COLORS.primary ? COLORS.lightBlueBg : COLORS.lightRedBg }]}>
-                  <MaterialCommunityIcons name={service.icon} size={hp(3)} color={service.color} />
+                <View style={[styles.cardIconBox, { backgroundColor: colors[service.tone + 'Soft'] }]}>
+                  <MaterialCommunityIcons name={service.icon} size={hp(3)} color={colors[service.tone + 'Text']} />
                 </View>
                 <View style={styles.cardContent}>
                   <Text style={styles.cardTitle}>{service.title}</Text>
@@ -117,8 +120,8 @@ export default function ServicesScreen() {
             <View style={styles.eServicesGrid}>
               {filteredEServices.map((item) => (
                 <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.eServiceItem}>
-                  <View style={[styles.iconBox, { backgroundColor: item.color === COLORS.primary ? COLORS.lightBlueBg : COLORS.lightRedBg }]}>
-                    <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={item.color} />
+                  <View style={[styles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
+                    <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                   </View>
                   <Text style={styles.gridLabel}>{item.title}</Text>
                 </TouchableOpacity>
@@ -146,7 +149,7 @@ export default function ServicesScreen() {
                   onPress={() => router.push({ pathname: '/(services)/detail', params: { id: item.id } })}
                 >
                    <View style={styles.featuredIconContainer}>
-                      {renderIcon(item.library, item.icon, hp(3.5), item.color)}
+                      {renderIcon(item.library, item.icon, hp(3.5), colors[item.tone + 'Text'])}
                    </View>
                    <Text style={styles.featuredTitle}>{item.title}</Text>
                 </TouchableOpacity>
@@ -176,7 +179,7 @@ export default function ServicesScreen() {
                   })}
                 >
                   <Text style={styles.listItemText}>{guide.title}</Text>
-                  <Ionicons name="chevron-forward" size={hp(2.5)} color={COLORS.textGray} />
+                  <Ionicons name="chevron-forward" size={hp(2.5)} color={colors.textSecondary} />
                 </TouchableOpacity>
               ))}
             </View>
@@ -190,8 +193,8 @@ export default function ServicesScreen() {
          filteredFeatured.length === 0 && 
          filteredGuides.length === 0 && (
           <View style={{ alignItems: 'center', marginTop: hp(5) }}>
-            <Ionicons name="search-outline" size={hp(8)} color="#ddd" />
-            <Text style={{ color: '#999', marginTop: 10 }}>No services found matching "{searchQuery}"</Text>
+            <Ionicons name="search-outline" size={hp(8)} color={colors.textTertiary} />
+            <Text style={{ color: colors.textTertiary, marginTop: 10 }}>No services found matching "{searchQuery}"</Text>
           </View>
         )}
 
