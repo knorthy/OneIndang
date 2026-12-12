@@ -16,6 +16,7 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { TYPE } from '../../constants/type';
 
 export default function GuideScreen() {
   const colors = useColors();
@@ -66,7 +67,7 @@ export default function GuideScreen() {
       <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <View style={styles.header}>
            <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()}><Ionicons name="arrow-back" size={24} /></Touchable>
-           <Text style={{marginLeft: 10, fontSize: 16}}>Category "{categoryId}" not found</Text>
+           <Text style={{marginLeft: 10, fontSize: TYPE.body}}>Category "{categoryId}" not found</Text>
         </View>
       </SafeAreaView>
     );

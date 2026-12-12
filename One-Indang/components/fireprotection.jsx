@@ -6,6 +6,7 @@ import { wp, hp } from '../helpers/common';
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { TYPE } from '../constants/type';
 
 const FireProtectionContent = ({ onCall, onClose }) => {
   const colors = useColors();
@@ -65,12 +66,12 @@ const FireProtectionContent = ({ onCall, onClose }) => {
 const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, paddingHorizontal: wp(6) },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: hp(2) },
-  title: { fontSize: wp(6), fontWeight: 'bold' },
+  title: { fontSize: TYPE.heading, fontWeight: 'bold' },
   section: { marginBottom: hp(3) },
-  stationName: { fontSize: wp(4.5), fontWeight: 'bold', color: colors.text },
-  address: { fontSize: wp(3.5), color: colors.textSecondary, marginVertical: hp(0.5) },
+  stationName: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.text },
+  address: { fontSize: TYPE.label, color: colors.textSecondary, marginVertical: hp(0.5) },
   numberRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surfaceMuted, padding: wp(4), borderRadius: wp(5), marginTop: hp(1) },
-  numberText: { fontSize: wp(4), color: colors.text },
+  numberText: { fontSize: TYPE.body, color: colors.text },
   actions: { flexDirection: 'row' }
 });
 

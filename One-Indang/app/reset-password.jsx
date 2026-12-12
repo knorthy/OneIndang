@@ -6,7 +6,8 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from '../components/Touchable';
-import ColumnScrollView from '../components/ColumnScrollView'; 
+import ColumnScrollView from '../components/ColumnScrollView';
+import { TYPE } from '../constants/type'; 
 
 export default function ResetPasswordScreen() {
   const colors = useColors();
@@ -197,10 +198,10 @@ const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   content: { flexGrow: 1, padding: 20, justifyContent: 'center' },
   iconContainer: { alignItems: 'center', marginBottom: 20 },
-  title: { fontSize: 24, fontWeight: 'bold', color: colors.primaryText, marginBottom: 10, textAlign: 'center' },
-  statusText: { fontSize: 14, color: colors.textSecondary, marginBottom: 20, textAlign: 'center', backgroundColor: colors.surfaceMuted, padding: 8, borderRadius: 8, overflow: 'hidden' },
+  title: { fontSize: TYPE.heading, fontWeight: 'bold', color: colors.primaryText, marginBottom: 10, textAlign: 'center' },
+  statusText: { fontSize: TYPE.label, color: colors.textSecondary, marginBottom: 20, textAlign: 'center', backgroundColor: colors.surfaceMuted, padding: 8, borderRadius: 8, overflow: 'hidden' },
   inputContainer: { marginBottom: 15 },
-  input: { height: 50, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 15, fontSize: 16, backgroundColor: colors.surfaceMuted, color: colors.text },
-  button: { backgroundColor: colors.accent, height: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 10, shadowColor: colors.accent, shadowOffset: {width: 0, height: 4}, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
-  buttonText: { color: colors.textInverse, fontSize: 16, fontWeight: 'bold' }
+  input: { minHeight: 50, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 15, fontSize: TYPE.body, backgroundColor: colors.surfaceMuted, color: colors.text },
+  button: { backgroundColor: colors.accent, minHeight: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 10, shadowColor: colors.accent, shadowOffset: {width: 0, height: 4}, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
+  buttonText: { color: colors.textInverse, fontSize: TYPE.body, fontWeight: 'bold' }
 });

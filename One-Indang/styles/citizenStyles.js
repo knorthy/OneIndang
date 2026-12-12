@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors) => StyleSheet.create({
   container: {
@@ -17,7 +18,7 @@ const makeStyles = (colors) => StyleSheet.create({
     padding: 5,
   },
   headerTitle: {
-    fontSize: 22,
+    fontSize: TYPE.heading,
     fontWeight: 'bold',
     color: colors.text,
   },
@@ -41,14 +42,14 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: TYPE.body,
     color: colors.text,
   },
   sectionContainer: {
     marginBottom: 25,
   },
   categoryTitle: {
-    fontSize: 19,
+    fontSize: TYPE.title,
     fontWeight: '700',
     color: colors.primaryText, // Indang Blue
     marginBottom: 15,
@@ -82,7 +83,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   cardTitle: {
     flex: 1,
-    fontSize: 16,
+    fontSize: TYPE.body,
     fontWeight: 'bold',
     color: colors.text,
     lineHeight: 22,
@@ -100,7 +101,7 @@ const makeStyles = (colors) => StyleSheet.create({
     marginTop: 2, 
   },
   detailText: {
-    fontSize: 14,
+    fontSize: TYPE.label,
     color: colors.textSecondary,
     flex: 1,
     lineHeight: 20,

@@ -20,6 +20,7 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { TYPE } from '../../constants/type';
 
 const HomeScreen = () => {
   const colors = useColors();
@@ -111,8 +112,8 @@ const HomeScreen = () => {
                                          <FontAwesome5 name="university" size={hp(2.5)} color={colors.primaryText} />
                                      </View>
                                      <View>
-                                     <Text style={{ fontWeight: '700', fontSize: hp(2), color: colors.text }}>Student Affairs</Text>
-                                     <Text style={{ color: colors.textSecondary, fontSize: hp(1.6) }}>Gov / Agency</Text>
+                                     <Text style={{ fontWeight: '700', fontSize: TYPE.body, color: colors.text }}>Student Affairs</Text>
+                                     <Text style={{ color: colors.textSecondary, fontSize: TYPE.label }}>Gov / Agency</Text>
                                      </View>
                                  </View>
                                  <View style={{ flexDirection: 'row', gap: wp(4) }}>
@@ -136,8 +137,8 @@ const HomeScreen = () => {
                                     style={styles.agentImage}
                                     />
                                     <View>
-                                    <Text style={{ fontWeight: '700', fontSize: hp(2), color: colors.text }}>John Doe</Text>
-                                    <Text style={{ color: colors.textSecondary, fontSize: hp(1.6) }}>Owner</Text>
+                                    <Text style={{ fontWeight: '700', fontSize: TYPE.body, color: colors.text }}>John Doe</Text>
+                                    <Text style={{ color: colors.textSecondary, fontSize: TYPE.label }}>Owner</Text>
                                     </View>
                                 </View>
                                 <View style={{ flexDirection: 'row', gap: wp(4) }}>
@@ -260,15 +261,15 @@ const HomeScreen = () => {
               {/* Tag & Rating */}
               <View style={styles.flexRowBetween}>
                  <View style={[styles.blueTag, { backgroundColor: colors.primarySoft }]}>
-                    <Text style={{ color: colors.primaryText, fontWeight: '600', fontSize: hp(1.6) }}>
+                    <Text style={{ color: colors.primaryText, fontWeight: '600', fontSize: TYPE.label }}>
                       {item.type}
                     </Text>
                  </View>
                  {item.type !== 'Scholarship' && (
                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                       <Ionicons name="star" size={hp(2)} color={colors.star} />
-                      <Text style={{ fontWeight: 'bold', fontSize: hp(1.8) }}>{item.rating}</Text>
-                      <Text style={{ color: colors.textSecondary, fontSize: hp(1.6) }}>(365 reviews)</Text>
+                      <Text style={{ fontWeight: 'bold', fontSize: TYPE.body }}>{item.rating}</Text>
+                      <Text style={{ color: colors.textSecondary, fontSize: TYPE.label }}>(365 reviews)</Text>
                    </View>
                  )}
               </View>
@@ -301,10 +302,10 @@ const HomeScreen = () => {
         {/* Bottom Footer - Button Changes based on Type */}
         <View style={styles.footerBar}>
            <View>
-              <Text style={{ color: colors.textTertiary, fontSize: hp(1.6), fontWeight: '500' }}>Total Price</Text>
-              <Text style={{ color: colors.primaryText, fontSize: hp(2.5), fontWeight: '700' }}>
+              <Text style={{ color: colors.textTertiary, fontSize: TYPE.label, fontWeight: '500' }}>Total Price</Text>
+              <Text style={{ color: colors.primaryText, fontSize: TYPE.title, fontWeight: '700' }}>
                  {item.type === 'Scholarship' ? item.price : `₱${item.price}`}
-                 {item.type !== 'Scholarship' && <Text style={{ fontSize: hp(1.6), fontWeight: '400' }}> /month</Text>}
+                 {item.type !== 'Scholarship' && <Text style={{ fontSize: TYPE.label, fontWeight: '400' }}> /month</Text>}
               </Text>
            </View>
            <Touchable accessibilityRole="button" style={[styles.bookBtn, { backgroundColor: colors.primary }]}>

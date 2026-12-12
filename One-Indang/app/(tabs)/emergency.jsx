@@ -8,7 +8,7 @@ import {
   Alert,
 } from "react-native";
 import { Stack } from "expo-router";
-import { hp, wp } from "../../helpers/common";
+import { wp } from "../../helpers/common";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Clipboard from 'expo-clipboard';
 import stylesMaker from '../../styles/emergencyStyles';

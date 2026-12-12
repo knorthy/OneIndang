@@ -10,11 +10,12 @@ import {
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { hp, wp } from '../../helpers/common';
+import { hp } from '../../helpers/common';
 import { auth } from '../../services/supabase';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { TYPE } from '../../constants/type';
 
 
 export default function RestaurantDetailsScreen() {
@@ -219,17 +220,17 @@ const makeStyles = (colors) => StyleSheet.create({
   scrollContent: { padding: 20, paddingBottom: 100 },
   titleSection: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 },
   badge: { backgroundColor: colors.warningSoft, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
-  badgeText: { color: colors.star, fontWeight: 'bold', fontSize: 12 },
+  badgeText: { color: colors.star, fontWeight: 'bold', fontSize: TYPE.caption },
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   ratingText: { color: colors.textSecondary, fontWeight: '600' },
   
-  restaurantName: { fontSize: 26, fontWeight: 'bold', color: colors.text, marginVertical: 5 },
-  locationText: { color: colors.textSecondary, fontSize: 14, marginBottom: 20 },
+  restaurantName: { fontSize: TYPE.display, fontWeight: 'bold', color: colors.text, marginVertical: 5 },
+  locationText: { color: colors.textSecondary, fontSize: TYPE.label, marginBottom: 20 },
   
   tabContainer: { flexDirection: 'row', gap: 20, borderBottomWidth: 1, borderBottomColor: colors.border, marginBottom: 20 },
   tab: { paddingBottom: 10, borderBottomWidth: 2, borderBottomColor: 'transparent' },
   activeTab: { borderBottomColor: colors.accent },
-  tabText: { fontSize: 16, color: colors.textTertiary, fontWeight: '500' },
+  tabText: { fontSize: TYPE.body, color: colors.textTertiary, fontWeight: '500' },
   activeTabText: { color: colors.accentText, fontWeight: '700' },
   
   infoRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 },
@@ -237,31 +238,31 @@ const makeStyles = (colors) => StyleSheet.create({
   infoText: { color: colors.text, fontWeight: '500' },
   
   divider: { height: 1, backgroundColor: colors.surfaceSunken, marginBottom: 20 },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text, marginBottom: 8 },
+  sectionTitle: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.text, marginBottom: 8 },
   description: { color: colors.textSecondary, lineHeight: 22 },
   
   contactRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
   contactAvatar: { width: 50, height: 50, borderRadius: 25 },
-  contactName: { fontSize: 16, fontWeight: 'bold', color: colors.text },
-  contactRole: { color: colors.textSecondary, fontSize: 12 },
+  contactName: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.text },
+  contactRole: { color: colors.textSecondary, fontSize: TYPE.caption },
   contactBtn: { backgroundColor: colors.accentSoft, padding: 10, borderRadius: 12, marginLeft: 10 },
   
   bottomBar: { position: 'absolute', bottom: 0, width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, backgroundColor: colors.surface, elevation: 20, borderTopWidth: 1, borderTopColor: colors.border },
-  avgLabel: { color: colors.textTertiary, fontSize: 12 },
-  priceText: { color: colors.accentText, fontSize: 22, fontWeight: 'bold' },
-  perPerson: { color: colors.textTertiary, fontSize: 12, fontWeight: 'normal' },
+  avgLabel: { color: colors.textTertiary, fontSize: TYPE.caption },
+  priceText: { color: colors.accentText, fontSize: TYPE.heading, fontWeight: 'bold' },
+  perPerson: { color: colors.textTertiary, fontSize: TYPE.caption, fontWeight: 'normal' },
   orderButton: { backgroundColor: colors.accent, paddingVertical: 14, paddingHorizontal: 40, borderRadius: 12 },
-  orderButtonText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  orderButtonText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
 
   // Auth Modal Styles
   modalOverlay: { flex: 1, backgroundColor: colors.scrim, justifyContent: 'center', alignItems: 'center', padding: 20 },
   modalContent: { backgroundColor: colors.surface, borderRadius: 20, padding: 24, width: '100%', maxWidth: 340, alignItems: 'center' },
   modalClose: { position: 'absolute', top: 12, right: 12, padding: 4 },
   modalIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: colors.accentSoft, justifyContent: 'center', alignItems: 'center', marginBottom: 16 },
-  modalTitle: { fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 },
-  modalMessage: { fontSize: 14, color: colors.textSecondary, textAlign: 'center', marginBottom: 24, lineHeight: 20 },
+  modalTitle: { fontSize: TYPE.heading, fontWeight: 'bold', color: colors.text, marginBottom: 8 },
+  modalMessage: { fontSize: TYPE.label, color: colors.textSecondary, textAlign: 'center', marginBottom: 24, lineHeight: 20 },
   modalPrimaryBtn: { backgroundColor: colors.accent, paddingVertical: 14, paddingHorizontal: 32, borderRadius: 12, width: '100%', alignItems: 'center', marginBottom: 12 },
-  modalPrimaryBtnText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  modalPrimaryBtnText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
   modalSecondaryBtn: { backgroundColor: colors.surfaceMuted, paddingVertical: 14, paddingHorizontal: 32, borderRadius: 12, width: '100%', alignItems: 'center' },
-  modalSecondaryBtnText: { color: colors.text, fontWeight: '600', fontSize: 16 },
+  modalSecondaryBtnText: { color: colors.text, fontWeight: '600', fontSize: TYPE.body },
 });

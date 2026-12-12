@@ -8,11 +8,12 @@ import { useRouter, useLocalSearchParams, Stack } from 'expo-router';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import * as Location from 'expo-location';
 
-import { hp, wp } from '../../helpers/common';
+import { wp } from '../../helpers/common';
 import { useCart } from '../../context/CartContext';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { TYPE } from '../../constants/type';
 
 // Default Map Region (Indang, Cavite)
 const INITIAL_REGION = {
@@ -373,47 +374,47 @@ const makeStyles = (colors) => StyleSheet.create({
   flexContainer: { flex: 1, flexDirection: 'column' },
   header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface, elevation: 2 },
   backBtn: { marginRight: 15 },
-  headerTitle: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
+  headerTitle: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
   scrollContent: { padding: wp(5) },
   section: { marginBottom: 25 },
   sectionHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', color: colors.primaryText },
-  mapLinkText: { color: colors.accentText, fontWeight: 'bold', fontSize: 14 },
+  sectionTitle: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.primaryText },
+  mapLinkText: { color: colors.accentText, fontWeight: 'bold', fontSize: TYPE.label },
   addressBox: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 12, padding: 15, elevation: 2, alignItems: 'center' },
   mapPreview: { width: 45, height: 45, borderRadius: 25, backgroundColor: colors.accentSoft, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
   addressInputContainer: { flex: 1 },
-  addressLabel: { fontSize: 12, color: colors.textSecondary, marginBottom: 2 },
-  addressInput: { fontSize: 15, color: colors.text, fontWeight: '500', padding: 0, maxHeight: 60 },
+  addressLabel: { fontSize: TYPE.caption, color: colors.textSecondary, marginBottom: 2 },
+  addressInput: { fontSize: TYPE.body, color: colors.text, fontWeight: '500', padding: 0, maxHeight: 60 },
   noteContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 12, backgroundColor: colors.surface, padding: 12, borderRadius: 12, elevation: 1 },
-  noteInput: { flex: 1, fontSize: 14, color: colors.text, padding: 0 },
+  noteInput: { flex: 1, fontSize: TYPE.label, color: colors.text, padding: 0 },
   paymentOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12, marginBottom: 10, elevation: 1, borderWidth: 1, borderColor: 'transparent' },
   activePaymentOption: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   unavailableOption: { opacity: 0.7, backgroundColor: colors.surfaceMuted },
-  paymentText: { fontSize: 15, color: colors.text, marginLeft: 12, fontWeight: '500' },
+  paymentText: { fontSize: TYPE.body, color: colors.text, marginLeft: 12, fontWeight: '500' },
   activePaymentText: { color: colors.accentText, fontWeight: '700' },
-  unavailableText: { fontSize: 10, color: colors.textTertiary, marginLeft: 12, marginTop: 2 },
+  unavailableText: { fontSize: TYPE.caption, color: colors.textTertiary, marginLeft: 12, marginTop: 2 },
   radioCircle: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.borderStrong, justifyContent: 'center', alignItems: 'center' },
   activeRadioCircle: { borderColor: colors.accent },
   radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.accent },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12 },
-  summaryLabel: { fontSize: 16, color: colors.primaryText },
-  summaryTotal: { fontSize: 18, fontWeight: 'bold', color: colors.accentText },
+  summaryLabel: { fontSize: TYPE.body, color: colors.primaryText },
+  summaryTotal: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.accentText },
   footer: { backgroundColor: colors.surface, padding: wp(5), borderTopWidth: 1, borderTopColor: colors.border, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', elevation: 10 },
   footerTextContainer: { justifyContent: 'center' },
-  footerTotalLabel: { fontSize: 12, color: colors.textSecondary },
-  footerTotalValue: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
+  footerTotalLabel: { fontSize: TYPE.caption, color: colors.textSecondary },
+  footerTotalValue: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
   placeOrderBtn: { backgroundColor: colors.accent, paddingVertical: 14, paddingHorizontal: 30, borderRadius: 10, elevation: 3 },
-  placeOrderText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  placeOrderText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
   mapContainer: { flex: 1, position: 'relative' },
   map: { flex: 1 },
   markerFixed: { position: 'absolute', top: '50%', left: '50%', marginLeft: -24, marginTop: -48, alignItems: 'center', justifyContent: 'center' },
   mapHeader: { position: 'absolute', top: Platform.OS === 'ios' ? 50 : 40, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.overlay, padding: 10, borderRadius: 8, elevation: 4 },
   closeMapBtn: { padding: 5 },
-  mapTitle: { fontSize: 16, fontWeight: 'bold', marginLeft: 15, color: colors.text },
+  mapTitle: { fontSize: TYPE.body, fontWeight: 'bold', marginLeft: 15, color: colors.text },
   mapFooter: { position: 'absolute', bottom: 30, left: 20, right: 20, backgroundColor: colors.surface, padding: 20, borderRadius: 15, elevation: 10, alignItems: 'center' },
-  mapInstruction: { fontSize: 14, color: colors.textSecondary, marginBottom: 15 },
+  mapInstruction: { fontSize: TYPE.label, color: colors.textSecondary, marginBottom: 15 },
   confirmLocationBtn: { backgroundColor: colors.accent, width: '100%', paddingVertical: 15, borderRadius: 10, alignItems: 'center' },
-  confirmLocationText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  confirmLocationText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
 
   // --- MODAL STYLES ---
   modalOverlay: {
@@ -440,13 +441,13 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: 15,
   },
   successTitle: {
-    fontSize: 22,
+    fontSize: TYPE.heading,
     fontWeight: '800',
     color: colors.text,
     marginBottom: 8,
   },
   successSubtitle: {
-    fontSize: 14,
+    fontSize: TYPE.label,
     color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 20,
@@ -465,11 +466,11 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: 8
   },
   summaryLabelSimple: {
-    fontSize: 14,
+    fontSize: TYPE.label,
     color: colors.textSecondary
   },
   summaryValueSimple: {
-    fontSize: 14,
+    fontSize: TYPE.label,
     fontWeight: '700',
     color: colors.text
   },
@@ -483,7 +484,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   trackOrderText: {
     color: colors.textInverse,
-    fontSize: 16,
+    fontSize: TYPE.body,
     fontWeight: '700'
   }
 });

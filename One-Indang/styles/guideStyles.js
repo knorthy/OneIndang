@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors) => StyleSheet.create({
   container: {
@@ -16,7 +17,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderBottomColor: colors.border,
   },
   headerTitle: {
-    fontSize: hp(2.2),
+    fontSize: TYPE.subtitle,
     fontWeight: 'bold',
     color: colors.primaryText,
     flex: 1,
@@ -46,7 +47,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     color: colors.primaryText,
   },
   officeContainer: {
@@ -67,7 +68,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderBottomColor: colors.border,
   },
   officeTitle: {
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.primaryText,
     width: '90%',
@@ -87,10 +88,10 @@ const makeStyles = (colors) => StyleSheet.create({
     marginRight: wp(3),
   },
   itemText: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     color: colors.primaryText,
     flex: 1,
-    lineHeight: hp(2.5),
+    lineHeight: 22,
     marginRight: wp(2),
   },
   emptyState: {
@@ -100,7 +101,7 @@ const makeStyles = (colors) => StyleSheet.create({
   emptyText: {
     color: colors.textTertiary,
     marginTop: 10,
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
   }
 });
 

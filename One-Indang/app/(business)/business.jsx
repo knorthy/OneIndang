@@ -19,7 +19,8 @@ import { BUSINESS_CATEGORIES, POPULAR_BUSINESSES, BUSINESS_SETUP_STAGES } from '
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
-import { useLayout } from '../../hooks/use-layout'; 
+import { useLayout } from '../../hooks/use-layout';
+import { TYPE } from '../../constants/type'; 
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -287,25 +288,25 @@ const Feature = ({ icon, label }) => {
 const makeStyles = (colors, layout) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   headerBox: { padding: wp(6), alignItems: 'center' },
-  title: { fontSize: wp(7), fontWeight: '900', color: colors.primaryText },
+  title: { fontSize: TYPE.display, fontWeight: '900', color: colors.primaryText },
   sectionContainer: { marginTop: hp(3) },
   sectionHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(5), marginBottom: hp(2) },
-  sectionLabel: { fontSize: wp(3.5), fontWeight: '800', color: colors.textTertiary, letterSpacing: 1 },
+  sectionLabel: { fontSize: TYPE.label, fontWeight: '800', color: colors.textTertiary, letterSpacing: 1 },
   gridContainer: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: wp(5) },
   catItem: { alignItems: 'center', width: wp(22), marginBottom: hp(2) }, 
   catCircle: { width: wp(16), height: wp(16), borderRadius: wp(8), backgroundColor: colors.primarySoft, justifyContent: 'center', alignItems: 'center' },
   catImage: { width: wp(9), height: wp(9) },
-  catName: { marginTop: hp(0.8), fontSize: wp(2.6), fontWeight: '600', color: colors.text, textAlign: 'center' },
+  catName: { marginTop: hp(0.8), fontSize: TYPE.caption, fontWeight: '600', color: colors.text, textAlign: 'center' },
   
   popularCard: { width: Math.min(layout.width * 0.82, 360), marginRight: wp(4), borderRadius: wp(6), backgroundColor: colors.surface, elevation: 4, overflow: 'hidden' },
   verticalCard: { width: '100%', marginBottom: hp(2), marginRight: 0 },
   popularImage: { width: '100%', height: hp(22) },
   verticalImage: { height: hp(18) },
   statusBadge: { position: 'absolute', top: 12, left: 12, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
-  statusText: { color: colors.textInverse, fontSize: wp(2.5), fontWeight: '900' },
+  statusText: { color: colors.textInverse, fontSize: TYPE.caption, fontWeight: '900' },
   popularInfo: { padding: wp(4) },
-  popularName: { fontSize: wp(4), fontWeight: 'bold' },
-  popularSubtext: { fontSize: wp(3), color: colors.textSecondary },
+  popularName: { fontSize: TYPE.body, fontWeight: 'bold' },
+  popularSubtext: { fontSize: TYPE.caption, color: colors.textSecondary },
   imageContainer: { position: 'relative' },
   heartBtn: { position: 'absolute', top: 12, right: 12, backgroundColor: colors.overlay, padding: 8, borderRadius: 20 },
 
@@ -314,8 +315,8 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   favListItem: { flexDirection: 'row', backgroundColor: colors.primarySoft, borderRadius: 18, padding: 12, marginBottom: 12, alignItems: 'center', borderWidth: 1, borderColor: colors.border },
   favListImage: { width: wp(12), height: wp(12), borderRadius: 10 },
   favListInfo: { flex: 1, marginLeft: 15 },
-  favListTitle: { fontSize: wp(3.5), fontWeight: 'bold' },
-  favListSub: { fontSize: wp(2.8), color: colors.textSecondary },
+  favListTitle: { fontSize: TYPE.label, fontWeight: 'bold' },
+  favListSub: { fontSize: TYPE.caption, color: colors.textSecondary },
   removeBtn: { backgroundColor: colors.primary, padding: 8, borderRadius: 10 },
 
   // TIMELINE
@@ -325,10 +326,10 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   sideColumn: { flex: 1, paddingHorizontal: wp(4) },
   middlePoint: { width: wp(12), alignItems: 'center', justifyContent: 'center', zIndex: 10 },
   numberCircle: { width: wp(9), height: wp(9), borderRadius: wp(4.5), backgroundColor: colors.primary, justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: colors.surface, elevation: 3 },
-  numberText: { color: colors.textInverse, fontWeight: 'bold', fontSize: wp(3.5) },
+  numberText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.label },
   textBlock: { width: '100%' },
-  stageTitle: { fontSize: wp(2.8), fontWeight: '800', color: colors.primaryText, marginBottom: 4 },
-  descriptionText: { fontSize: wp(2.4), color: colors.textSecondary, lineHeight: wp(3.4) },
+  stageTitle: { fontSize: TYPE.caption, fontWeight: '800', color: colors.primaryText, marginBottom: 4 },
+  descriptionText: { fontSize: TYPE.caption, color: colors.textSecondary, lineHeight: 17 },
 
   // DETAILS VIEW STYLES
   detailsHeader: { height: hp(40), width: '100%' },
@@ -337,27 +338,27 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   detailsHeart: { position: 'absolute', top: 20, right: 20, backgroundColor: colors.surface, padding: 10, borderRadius: 25, elevation: 2 },
   detailsContent: { padding: wp(6) },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  catBadge: { color: colors.primaryText, fontWeight: 'bold', fontSize: 16 },
-  ratingText: { marginLeft: 5, color: colors.textSecondary, fontSize: 13 },
-  detailsTitle: { fontSize: 24, fontWeight: 'bold', marginTop: 10 },
-  detailsAddress: { color: colors.textSecondary, marginTop: 4, fontSize: 14 },
+  catBadge: { color: colors.primaryText, fontWeight: 'bold', fontSize: TYPE.body },
+  ratingText: { marginLeft: 5, color: colors.textSecondary, fontSize: TYPE.label },
+  detailsTitle: { fontSize: TYPE.heading, fontWeight: 'bold', marginTop: 10 },
+  detailsAddress: { color: colors.textSecondary, marginTop: 4, fontSize: TYPE.label },
   featuresRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 },
   featureItem: { flexDirection: 'row', alignItems: 'center' },
   featureText: { marginLeft: 6, color: colors.textSecondary, fontWeight: '500' },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: 25 },
+  sectionTitle: { fontSize: TYPE.subtitle, fontWeight: 'bold', marginTop: 25 },
   descText: { color: colors.textSecondary, lineHeight: 22, marginTop: 10 },
   footer: { 
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', 
     padding: wp(6), borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface 
   },
-  priceLabel: { color: colors.textSecondary, fontSize: 13 },
-  priceValue: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
-  pricePeriod: { fontSize: 14, fontWeight: 'normal', color: colors.textSecondary },
+  priceLabel: { color: colors.textSecondary, fontSize: TYPE.label },
+  priceValue: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
+  pricePeriod: { fontSize: TYPE.label, fontWeight: 'normal', color: colors.textSecondary },
   bookBtn: { backgroundColor: colors.info, paddingVertical: 15, paddingHorizontal: 35, borderRadius: 15 },
-  bookBtnText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  bookBtnText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
   
   row: { flexDirection: 'row', alignItems: 'center' },
-  moreText: { fontSize: wp(3.5), fontWeight: 'bold', color: colors.primaryText, marginRight: 4 },
+  moreText: { fontSize: TYPE.label, fontWeight: 'bold', color: colors.primaryText, marginRight: 4 },
   toggleBtn: { flexDirection: 'row', alignItems: 'center' },
 });
 

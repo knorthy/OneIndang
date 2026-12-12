@@ -10,7 +10,7 @@ import {
   Keyboard
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons'; 
-import { hp, wp } from "../../helpers/common";
+import { hp } from "../../helpers/common";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import stylesMaker from '../../styles/forgotPasswordStyles';
 import { auth } from '../../services/supabase';

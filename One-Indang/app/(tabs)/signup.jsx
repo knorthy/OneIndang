@@ -12,7 +12,7 @@ import { Ionicons, Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router'; 
-import { hp, wp } from '../../helpers/common'; 
+import { hp } from '../../helpers/common'; 
 import { styles as stylesMaker } from '../../styles/signupStyles';
 import { showToast } from '../../components/Toast';
 import { auth } from '../../services/supabase';

@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors) => StyleSheet.create({
   container: {
@@ -26,15 +27,15 @@ const makeStyles = (colors) => StyleSheet.create({
     marginTop: hp(2),
   },
   title: {
-    fontSize: hp(4), 
+    fontSize: TYPE.hero, 
     fontWeight: '800',
     color: colors.primaryText,
     marginBottom: hp(1),
   },
   subtitle: {
-    fontSize: hp(1.7),
+    fontSize: TYPE.label,
     color: colors.text,
-    lineHeight: hp(2.5),
+    lineHeight: 20,
   },
 
   keyboardContainer: {
@@ -53,7 +54,7 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: hp(0.5),
   },
   label: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text,
     marginBottom: hp(0.8),
@@ -71,7 +72,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
     height: '100%',
   },
@@ -88,7 +89,7 @@ const makeStyles = (colors) => StyleSheet.create({
     gap: wp(2),
   },
   infoText: {
-    fontSize: hp(1.5),
+    fontSize: TYPE.caption,
     color: colors.textSecondary,
     flex: 1,
   },
@@ -108,16 +109,16 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: hp(3),
   },
   successTitle: {
-    fontSize: hp(2.5),
+    fontSize: TYPE.title,
     fontWeight: '700',
     color: colors.text,
     marginBottom: hp(1.5),
   },
   successText: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     color: colors.text,
     textAlign: 'center',
-    lineHeight: hp(2.8),
+    lineHeight: 22,
     marginBottom: hp(2),
   },
   emailHighlight: {
@@ -125,10 +126,10 @@ const makeStyles = (colors) => StyleSheet.create({
     color: colors.accentText,
   },
   successSubtext: {
-    fontSize: hp(1.5),
+    fontSize: TYPE.caption,
     color: colors.textSecondary,
     textAlign: 'center',
-    lineHeight: hp(2.2),
+    lineHeight: 17,
     paddingHorizontal: wp(5),
   },
 
@@ -154,7 +155,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   continueButtonText: {
     color: colors.textInverse,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: '700',
   },
   backToLoginButton: {
@@ -162,7 +163,7 @@ const makeStyles = (colors) => StyleSheet.create({
     alignItems: 'center',
   },
   backToLoginText: {
-    fontSize: hp(1.7),
+    fontSize: TYPE.label,
     color: colors.primaryText,
     fontWeight: '600',
   },

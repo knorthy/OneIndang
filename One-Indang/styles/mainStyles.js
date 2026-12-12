@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors, layout) => StyleSheet.create({
   container: {
@@ -38,7 +39,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   },
   searchPlaceholder: {
     color: colors.textTertiary,
-    fontSize: 16,
+    fontSize: TYPE.body,
   },
   avatarButton: {
     backgroundColor: colors.surface,
@@ -52,7 +53,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     elevation: 8,
   },
   mainTitle: {
-    fontSize: 35,
+    fontSize: TYPE.hero,
     fontWeight: "900",
     color: colors.primaryText,
     marginLeft: wp(5),
@@ -78,7 +79,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   createAccountText: {
     color: colors.accentText,
     fontWeight: "700",
-    fontSize: 16,
+    fontSize: TYPE.body,
   },
   arrowIcon: {
     marginLeft: 8,
@@ -87,7 +88,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     paddingBottom: hp(5),
   },
   sectionTitle: {
-    fontSize: 25,
+    fontSize: TYPE.heading,
     fontWeight: "800",
     color: colors.primaryText,
     marginTop: hp(3),
@@ -125,7 +126,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   },
   serviceTitle: {
     marginTop: 10,
-    fontSize: 13,
+    fontSize: TYPE.label,
     lineHeight: 17,
     fontWeight: "700",
     color: colors.primaryText,
@@ -141,13 +142,13 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     alignItems: "center",
   },
   bannerTitle: {
-    fontSize: 26,
+    fontSize: TYPE.display,
     fontWeight: "bold",
     color: colors.textInverse,
     textAlign: "center",
   },
   bannerSubtitle: {
-    fontSize: 16,
+    fontSize: TYPE.body,
     color: colors.onPrimaryMuted,
     textAlign: "center",
     marginTop: 12,
@@ -163,7 +164,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   signInText: {
     color: colors.accentText,
     fontWeight: "bold",
-    fontSize: 18,
+    fontSize: TYPE.subtitle,
   },
   headerBackground: {
     width: '100%',

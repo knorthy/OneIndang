@@ -29,6 +29,7 @@ import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import { useColors, useStyles } from '../../hooks/use-colors';
 import { useLayout } from '../../hooks/use-layout';
 import Touchable from '../../components/Touchable';
+import { TYPE } from '../../constants/type';
 
 const headerBg = require('../../assets/images/mainbg.webp');
 
@@ -323,7 +324,7 @@ export default function HomeScreen() {
               <View style={styles.searchInput}>
                 <Ionicons name="search" size={20} color={colors.textSecondary} style={styles.searchIcon} />
                 <TextInput
-                  style={{ flex: 1, color: colors.text, fontSize: 16, minHeight: 44 }}
+                  style={{ flex: 1, color: colors.text, fontSize: TYPE.body, minHeight: 44 }}
                   placeholder="Search services..."
                   placeholderTextColor={colors.textSecondary}
                   accessibilityLabel="Search services"
@@ -520,14 +521,14 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     marginBottom: 24,
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: TYPE.title,
     fontWeight: 'bold',
     color: colors.text,
     marginBottom: 8,
     textAlign: 'center',
   },
   modalSubtitle: {
-    fontSize: 14,
+    fontSize: TYPE.label,
     color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
@@ -555,7 +556,7 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     marginBottom: 12,
   },
   optionText: {
-    fontSize: 14,
+    fontSize: TYPE.label,
     fontWeight: '600',
     color: colors.text,
     textAlign: 'center',
@@ -567,7 +568,7 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     alignItems: 'center',
   },
   cancelText: {
-    fontSize: 16,
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.textSecondary,
   }

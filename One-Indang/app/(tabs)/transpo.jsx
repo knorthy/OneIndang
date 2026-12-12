@@ -31,6 +31,7 @@ import { styles as stylesMaker, autocompleteStyles as autocompleteStylesMaker } 
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { TYPE } from '../../constants/type';
 
 // Ignore specific warnings
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
@@ -732,10 +733,10 @@ export default function App() {
 
             {distance !== '' && (
                  <View style={{marginTop: 10, flexDirection: 'row', alignItems: 'center'}}>
-                     <Text style={{fontSize: hp(1.6), color: colors.textSecondary}}>
+                     <Text style={{fontSize: TYPE.label, color: colors.textSecondary}}>
                          Dist: <Text style={{fontWeight:'bold', color: colors.text}}>{distance} km</Text>
                      </Text>
-                     <Text style={{fontSize: hp(1.6), color: colors.textSecondary, marginLeft: 10}}>
+                     <Text style={{fontSize: TYPE.label, color: colors.textSecondary, marginLeft: 10}}>
                          Time: <Text style={{fontWeight:'bold', color: colors.text}}>{duration}</Text>
                      </Text>
                  </View>
@@ -860,14 +861,14 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     borderColor: colors.accentSoft,
   },
   placeModalTitle: {
-    fontSize: hp(2.4),
+    fontSize: TYPE.title,
     fontWeight: 'bold',
     color: colors.primaryText,
     textAlign: 'center',
     marginBottom: hp(0.5),
   },
   placeModalSubtitle: {
-    fontSize: hp(1.6),
+    fontSize: TYPE.label,
     color: colors.textSecondary,
     textAlign: 'center',
   },
@@ -903,13 +904,13 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     flex: 1,
   },
   placeActionTitle: {
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.primaryText,
     marginBottom: 2,
   },
   placeActionSubtitle: {
-    fontSize: hp(1.4),
+    fontSize: TYPE.caption,
     color: colors.textTertiary,
   },
   placeCancelButton: {
@@ -923,7 +924,7 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     borderColor: colors.border,
   },
   placeCancelText: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.textSecondary,
   },

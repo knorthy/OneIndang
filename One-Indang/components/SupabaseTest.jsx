@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { supabase } from '../services/supabase';
 import { useColors } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { TYPE } from '../constants/type';
 
 export default function SupabaseTest() {
   const colors = useColors();
@@ -52,7 +53,7 @@ export default function SupabaseTest() {
       >
         <Text style={{ color: colors.textInverse, textAlign: 'center' }}>Test Supabase Connection</Text>
       </Touchable>
-      <Text style={{ fontSize: 12, fontFamily: 'monospace' }}>{result}</Text>
+      <Text style={{ fontSize: TYPE.caption, fontFamily: 'monospace' }}>{result}</Text>
     </View>
   );
 }

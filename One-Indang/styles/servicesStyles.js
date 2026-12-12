@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors, layout) => StyleSheet.create({
   container: {
@@ -19,7 +20,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     backgroundColor: colors.surface,
   },
   headerTitle: {
-    fontSize: hp(3.5),
+    fontSize: TYPE.display,
     fontWeight: 'bold',
     color: colors.primaryText,
   },
@@ -50,23 +51,23 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     color: colors.text,
   },
   section: {
     marginBottom: hp(4),
   },
   sectionTitle: {
-    fontSize: hp(2.6),
+    fontSize: TYPE.title,
     fontWeight: '800',
     color: colors.primaryText,
     marginBottom: hp(0.5),
   },
   sectionSubtitle: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     color: colors.textSecondary,
     marginBottom: hp(2),
-    lineHeight: hp(2.5),
+    lineHeight: 22,
   },
   eServicesGrid: {
     flexDirection: 'row',
@@ -90,7 +91,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     shadowOpacity: 0.1,
   },
   gridLabel: {
-    fontSize: hp(1.6),
+    fontSize: TYPE.label,
     textAlign: 'center',
     color: colors.text,
     fontWeight: '500',
@@ -119,10 +120,10 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     marginBottom: hp(1),
   },
   featuredTitle: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text,
-    lineHeight: hp(2.5),
+    lineHeight: 22,
   },
   card: {
     flexDirection: 'row',
@@ -146,13 +147,13 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     flex: 1,
   },
   cardTitle: {
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text,
     marginBottom: hp(0.5),
   },
   cardSubtitle: {
-    fontSize: hp(1.6),
+    fontSize: TYPE.label,
     color: colors.textSecondary,
   },
   listContainer: {
@@ -168,7 +169,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     borderBottomColor: colors.border,
   },
   listItemText: {
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     color: colors.text,
     flex: 1, 
     paddingRight: wp(2),

@@ -3,6 +3,7 @@ import { View, Text, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { TYPE } from '../constants/type';
 
 let showToastFunction = null;
 
@@ -70,7 +71,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   toastText: {
     color: colors.textInverse,
-    fontSize: 16,
+    fontSize: TYPE.body,
     flex: 1,
   },
   closeButton: {

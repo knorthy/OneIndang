@@ -8,6 +8,7 @@ import { useCart } from '../../context/CartContext';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { TYPE } from '../../constants/type';
 
 export default function OrdersScreen() {
   const colors = useColors();
@@ -74,22 +75,22 @@ const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surfaceMuted },
   header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface, elevation: 2 },
   backBtn: { marginRight: 15 },
-  headerTitle: { fontSize: 20, fontWeight: 'bold', color: colors.primaryText },
+  headerTitle: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
   scrollContent: { padding: wp(5) },
   emptyContainer: { alignItems: 'center', marginTop: hp(15) },
-  emptyText: { color: colors.textSecondary, fontSize: 16, marginTop: 10 },
+  emptyText: { color: colors.textSecondary, fontSize: TYPE.body, marginTop: 10 },
   browseBtn: { marginTop: 15, backgroundColor: colors.accent, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 20 },
   browseText: { color: colors.textInverse, fontWeight: 'bold' },
   orderCard: { backgroundColor: colors.surface, borderRadius: 12, padding: 15, marginBottom: 15, elevation: 2 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  restaurantName: { fontSize: 16, fontWeight: 'bold', color: colors.primaryText },
-  orderDate: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
+  restaurantName: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.primaryText },
+  orderDate: { fontSize: TYPE.caption, color: colors.textSecondary, marginTop: 2 },
   statusBadge: { backgroundColor: colors.primarySoft, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10 },
-  statusText: { color: colors.primaryText, fontSize: 12, fontWeight: 'bold' },
+  statusText: { color: colors.primaryText, fontSize: TYPE.caption, fontWeight: 'bold' },
   divider: { height: 1, backgroundColor: colors.surfaceSunken, marginVertical: 10 },
   itemsContainer: { marginBottom: 5 },
-  itemText: { fontSize: 14, color: colors.textSecondary, marginBottom: 2 },
+  itemText: { fontSize: TYPE.label, color: colors.textSecondary, marginBottom: 2 },
   cardFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  totalLabel: { fontSize: 14, color: colors.textSecondary },
-  totalValue: { fontSize: 16, fontWeight: 'bold', color: colors.accentText },
+  totalLabel: { fontSize: TYPE.label, color: colors.textSecondary },
+  totalValue: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.accentText },
 });

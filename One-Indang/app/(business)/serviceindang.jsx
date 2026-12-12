@@ -20,6 +20,7 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { hp, wp } from '../../helpers/common';
+import { TYPE } from '../../constants/type';
 
 // --- DATA ---
 const BASE_DATA = [
@@ -357,7 +358,7 @@ const makeStyles = (colors) => StyleSheet.create({
     paddingBottom: hp(1),
     backgroundColor: colors.surface
   },
-  headerTitle: { fontSize: wp(6), fontWeight: 'bold', marginLeft: wp(2), color: colors.primaryText },
+  headerTitle: { fontSize: TYPE.heading, fontWeight: 'bold', marginLeft: wp(2), color: colors.primaryText },
   backBtn: { padding: 4 },
 
   // STICKY CONTAINER
@@ -373,14 +374,14 @@ const makeStyles = (colors) => StyleSheet.create({
     zIndex: 10,
   },
   searchContainer: { paddingHorizontal: wp(4), marginBottom: hp(1.5) },
-  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceMuted, borderRadius: 25, paddingHorizontal: 15, height: 45, borderWidth: 1, borderColor: colors.border },
-  searchInput: { flex: 1, fontSize: wp(3.8), color: colors.text },
+  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceMuted, borderRadius: 25, paddingHorizontal: 15, minHeight: 45, borderWidth: 1, borderColor: colors.border },
+  searchInput: { flex: 1, fontSize: TYPE.label, color: colors.text },
   
   filterRowContainer: { marginBottom: 5 },
   filterScroll: { paddingHorizontal: wp(4) },
   filterPill: { paddingHorizontal: 18, paddingVertical: 8, borderRadius: 20, backgroundColor: colors.surface, marginRight: 10, borderWidth: 1, borderColor: colors.border },
   activePill: { backgroundColor: colors.accent, borderColor: colors.accent },
-  filterText: { color: colors.textSecondary, fontWeight: '600', fontSize: wp(3.5) },
+  filterText: { color: colors.textSecondary, fontWeight: '600', fontSize: TYPE.label },
   activeFilterText: { color: colors.textInverse },
 
   // LIST CONTENT
@@ -391,14 +392,14 @@ const makeStyles = (colors) => StyleSheet.create({
   checkBadge: { position: 'absolute', bottom: -5, right: -5, backgroundColor: colors.surface, borderRadius: 12, padding: 4, elevation: 2 },
   infoWrapper: { flex: 1, marginLeft: wp(4), justifyContent: 'center' },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  bizName: { fontSize: wp(4.1), fontWeight: 'bold', color: colors.text, flex: 1, marginRight: 8 },
+  bizName: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.text, flex: 1, marginRight: 8 },
   labelBadge: { backgroundColor: colors.accentSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-  labelText: { color: colors.accentText, fontSize: wp(2.4), fontWeight: 'bold', textTransform: 'uppercase' },
-  bizSub: { fontSize: wp(3.3), color: colors.textSecondary, marginTop: 2 },
+  labelText: { color: colors.accentText, fontSize: TYPE.caption, fontWeight: 'bold', textTransform: 'uppercase' },
+  bizSub: { fontSize: TYPE.caption, color: colors.textSecondary, marginTop: 2 },
   locationRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
-  locationText: { fontSize: wp(3), color: colors.textSecondary, marginLeft: 2 },
+  locationText: { fontSize: TYPE.caption, color: colors.textSecondary, marginLeft: 2 },
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
-  ratingTextSmall: { fontSize: wp(3.5), color: colors.textSecondary, fontWeight: '600' },
+  ratingTextSmall: { fontSize: TYPE.label, color: colors.textSecondary, fontWeight: '600' },
 
   // DETAIL VIEW STYLES
   detailContainer: { flex: 1, backgroundColor: colors.surface },
@@ -411,27 +412,27 @@ const makeStyles = (colors) => StyleSheet.create({
   typeBadge: { backgroundColor: colors.accentSoft, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 },
   typeText: { color: colors.accentText, fontWeight: '600' },
   ratingRow: { flexDirection: 'row', alignItems: 'center' },
-  ratingText: { color: colors.textSecondary, fontSize: 13 },
-  title: { fontSize: 24, fontWeight: 'bold', marginTop: 10 },
+  ratingText: { color: colors.textSecondary, fontSize: TYPE.label },
+  title: { fontSize: TYPE.heading, fontWeight: 'bold', marginTop: 10 },
   address: { color: colors.textSecondary },
   
   // TABS
   tabContainer: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border, marginTop: hp(2) },
   tabItem: { paddingVertical: 12, marginRight: wp(8) },
   activeTabItem: { borderBottomWidth: 3, borderBottomColor: colors.accent },
-  tabText: { color: colors.textSecondary, fontSize: 16, fontWeight: '600' },
+  tabText: { color: colors.textSecondary, fontSize: TYPE.body, fontWeight: '600' },
   activeTabText: { color: colors.accentText },
 
   // AMENITIES
   amenitiesRow: { flexDirection: 'row', marginTop: hp(2), justifyContent: 'space-between' },
   amenity: { flexDirection: 'row', alignItems: 'center' },
   amenityText: { marginLeft: 6, fontWeight: '500', color: colors.primaryText },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: hp(3), color: colors.primaryText },
+  sectionTitle: { fontSize: TYPE.subtitle, fontWeight: 'bold', marginTop: hp(3), color: colors.primaryText },
   description: { color: colors.textSecondary, lineHeight: 22 },
   readMore: { color: colors.accentText, fontWeight: '600' },
   agentRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
   agentAvatar: { width: 50, height: 50, borderRadius: 25 },
-  agentName: { fontWeight: 'bold', fontSize: 16, color: colors.primaryText },
+  agentName: { fontWeight: 'bold', fontSize: TYPE.body, color: colors.primaryText },
   agentTitle: { color: colors.textSecondary },
   agentActions: { flexDirection: 'row' },
   agentActionBtn: { width: 40, height: 40, borderRadius: 10, backgroundColor: colors.accentSoft, justifyContent: 'center', alignItems: 'center', marginLeft: 10 },
@@ -444,8 +445,8 @@ const makeStyles = (colors) => StyleSheet.create({
   reviewItem: { marginBottom: 20, paddingBottom: 20, borderBottomWidth: 1, borderBottomColor: colors.border },
   reviewHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   reviewAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primarySoft, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
-  reviewUser: { fontWeight: 'bold', fontSize: 15, color: colors.text },
-  reviewDate: { color: colors.textTertiary, fontSize: 12 },
+  reviewUser: { fontWeight: 'bold', fontSize: TYPE.body, color: colors.text },
+  reviewDate: { color: colors.textTertiary, fontSize: TYPE.caption },
   reviewComment: { color: colors.textSecondary, lineHeight: 20, paddingLeft: 52 },
 
   // FOOTER
@@ -457,8 +458,8 @@ const makeStyles = (colors) => StyleSheet.create({
     shadowColor: colors.shadow, shadowOffset: { width: 0, height: -10 }, shadowOpacity: 0.1, shadowRadius: 10,
   },
   footerLabel: { color: colors.textSecondary },
-  priceText: { fontSize: 20, fontWeight: 'bold', color: colors.accentText },
-  perMonth: { fontSize: 14, fontWeight: 'normal', color: colors.textSecondary },
+  priceText: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.accentText },
+  perMonth: { fontSize: TYPE.label, fontWeight: 'normal', color: colors.textSecondary },
   bookBtn: { paddingHorizontal: wp(10), paddingVertical: hp(2), borderRadius: 15 },
   bookBtnText: { color: colors.textInverse, fontWeight: 'bold' }
 });

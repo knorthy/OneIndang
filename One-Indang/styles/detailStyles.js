@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors) => StyleSheet.create({
   container: {
@@ -15,7 +16,7 @@ const makeStyles = (colors) => StyleSheet.create({
     backgroundColor: colors.surface,
   },
   headerTitle: {
-    fontSize: hp(2.2),
+    fontSize: TYPE.subtitle,
     fontWeight: '700',
     color: colors.primaryText, // Brand Blue
     flex: 1,
@@ -53,7 +54,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   officeName: {
     flex: 1,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: 'bold',
     color: colors.text,
   },
@@ -64,21 +65,21 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   contactText: {
     flex: 1,
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     color: colors.text,
-    lineHeight: hp(2.5),
+    lineHeight: 22,
   },
   sectionTitle: {
-    fontSize: hp(2.2),
+    fontSize: TYPE.subtitle,
     fontWeight: '700',
     color: colors.primaryText, // Brand Blue
     marginBottom: hp(1.5),
     marginTop: hp(0.5),
   },
   description: {
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
-    lineHeight: hp(3),
+    lineHeight: 22,
     marginBottom: hp(2),
   },
   bulletList: {
@@ -90,17 +91,17 @@ const makeStyles = (colors) => StyleSheet.create({
     alignItems: 'flex-start',
   },
   bulletPoint: {
-    fontSize: hp(2.2),
+    fontSize: TYPE.subtitle,
     marginRight: wp(2),
     color: colors.text,
-    lineHeight: hp(3),
+    lineHeight: 25,
     width: wp(6), 
   },
   bulletText: {
     flex: 1,
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
-    lineHeight: hp(3),
+    lineHeight: 22,
   },
   footer: {
     position: 'absolute',
@@ -124,7 +125,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   applyButtonText: {
     color: colors.textInverse,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: 'bold',
   },
 });

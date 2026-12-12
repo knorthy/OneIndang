@@ -5,6 +5,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { hp, wp } from '../helpers/common';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { TYPE } from '../constants/type';
 
 const UserProfileSheet = React.forwardRef(
   ({ onEditProfile, onLogout }, ref) => {
@@ -104,7 +105,7 @@ const makeStyles = (colors) => StyleSheet.create({
     marginRight: wp(4),
   },
   buttonText: {
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text || colors.text,
   },

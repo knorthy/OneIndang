@@ -17,6 +17,7 @@ import { useCart } from '../../context/CartContext';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { TYPE } from '../../constants/type';
 
 // --- UPSELL DATA ---
 const UPSELL_ITEMS = [
@@ -149,7 +150,7 @@ export default function CartScreen() {
 
       <View style={styles.footer}>
         <View style={styles.footerTotalRow}>
-            <Text style={styles.footerTotalLabel}>Total <Text style={{fontWeight:'normal', fontSize: 12}}>(incl. fees)</Text></Text>
+            <Text style={styles.footerTotalLabel}>Total <Text style={{fontWeight:'normal', fontSize: TYPE.caption}}>(incl. fees)</Text></Text>
             <Text style={styles.footerTotalValue}>₱ {total.toFixed(2)}</Text>
         </View>
         <Touchable accessibilityRole="button" style={styles.checkoutBtn} onPress={handleReviewPayment}>
@@ -164,39 +165,39 @@ const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   header: { padding: wp(5), paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: 'row', alignItems: 'center' },
   closeBtn: { marginRight: 15 },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: colors.primaryText },
-  headerSub: { fontSize: 12, color: colors.textSecondary },
+  headerTitle: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.primaryText },
+  headerSub: { fontSize: TYPE.caption, color: colors.textSecondary },
   scrollContent: { paddingBottom: hp(20) },
   section: { padding: wp(5), borderBottomWidth: 8, borderBottomColor: colors.border },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15, color: colors.primaryText },
+  sectionTitle: { fontSize: TYPE.body, fontWeight: 'bold', marginBottom: 15, color: colors.primaryText },
   cartItem: { flexDirection: 'row', alignItems: 'center', marginBottom: 15 },
   itemImageContainer: { width: 60, height: 60, borderRadius: 8, backgroundColor: colors.surfaceMuted, justifyContent:'center', alignItems:'center', marginRight: 12 },
   itemImage: { width: '90%', height: '90%' },
   itemInfo: { flex: 1 },
-  itemName: { fontSize: 14, fontWeight: 'bold', color: colors.primaryText },
-  itemPrice: { fontSize: 13, color: colors.textSecondary, marginTop: 4 },
+  itemName: { fontSize: TYPE.label, fontWeight: 'bold', color: colors.primaryText },
+  itemPrice: { fontSize: TYPE.label, color: colors.textSecondary, marginTop: 4 },
   qtyContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8 },
   qtyBtn: { padding: 5, width: 30, alignItems: 'center' },
-  qtyText: { fontSize: 14, fontWeight: 'bold', paddingHorizontal: 5, color: colors.primaryText },
+  qtyText: { fontSize: TYPE.label, fontWeight: 'bold', paddingHorizontal: 5, color: colors.primaryText },
   upsellScroll: { flexDirection: 'row' },
   upsellCard: { width: 130, marginRight: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 10, alignItems: 'center' },
   upsellImg: { width: 70, height: 70, marginBottom: 5 },
-  upsellName: { fontSize: 12, fontWeight: 'bold', textAlign: 'center', marginBottom: 2, color: colors.primaryText },
-  upsellPrice: { fontSize: 11, color: colors.textSecondary, marginBottom: 5 },
+  upsellName: { fontSize: TYPE.caption, fontWeight: 'bold', textAlign: 'center', marginBottom: 2, color: colors.primaryText },
+  upsellPrice: { fontSize: TYPE.caption, color: colors.textSecondary, marginBottom: 5 },
   upsellAdd: { position: 'absolute', right: 5, bottom: 5, backgroundColor: colors.accent, borderRadius: 15, padding: 4, elevation: 2 },
   summaryContainer: { padding: wp(5) },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
-  summaryLabel: { fontSize: 14, color: colors.primaryText },
-  summaryValue: { fontSize: 14, color: colors.primaryText },
+  summaryLabel: { fontSize: TYPE.label, color: colors.primaryText },
+  summaryValue: { fontSize: TYPE.label, color: colors.primaryText },
   voucherBtn: { flexDirection: 'row', alignItems: 'center', marginHorizontal: wp(5), padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 8, justifyContent: 'center', marginBottom: 20 },
   voucherText: { marginLeft: 8, fontWeight: 'bold', color: colors.primaryText },
   cutleryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: wp(5), marginBottom: 10 },
-  cutleryText: { marginLeft: 10, fontSize: 14, fontWeight: 'bold', color: colors.primaryText },
+  cutleryText: { marginLeft: 10, fontSize: TYPE.label, fontWeight: 'bold', color: colors.primaryText },
   footer: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, padding: wp(5), elevation: 20 },
   footerTotalRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15 },
-  footerTotalLabel: { fontSize: 16, fontWeight: 'bold', color: colors.primaryText },
-  footerTotalValue: { fontSize: 18, fontWeight: 'bold', color: colors.primaryText },
+  footerTotalLabel: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.primaryText },
+  footerTotalValue: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.primaryText },
   checkoutBtn: { backgroundColor: colors.primary, paddingVertical: 15, borderRadius: 8, alignItems: 'center' },
-  checkoutText: { color: colors.textInverse, fontWeight: 'bold', fontSize: 16 },
+  checkoutText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
   emptyText: { color: colors.textSecondary, textAlign: 'center', marginTop: 10 }
 });

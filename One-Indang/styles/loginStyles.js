@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors) => StyleSheet.create({
   container: {
@@ -26,13 +27,13 @@ const makeStyles = (colors) => StyleSheet.create({
     marginTop: hp(2),
   },
   title: {
-    fontSize: hp(4), 
+    fontSize: TYPE.hero, 
     fontWeight: '800',
     color: colors.primaryText,
     marginBottom: hp(1),
   },
   subtitle: {
-    fontSize: hp(1.7),
+    fontSize: TYPE.label,
     color: colors.text,
   },
 
@@ -49,7 +50,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
 
   label: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text,
     marginBottom: hp(0.8),
@@ -67,7 +68,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
     height: '100%',
   },
@@ -100,11 +101,11 @@ const makeStyles = (colors) => StyleSheet.create({
     borderColor: colors.accent,
   },
   rememberText: {
-    fontSize: hp(1.7),
+    fontSize: TYPE.label,
     color: colors.text,
   },
   forgotText: {
-    fontSize: hp(1.7),
+    fontSize: TYPE.label,
     color: colors.accentText,
     fontWeight: 'bold',
     textDecorationLine: 'underline',
@@ -131,7 +132,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   continueButtonText: {
     color: colors.textInverse,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: '700',
   },
 });

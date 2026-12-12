@@ -19,6 +19,7 @@ import { PLACES_API_KEY } from '../services/transportService';
 import { popularDestinations } from '../constants/popularDestinations';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { TYPE } from '../constants/type';
 
 const INDANG_CENTER = {
   latitude: 14.1947,
@@ -518,7 +519,7 @@ const makeStyles = (colors) => StyleSheet.create({
     padding: 8,
   },
   headerTitle: {
-    fontSize: hp(2.2),
+    fontSize: TYPE.subtitle,
     fontWeight: '600',
     color: colors.primaryText,
   },
@@ -544,7 +545,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     color: colors.text,
   },
   currentLocationButton: {
@@ -599,12 +600,12 @@ const makeStyles = (colors) => StyleSheet.create({
     flex: 1,
   },
   resultName: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '500',
     color: colors.text,
   },
   resultAddress: {
-    fontSize: hp(1.5),
+    fontSize: TYPE.caption,
     color: colors.textSecondary,
     marginTop: 2,
   },
@@ -617,7 +618,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderColor: colors.accentSoft,
   },
   localBadgeText: {
-    fontSize: hp(1.3),
+    fontSize: TYPE.caption,
     color: colors.accentText,
     fontWeight: '500',
   },
@@ -648,7 +649,7 @@ const makeStyles = (colors) => StyleSheet.create({
     gap: 6,
   },
   instructionText: {
-    fontSize: hp(1.5),
+    fontSize: TYPE.caption,
     color: colors.textSecondary,
   },
   mapLoadingOverlay: {
@@ -662,7 +663,7 @@ const makeStyles = (colors) => StyleSheet.create({
     paddingBottom: hp(2),
   },
   popularTitle: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.primaryText,
     marginBottom: hp(1.5),
@@ -690,14 +691,14 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: 8,
   },
   popularName: {
-    fontSize: hp(1.5),
+    fontSize: TYPE.caption,
     fontWeight: '500',
     color: colors.text,
     textAlign: 'center',
     marginBottom: 4,
   },
   popularCategory: {
-    fontSize: hp(1.3),
+    fontSize: TYPE.caption,
     color: colors.textSecondary,
   },
   selectedCard: {
@@ -726,12 +727,12 @@ const makeStyles = (colors) => StyleSheet.create({
     marginLeft: 12,
   },
   selectedName: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text,
   },
   selectedAddress: {
-    fontSize: hp(1.5),
+    fontSize: TYPE.caption,
     color: colors.textSecondary,
     marginTop: 2,
   },
@@ -746,7 +747,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   confirmButtonText: {
     color: colors.textInverse,
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
   },
 });

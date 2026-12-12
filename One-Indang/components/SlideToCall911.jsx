@@ -6,6 +6,7 @@ import { hp, wp } from "../helpers/common";
 import stylesMaker from "../styles/emergencyStyles";
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
+import { TYPE } from '../constants/type';
 
 // Slide is the fast path; the tap button below is the fallback for screen readers,
 // switch control and anyone who can't drag, so it asks for confirmation first.
@@ -96,7 +97,7 @@ export default function SlideToCall911({ onCall }) {
         style={{ minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: 8 }}
         onPress={confirmAndCall}
       >
-        <Text style={{ color: colors.accentText, fontWeight: "700", fontSize: 15 }}>Or tap to call 911</Text>
+        <Text style={{ color: colors.accentText, fontWeight: "700", fontSize: TYPE.body }}>Or tap to call 911</Text>
       </Touchable>
     </View>
   );

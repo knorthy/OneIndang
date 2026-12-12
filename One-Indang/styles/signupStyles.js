@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
+import { TYPE } from '../constants/type';
 
 const makeStyles = (colors) => StyleSheet.create({
   container: {
@@ -40,16 +41,16 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   
   title: {
-    fontSize: hp(3), 
+    fontSize: TYPE.heading, 
     fontWeight: '800',
     color: colors.primaryText,
     marginBottom: hp(3), 
     marginTop: hp(2),   
   },
   subtitle: {
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
-    lineHeight: hp(3),
+    lineHeight: 22,
     marginBottom: hp(4),
   },
 
@@ -57,7 +58,7 @@ const makeStyles = (colors) => StyleSheet.create({
     gap: hp(3),
   },
   label: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: '600',
     color: colors.text,
     marginBottom: hp(0.8),
@@ -78,7 +79,7 @@ const makeStyles = (colors) => StyleSheet.create({
     marginRight: wp(3),
   },
   countryCodeText: {
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     color: colors.text,
     fontWeight: '500',
   },
@@ -90,7 +91,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     paddingHorizontal: wp(4),
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     color: colors.text,
   },
   input: {
@@ -100,7 +101,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     paddingHorizontal: wp(4),
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
   },
   passwordContainer: {
@@ -115,7 +116,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   passwordInput: {
     flex: 1,
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.text,
     height: '100%',
   },
@@ -137,7 +138,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   criteriaText: {
     marginLeft: wp(2),
-    fontSize: hp(1.6),
+    fontSize: TYPE.label,
     color: colors.textSecondary,
   },
   criteriaTextSuccess: {
@@ -157,7 +158,7 @@ const makeStyles = (colors) => StyleSheet.create({
     textAlign: 'center',
     textAlignVertical: 'center', 
     padding: 0, 
-    fontSize: hp(3),
+    fontSize: TYPE.heading,
     fontWeight: '600',
     color: colors.text,
     backgroundColor: colors.surface,
@@ -167,11 +168,11 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: hp(5),
   },
   timerText: {
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     color: colors.text,
   },
   resendLinkText: {
-    fontSize: hp(1.9),
+    fontSize: TYPE.body,
     color: colors.accentText,
     fontWeight: '700',
     textDecorationLine: 'underline',
@@ -199,7 +200,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   buttonText: {
     color: colors.textInverse,
-    fontSize: hp(2),
+    fontSize: TYPE.body,
     fontWeight: '700',
   },
   signinContainer: {
@@ -210,11 +211,11 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   signinText: {
     color: colors.text,
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
   },
   signinLinkText: {
     color: colors.accentText,
-    fontSize: hp(1.8),
+    fontSize: TYPE.body,
     fontWeight: 'bold',
     textDecorationLine: 'underline',
   },
