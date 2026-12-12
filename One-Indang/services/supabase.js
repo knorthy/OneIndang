@@ -83,6 +83,12 @@ export const auth = {
     return { error };
 },
 
+  // Save fields on the signed-in user (full_name, phone, ...); returns the updated user
+  updateMetadata: async (data) => {
+    const { data: result, error } = await supabase.auth.updateUser({ data });
+    return { user: result?.user ?? null, error };
+  },
+
   // Update password
   updatePassword: async (password) => {
     const { data, error } = await supabase.auth.updateUser({

@@ -4,7 +4,6 @@
 // Main Business Categories (from business.jsx)
 export const BUSINESS_CATEGORIES = [
   { id: '1', name: 'Agriculture', icon: 'sprout', route: '/agri' },
-  { id: '2', name: 'Food', icon: 'silverware-fork-knife', route: '/foodtripind' },
   { id: '3', name: 'Tourism', icon: 'compass-outline', route: '/tourismindang' },
   { id: '4', name: 'Retail', icon: 'storefront-outline', route: '/retailindang' },
   { id: '5', name: 'Transport', icon: 'bus', route: '/transport' },

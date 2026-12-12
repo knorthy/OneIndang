@@ -7,7 +7,7 @@ import {
   TextInput,
   Alert,
 } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { wp } from "../../helpers/common";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Clipboard from 'expo-clipboard';
@@ -30,6 +30,7 @@ import { Ionicons, MaterialIcons, MaterialCommunityIcons } from '@expo/vector-ic
 
 export default function EmergencyScreen() {
   const colors = useColors();
+  const router = useRouter();
   const styles = useStyles(stylesMaker);
   const [searchQuery, setSearchQuery] = useState("");
   const [contentType, setContentType] = useState("hospitals");
@@ -91,7 +92,7 @@ export default function EmergencyScreen() {
 
         <View style={styles.appHeader}>
           <Text style={styles.headerTitle}>Emergency</Text>
-          <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle} onPress={() => Alert.alert("Notifications", "No new emergency alerts at this time.")}>
+          <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle} onPress={() => router.push('/notifications')}>
             <Ionicons name="notifications-outline" size={wp(6)} color={colors.primaryText} />
           </Touchable>
         </View>

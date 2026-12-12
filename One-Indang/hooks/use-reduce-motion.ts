@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
+import { useAccessibility } from '@/hooks/use-accessibility';
 
-/** True when the user asked the OS to reduce motion (iOS Reduce Motion, Android remove animations). */
+/** True when the phone's Reduce Motion is on or the in-app Reduce animations setting is. */
 export function useReduceMotion() {
-  const [reduce, setReduce] = useState(false);
+  const { reduceMotion } = useAccessibility();
+  const [system, setSystem] = useState(false);
   useEffect(() => {
-    let live = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((v) => live && setReduce(v));
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
-    return () => { live = false; sub.remove(); };
+    let alive = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((v) => alive && setSystem(v));
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setSystem);
+    return () => {
+      alive = false;
+      sub.remove();
+    };
   }, []);
-  return reduce;
+  return system || reduceMotion;
 }

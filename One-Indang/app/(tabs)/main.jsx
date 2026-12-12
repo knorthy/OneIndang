@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
   ScrollView,
   StatusBar,
   TextInput,
-  Alert,
   Modal,
   StyleSheet,
 } from 'react-native';
@@ -17,8 +16,8 @@ import stylesMaker from '../../styles/mainStyles';
 import { styles as serviceStylesMaker } from '../../styles/servicesStyles';
 import { auth } from '../../services/supabase';
 import { E_SERVICES, FEATURED_SERVICES, POPULAR_SERVICES, SERVICE_GUIDES, MAIN_SERVICES } from '../../constants/mainData';
-import UserProfileSheet from '../../components/UserProfileSheet';
-import * as ImagePicker from 'expo-image-picker';
+import ProfileAvatar from '../../components/ProfileAvatar';
+import { useNotifications } from '../../hooks/use-notifications';
 
 // Icons
 import { useColors, useStyles } from '../../hooks/use-colors';
@@ -44,82 +43,10 @@ export default function HomeScreen() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Profile Image State
-  const [profileImage, setProfileImage] = useState(null);
+  const { unreadCount } = useNotifications();
 
   // Modals State
-  const [isPickerVisible, setPickerVisible] = useState(false); // For Profile Pic
   const [isGuestModalVisible, setGuestModalVisible] = useState(false); // For Guest Login/Signup
-
-  // Bottom Sheet ref
-  const bottomSheetRef = useRef(null);
-
-  // --- UPDATED: Handle Avatar Press ---
-  const handleAvatarPress = useCallback(() => {
-    if (isLoggedIn) {
-      bottomSheetRef.current?.expand(); // Show menu if logged in
-    } else {
-      setGuestModalVisible(true); // Show choice modal if guest
-    }
-  }, [isLoggedIn]);
-
-  // Handle logout
-  const handleLogout = async () => {
-    try {
-      await auth.signOut();
-      setSession(null);
-      setIsLoggedIn(false);
-      setProfileImage(null);
-      bottomSheetRef.current?.close();
-    } catch (error) {
-      console.log('Logout error:', error);
-    }
-  };
-
-  // Open Custom Image Picker
-  const handleEditProfile = () => {
-    bottomSheetRef.current?.close();
-    setPickerVisible(true);
-  };
-
-  const openGallery = async () => {
-    setPickerVisible(false);
-    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (permissionResult.granted === false) {
-      Alert.alert("Permission Required", "You need to allow access to your photos.");
-      return;
-    }
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.5,
-    });
-
-    if (!result.canceled) {
-      setProfileImage(result.assets[0].uri);
-    }
-  };
-
-  const openCamera = async () => {
-    setPickerVisible(false);
-    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
-    if (permissionResult.granted === false) {
-      Alert.alert("Permission Required", "You need to allow access to your camera.");
-      return;
-    }
-
-    const result = await ImagePicker.launchCameraAsync({
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.5,
-    });
-
-    if (!result.canceled) {
-      setProfileImage(result.assets[0].uri);
-    }
-  };
 
   // Navigation Helpers for Guest Modal
   const handleGuestLogin = () => {
@@ -160,7 +87,6 @@ export default function HomeScreen() {
       } else if (event === 'SIGNED_OUT') {
         setSession(null);
         setIsLoggedIn(false);
-        setProfileImage(null);
       }
     });
 
@@ -202,52 +128,7 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <StatusBar barStyle={colors.statusBar} backgroundColor="transparent" translucent />
 
-      {/* --- MODAL 1: IMAGE PICKER (For Logged In Users) --- */}
-      <Modal
-        animationType="fade"
-        transparent={true}
-        visible={isPickerVisible}
-        onRequestClose={() => setPickerVisible(false)}
-      >
-        <Touchable
-          accessibilityRole="button" accessibilityLabel="Close"
-          style={localStyles.modalOverlay}
-          activeOpacity={1}
-          onPress={() => setPickerVisible(false)}
-        >
-          <View style={localStyles.modalContent}>
-            <View style={localStyles.modalHeader}>
-              <Text style={localStyles.modalTitle}>Update Profile Photo</Text>
-              <Text style={localStyles.modalSubtitle}>Select an option to proceed</Text>
-            </View>
-
-            <View style={localStyles.optionsContainer}>
-              <Touchable accessibilityRole="button" style={localStyles.optionCard} onPress={openCamera}>
-                <View style={[localStyles.iconCircle, { backgroundColor: colors.primarySoft }]}>
-                  <Ionicons name="camera" size={28} color={colors.primaryText} />
-                </View>
-                <Text style={localStyles.optionText}>Take Photo</Text>
-              </Touchable>
-
-              <Touchable accessibilityRole="button" style={localStyles.optionCard} onPress={openGallery}>
-                <View style={[localStyles.iconCircle, { backgroundColor: colors.accentSoft }]}>
-                  <Ionicons name="images" size={28} color={colors.accentText} />
-                </View>
-                <Text style={localStyles.optionText}>Gallery</Text>
-              </Touchable>
-            </View>
-
-            <Touchable accessibilityRole="button"
-              style={localStyles.cancelButton}
-              onPress={() => setPickerVisible(false)}
-            >
-              <Text style={localStyles.cancelText}>Cancel</Text>
-            </Touchable>
-          </View>
-        </Touchable>
-      </Modal>
-
-      {/* --- MODAL 2: GUEST WELCOME (For Guests) --- */}
+      {/* --- GUEST WELCOME (For Guests) --- */}
       <Modal
         animationType="fade"
         transparent={true}
@@ -284,6 +165,13 @@ export default function HomeScreen() {
 
             <Touchable accessibilityRole="button"
               style={localStyles.cancelButton}
+              onPress={() => { setGuestModalVisible(false); router.push('/accessibility'); }}
+            >
+              <Text style={localStyles.cancelText}>Accessibility settings</Text>
+            </Touchable>
+
+            <Touchable accessibilityRole="button"
+              style={localStyles.cancelButton}
               onPress={() => setGuestModalVisible(false)}
             >
               <Text style={localStyles.cancelText}>Maybe Later</Text>
@@ -309,21 +197,12 @@ export default function HomeScreen() {
           {/* Header Search Bar */}
           <View style={styles.headerContainer}>
             <View style={styles.searchBarContainer}>
-              <Touchable accessibilityRole="button" accessibilityLabel="Account menu" style={styles.avatarButton} onPress={handleAvatarPress}>
-                {profileImage && isLoggedIn ? (
-                  <Image
-                    source={{ uri: profileImage }}
-                    style={{ width: 32, height: 32, borderRadius: 16 }}
-                  />
-                ) : (
-                  <Ionicons name="person-circle-outline" size={32} color={colors.primaryText} />
-                )}
-              </Touchable>
+              <ProfileAvatar isLoggedIn={isLoggedIn} onGuestPress={() => setGuestModalVisible(true)} style={styles.avatarButton} />
 
               <View style={styles.searchInput}>
                 <Ionicons name="search" size={20} color={colors.textSecondary} style={styles.searchIcon} />
                 <TextInput
-                  style={{ flex: 1, color: colors.text, fontSize: TYPE.body, minHeight: 44 }}
+                  style={{ flex: 1, color: colors.text, fontSize: TYPE.label, minHeight: 44 }}
                   placeholder="Search services..."
                   placeholderTextColor={colors.textSecondary}
                   accessibilityLabel="Search services"
@@ -342,6 +221,15 @@ export default function HomeScreen() {
                   </Touchable>
                 )}
               </View>
+
+              <Touchable accessibilityRole="button" accessibilityLabel={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'} style={styles.bellButton} onPress={() => router.push('/notifications')}>
+                <Ionicons name="notifications-outline" size={26} color={colors.primaryText} />
+                {unreadCount > 0 && (
+                  <View style={styles.bellBadge}>
+                    <Text maxFontSizeMultiplier={1.3} style={styles.bellBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
+                  </View>
+                )}
+              </Touchable>
             </View>
           </View>
 
@@ -483,14 +371,6 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      {/* User Profile Bottom Sheet */}
-      {isLoggedIn && (
-        <UserProfileSheet
-          ref={bottomSheetRef}
-          onEditProfile={handleEditProfile}
-          onLogout={handleLogout}
-        />
-      )}
     </View>
   );
 }

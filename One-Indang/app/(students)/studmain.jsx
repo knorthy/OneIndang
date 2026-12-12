@@ -22,6 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { TYPE } from '../../constants/type';
 import StatusBarScrim from '../../components/StatusBarScrim';
 import { useInlineDetailBack } from '../../hooks/use-inline-detail-back';
+import { useRouter } from 'expo-router';
 
 // Detail page for one listing; a module-level component so its tab and viewer state survive parent re-renders.
 const PropertyDetailsScreen = ({ item, onBack }) => {
@@ -238,6 +239,7 @@ const PropertyDetailsScreen = ({ item, onBack }) => {
 
 const HomeScreen = () => {
   const colors = useColors();
+  const router = useRouter();
   const styles = useStyles(stylesMaker);
   const { width: winWidth } = useWindowDimensions();
 
@@ -367,10 +369,9 @@ const HomeScreen = () => {
                       <Text style={[styles.locationMainText, { color: colors.primaryText }]}>Indang, Cavite</Text>
                   </View>
               </View>
-              <View style={styles.notificationBtn}>
+              <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn} onPress={() => router.push('/notifications')}>
                  <Ionicons name="notifications-outline" size={hp(3)} color={colors.text} />
-                 <View style={[styles.notificationDot, { backgroundColor: colors.accent }]} />
-              </View>
+              </Touchable>
           </View>
 
           {/* Search */}

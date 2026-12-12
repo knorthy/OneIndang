@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -17,8 +17,8 @@ import {
 } from 'react-native';
 import { Image } from 'expo-image';
 import LocationPickerModal from '../../components/LocationPickerModal';
-import UserProfileSheet from '../../components/UserProfileSheet';
-import { useRouter } from 'expo-router';
+import ProfileAvatar from '../../components/ProfileAvatar';
+import { getAccessibility } from '../../hooks/use-accessibility';
 import { auth } from '../../services/supabase';
 import * as Location from 'expo-location'; 
 import { hp, wp } from "../../helpers/common";
@@ -53,7 +53,6 @@ export default function App() {
   const localStyles = useStyles(makeLocalStyles);
   const styles = useStyles(stylesMaker);
   const autocompleteStyles = useStyles(autocompleteStylesMaker);
-  const router = useRouter();
   const [userName, setUserName] = useState(null);
   const hourNow = new Date().getHours();
   const timeGreeting = hourNow >= 17 ? 'Good Evening' : hourNow >= 12 ? 'Good Afternoon' : 'Good Morning';
@@ -62,9 +61,6 @@ export default function App() {
   // User session state
   const [session, setSession] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-
-  // Bottom Sheet ref for profile
-  const profileSheetRef = useRef(null);
 
   // SEARCH STATE
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,7 +98,7 @@ export default function App() {
 
   useEffect(() => {
     AccessibilityInfo.isReduceMotionEnabled().then((reduce) =>
-      Animated.timing(fadeAnim, { toValue: 1, duration: reduce ? 0 : 1000, useNativeDriver: true }).start()
+      Animated.timing(fadeAnim, { toValue: 1, duration: reduce || getAccessibility().reduceMotion ? 0 : 1000, useNativeDriver: true }).start()
     );
 
     // Check for existing user session
@@ -148,28 +144,6 @@ export default function App() {
       authListener?.subscription?.unsubscribe();
     };
   }, [fadeAnim]);
-
-  // Handle avatar press - open bottom sheet if logged in, otherwise go to login
-  const handleAvatarPress = useCallback(() => {
-    if (isLoggedIn) {
-      profileSheetRef.current?.expand();
-    } else {
-      router.push('/login');
-    }
-  }, [isLoggedIn, router]);
-
-  // Handle logout
-  const handleLogout = async () => {
-    try {
-      await auth.signOut();
-      setSession(null);
-      setIsLoggedIn(false);
-      setUserName(null);
-      profileSheetRef.current?.close();
-    } catch (error) {
-      console.log('Logout error:', error);
-    }
-  };
 
   const filteredRecommendations = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -541,27 +515,13 @@ export default function App() {
       {/* Fixed Header */}
       <View style={styles.fixedHeader}>
         <View style={styles.header}>
-          {userName ? (
-            <Touchable accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
-              <View style={styles.avatar}>
-                <Text style={styles.avatarText}>{userName[0].toUpperCase()}</Text>
-              </View>
-              <View>
-                <Text style={styles.greeting}>Welcome, {userName}!</Text>
-                <Text style={styles.timeGreeting}>{timeGreeting}</Text>
-              </View>
-            </Touchable>
-          ) : (
-            <Touchable accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
-              <View style={styles.avatar}>
-                <Icon name="person" size={24} color={colors.accentText} />
-              </View>
-              <View>
-                <Text style={styles.greeting}>Welcome to One-Indang</Text>
-                <Text style={styles.timeGreeting}>{timeGreeting}</Text>
-              </View>
-            </Touchable>
-          )}
+          <View style={styles.profileSection}>
+            <ProfileAvatar isLoggedIn={isLoggedIn} />
+            <View>
+              <Text style={styles.greeting}>{userName ? `Welcome, ${userName}!` : 'Welcome to One-Indang'}</Text>
+              <Text style={styles.timeGreeting}>{timeGreeting}</Text>
+            </View>
+          </View>
         </View>
 
         {/* Search Bar - Local search for Indang recommendations */}
@@ -792,13 +752,6 @@ export default function App() {
         </View>
       </ColumnScrollView>
 
-      {/* User Profile Bottom Sheet */}
-      {isLoggedIn && (
-        <UserProfileSheet
-          ref={profileSheetRef}
-          onLogout={handleLogout}
-        />
-      )}
     </View>
   );
 }

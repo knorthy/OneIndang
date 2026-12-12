@@ -38,9 +38,10 @@ export const SERVICE_GUIDES = [
 ];
 
 // --- MAIN SERVICES ---
+// --- MAIN SERVICES ---
 export const MAIN_SERVICES = [
-  { title: "Services", icon: "Ionicons", iconName: "apps", size: 28, route: "/services" },
-  { title: "Citizen Guide", icon: "MaterialIcons", iconName: "menu-book", size: 28, route: "/citizen" },
+  { title: "Services & Guide", icon: "Ionicons", iconName: "apps", size: 28, route: "/services" },
+  { title: "Food", icon: "MaterialCommunityIcons", iconName: "silverware-fork-knife", size: 28, route: "/foodtripind" },
   { title: "Students", icon: "MaterialCommunityIcons", iconName: "school", size: 30, route: "/studmain" },
   { title: "Emergency", icon: "Ionicons", iconName: "warning", size: 28, route: "/emergency" },
   { title: "Transport", icon: "MaterialIcons", iconName: "directions-bus", size: 28, route: "/transpo" },

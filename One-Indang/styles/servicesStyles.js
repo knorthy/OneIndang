@@ -31,6 +31,34 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
+  segmented: {
+    flexDirection: 'row',
+    marginHorizontal: wp(5),
+    marginBottom: hp(2),
+    padding: 4,
+    borderRadius: 14,
+    backgroundColor: colors.surfaceMuted,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  segment: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  segmentActive: {
+    backgroundColor: colors.primary,
+  },
+  segmentText: {
+    fontSize: TYPE.label,
+    fontWeight: '700',
+    color: colors.textSecondary,
+  },
+  segmentTextActive: {
+    color: colors.textInverse,
+  },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',

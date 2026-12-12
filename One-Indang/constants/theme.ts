@@ -100,6 +100,32 @@ const dark: Palette = {
 
 export const palette: { light: Palette; dark: Palette } = { light, dark };
 
+// Accessibility > High contrast: same roles, pushed to the extremes. Text is pure black/white,
+// secondary text clears 7:1, and borders clear 3:1 so every field and card edge can be seen.
+export const paletteHighContrast: { light: Palette; dark: Palette } = {
+  light: {
+    ...light,
+    text: '#000000',
+    textSecondary: '#1A1F2E',
+    textTertiary: '#2E3547',
+    border: '#4A5266',
+    primary: '#001F5C',
+    primaryText: '#001F5C',
+    accent: '#A31515',
+    accentText: '#8F0F0F',
+    info: '#00508C',
+  },
+  dark: {
+    ...dark,
+    text: '#FFFFFF',
+    textSecondary: '#EEF1F8',
+    textTertiary: '#D3D9E8',
+    border: '#9AA4C0',
+    primaryText: '#C2D5FF',
+    accentText: '#FFB0B0',
+  },
+};
+
 // Shape used by the Expo template components (themed-text, collapsible, tab layouts).
 export const Colors = {
   light: {
