@@ -1,6 +1,7 @@
 import React from 'react';
 import { 
   StatusBar,
+  Linking,
   View,
   Text
 } from 'react-native';
@@ -148,8 +149,8 @@ export default function ServiceDetailScreen() {
 
       {/* Apply Button */}
       <View style={styles.footer}>
-        <Touchable accessibilityRole="button" style={styles.applyButton}>
-          <Text style={styles.applyButtonText}>Apply Now</Text>
+        <Touchable accessibilityRole="button" style={styles.applyButton} onPress={() => Linking.openURL(`mailto:${data.email}?subject=${encodeURIComponent(`Application: ${data.title}`)}`)}>
+          <Text style={styles.applyButtonText}>Email the Office to Apply</Text>
         </Touchable>
       </View>
 

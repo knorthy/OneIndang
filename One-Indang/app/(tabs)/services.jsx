@@ -14,6 +14,7 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { showToast } from '../../components/Toast';
 
 export default function ServicesScreen() {
   const colors = useColors();
@@ -54,7 +55,7 @@ export default function ServicesScreen() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Services</Text>
-        <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn} onPress={() => showToast('No new notifications.')}>
           <Ionicons name="notifications-outline" size={hp(3)} color={colors.primaryText} />
         </Touchable>
       </View>
@@ -115,11 +116,11 @@ export default function ServicesScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>e-Services</Text>
             {searchQuery === '' && (
-              <Text style={styles.sectionSubtitle}>Login to the Online Services portal.</Text>
+              <Text style={styles.sectionSubtitle}>Online applications are not available yet.</Text>
             )}
             <View style={styles.eServicesGrid}>
               {filteredEServices.map((item) => (
-                <Touchable accessibilityRole="button" key={item.id} style={styles.eServiceItem}>
+                <Touchable accessibilityRole="button" key={item.id} style={styles.eServiceItem} onPress={() => showToast(`${item.title} is not available online yet.`)}>
                   <View style={[styles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
                     <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                   </View>

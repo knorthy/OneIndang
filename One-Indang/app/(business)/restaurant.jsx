@@ -5,8 +5,7 @@ import {
   StyleSheet,
   StatusBar,
   Modal,
-  BackHandler
-} from 'react-native';
+  BackHandler, Share } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -93,8 +92,7 @@ export default function RestaurantDetailsScreen() {
         </Touchable>
         
         <View style={styles.headerIcons}>
-            <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.iconBtn}><Ionicons name="heart-outline" size={24} color={colors.text} /></Touchable>
-            <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.iconBtn}><Ionicons name="share-social-outline" size={24} color={colors.text} /></Touchable>
+            <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.iconBtn} onPress={() => Share.share({ message: `Check out ${name} in Indang!` })}><Ionicons name="share-social-outline" size={24} color={colors.text} /></Touchable>
         </View>
       </View>
 
@@ -145,16 +143,6 @@ export default function RestaurantDetailsScreen() {
             <Text style={{color: colors.accentText, fontWeight:'bold'}}> Read more</Text>
         </Text>
 
-        <Text style={[styles.sectionTitle, { marginTop: 20 }]}>Contact Person</Text>
-        <View style={styles.contactRow}>
-            <Image source={{ uri: 'https://randomuser.me/api/portraits/men/32.jpg' }} style={styles.contactAvatar} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-                <Text style={styles.contactName}>Manager On Duty</Text>
-                <Text style={styles.contactRole}>Customer Relations</Text>
-            </View>
-            <Touchable accessibilityRole="button" accessibilityLabel="Send message" style={styles.contactBtn}><Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.accentText} /></Touchable>
-            <Touchable accessibilityRole="button" accessibilityLabel="Call" style={styles.contactBtn}><Ionicons name="call-outline" size={22} color={colors.accentText} /></Touchable>
-        </View>
       </ColumnScrollView>
 
       <View style={styles.bottomBar}>

@@ -5,8 +5,7 @@ import {
   TextInput,
   FlatList,
   Modal,
-  useWindowDimensions
-} from 'react-native';
+  useWindowDimensions, Share } from 'react-native';
 import { Image, ImageBackground } from 'expo-image';
 import { Ionicons, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
 
@@ -93,65 +92,6 @@ const HomeScreen = () => {
                     </View>
                     )}
 
-                    {/* Description */}
-                    <Text style={styles.descriptionTitle}>Description</Text>
-                    <Text style={styles.descriptionText}>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                        <Text style={{ color: colors.primaryText, fontWeight: '700' }}> Read more</Text>
-                    </Text>
-
-                    {/* DYNAMIC PROVIDER / AGENT SECTION */}
-                    {item.type === 'Scholarship' ? (
-                        // SCHOLARSHIP PROVIDER LAYOUT
-                        <>
-                             <Text style={styles.descriptionTitle}>Scholarship Provider</Text>
-                             <View style={styles.agentContainer}>
-                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: wp(3) }}>
-                                     {/* Generic University/Institution Icon */}
-                                     <View style={[styles.agentImage, { backgroundColor: colors.surfaceMuted, justifyContent:'center', alignItems:'center' }]}>
-                                         <FontAwesome5 name="university" size={hp(2.5)} color={colors.primaryText} />
-                                     </View>
-                                     <View>
-                                     <Text style={{ fontWeight: '700', fontSize: TYPE.body, color: colors.text }}>Student Affairs</Text>
-                                     <Text style={{ color: colors.textSecondary, fontSize: TYPE.label }}>Gov / Agency</Text>
-                                     </View>
-                                 </View>
-                                 <View style={{ flexDirection: 'row', gap: wp(4) }}>
-                                     <Touchable accessibilityRole="button" accessibilityLabel="Send email" style={styles.agentBtn}>
-                                        <Ionicons name="mail-outline" size={hp(2.5)} color={colors.textInverse} />
-                                     </Touchable>
-                                     <Touchable accessibilityRole="button" accessibilityLabel="Open website" style={styles.agentBtn}>
-                                        <Ionicons name="globe-outline" size={hp(2.5)} color={colors.textInverse} />
-                                     </Touchable>
-                                 </View>
-                             </View>
-                        </>
-                    ) : (
-                        // REAL ESTATE AGENT LAYOUT
-                        <>
-                            <Text style={styles.descriptionTitle}>Listing Agent</Text>
-                            <View style={styles.agentContainer}>
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: wp(3) }}>
-                                    <Image 
-                                    source={{ uri: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80' }} 
-                                    style={styles.agentImage}
-                                    />
-                                    <View>
-                                    <Text style={{ fontWeight: '700', fontSize: TYPE.body, color: colors.text }}>John Doe</Text>
-                                    <Text style={{ color: colors.textSecondary, fontSize: TYPE.label }}>Owner</Text>
-                                    </View>
-                                </View>
-                                <View style={{ flexDirection: 'row', gap: wp(4) }}>
-                                    <Touchable accessibilityRole="button" accessibilityLabel="Send message" style={styles.agentBtn}>
-                                    <Ionicons name="chatbubble-ellipses-outline" size={hp(2.5)} color={colors.textInverse} />
-                                    </Touchable>
-                                    <Touchable accessibilityRole="button" accessibilityLabel="Call" style={styles.agentBtn}>
-                                    <Ionicons name="call-outline" size={hp(2.5)} color={colors.textInverse} />
-                                    </Touchable>
-                                </View>
-                            </View>
-                        </>
-                    )}
                 </View>
             );
         } else if (activeTab === 'Gallery') {
@@ -248,7 +188,7 @@ const HomeScreen = () => {
                 <Ionicons name="arrow-back" size={hp(3)} color={colors.text} />
               </Touchable>
               <View style={{ flexDirection: 'row', gap: wp(3) }}>
-                <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.iconCircle}>
+                <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.iconCircle} onPress={() => Share.share({ message: `${item.title}, ${item.location}` })}>
                   <Ionicons name="share-social-outline" size={hp(3)} color={colors.text} />
                 </Touchable>
               </View>
@@ -308,12 +248,6 @@ const HomeScreen = () => {
                  {item.type !== 'Scholarship' && <Text style={{ fontSize: TYPE.label, fontWeight: '400' }}> /month</Text>}
               </Text>
            </View>
-           <Touchable accessibilityRole="button" style={[styles.bookBtn, { backgroundColor: colors.primary }]}>
-              {/* Conditional Button Text */}
-              <Text style={styles.bookBtnText}>
-                  {item.type === 'Scholarship' ? 'Apply' : 'Chat'}
-              </Text>
-           </Touchable>
         </View>
       </View>
     );
@@ -455,7 +389,6 @@ const HomeScreen = () => {
           {/* Recommended */}
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.primaryText }]}>Recommended {activeCategory}s</Text>
-            <Touchable accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></Touchable>
           </View>
           <FlatList 
             horizontal
@@ -469,7 +402,6 @@ const HomeScreen = () => {
           {/* Nearby */}
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.primaryText }]}>Nearby {activeCategory}s</Text>
-            <Touchable accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></Touchable>
           </View>
           <View style={styles.nearbyList}>
             {nearbyData.map((prop) => (<View key={prop.id}>{renderNearbyCard({item: prop})}</View>))}

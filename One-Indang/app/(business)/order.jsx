@@ -6,8 +6,7 @@ import {
   ScrollView,
   StatusBar,
   Platform,
-  Animated
-} from 'react-native';
+  Animated, Share } from 'react-native';
 import { Image } from 'expo-image';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -125,7 +124,7 @@ export default function OrderScreen() {
                   <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isFavorite }} style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={24} color={isFavorite ? colors.accentText : colors.primaryText} />
                   </Touchable>
-                  <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.circleBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                  <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.circleBtn} onPress={() => Share.share({ message: `Order from ${name} in Indang!` })} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name="share-outline" size={24} color={colors.primaryText} />
                   </Touchable>
                 </View>
@@ -153,16 +152,15 @@ export default function OrderScreen() {
               <Text style={styles.ratingValue}> 4.8 (Verified)</Text>
             </View>
             
-            <Touchable accessibilityRole="button" style={styles.deliveryBox}>
+            <View style={styles.deliveryBox}>
               <View style={styles.deliveryContent}>
                 <View style={styles.iconWrapper}><MaterialCommunityIcons name="moped" size={24} color={colors.accentText} /></View>
                 <View style={styles.deliveryTextContainer}>
                   <Text style={styles.deliveryTitle}>Delivery</Text>
                   <Text style={styles.deliverySub}>₱ 59.00 • 25-50 min</Text>
                 </View>
-                <Text style={styles.changeText}>Change</Text>
               </View>
-            </Touchable>
+            </View>
           </View>
 
           <View style={styles.stickyArea}>

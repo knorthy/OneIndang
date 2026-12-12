@@ -37,7 +37,7 @@ export default function GuideScreen() {
   };
 
   const openPdf = (itemName) => {
-    Alert.alert("Opening Document", `Downloading requirements for "${itemName}"...`, [{ text: "OK" }]);
+    Alert.alert(itemName, "A downloadable copy is not available in the app yet. Ask the office for the current requirements.");
   };
 
   const getFilteredOffices = () => {

@@ -23,7 +23,7 @@ export const CONSTRUCTION = {
   ],
   aboutTitle: 'Description', about: (i) => `${i.sub}. Providing top-tier construction solutions in Indang. Reliable service and quality materials for every project.`,
   contactTitle: 'Manager / Agent', avatarSeed: 'const', agentFallback: 'Manager', agentRole: 'Listing Representative', callIcon: 'call',
-  priceLabel: 'Service Fee / Min', priceUnit: '/est', cta: 'Contact Now', ctaTone: 'primary', shareMessage: share('Check out'),
+  priceLabel: 'Service Fee / Min', priceUnit: '/est', cta: 'Call Now', ctaTone: 'primary', shareMessage: share('Check out'),
 };
 
 export const EDUCATION = {
@@ -37,7 +37,7 @@ export const EDUCATION = {
   ],
   aboutTitle: 'About Institution', about: (i) => `${i.sub}. A cornerstone of the Indang community, providing quality education and fostering growth for students in the region.`,
   contactTitle: 'Contact Person', avatarSeed: 'edu', agentFallback: 'Admin', agentRole: 'Administrative Officer', callIcon: 'call-outline',
-  priceLabel: 'Est. Tuition', priceUnit: '/sem', cta: 'Inquire Now', ctaTone: 'primary', shareMessage: share('Check out'),
+  priceLabel: 'Est. Tuition', priceUnit: '/sem', cta: 'Call to Inquire', ctaTone: 'primary', shareMessage: share('Check out'),
 };
 
 export const RETAIL = {
@@ -51,7 +51,7 @@ export const RETAIL = {
   ],
   aboutTitle: 'Shop Information', about: (i) => `${i.sub}. One of the primary retail hubs in Indang, known for quality products and excellent customer service.`,
   contactTitle: 'Store Manager', avatarSeed: 'retail', agentFallback: 'Manager', agentRole: 'Customer Service Lead', callIcon: 'call-outline',
-  priceLabel: 'Pricing Level', pricePlain: true, cta: 'Visit Store', ctaTone: 'accent', shareMessage: share('Shop at'),
+  priceLabel: 'Pricing Level', pricePlain: true, cta: 'Call Store', ctaTone: 'accent', shareMessage: share('Shop at'),
 };
 
 export const TOURISM = {
@@ -65,7 +65,7 @@ export const TOURISM = {
   ],
   aboutTitle: 'Attraction Info', about: (i) => `${i.sub}. Discover the beauty and history of Indang through this ${i.category?.toLowerCase()} destination. A must-visit for travelers seeking relaxation and culture.`,
   contactTitle: 'Tourism Contact', avatarSeed: 'tour', agentFallback: 'Admin', agentRole: 'Tourism Representative', callIcon: 'call-outline',
-  priceLabel: 'Entrance Fee', priceUnit: '/person', cta: 'Visit Now', ctaTone: 'accent', shareMessage: share('Visit'),
+  priceLabel: 'Entrance Fee', priceUnit: '/person', cta: 'Call to Visit', ctaTone: 'accent', shareMessage: share('Visit'),
 };
 
 export const SERVICES = {
@@ -79,7 +79,7 @@ export const SERVICES = {
   ],
   aboutTitle: 'Service Description', about: (i) => `${i.sub}. Providing reliable ${i.category?.toLowerCase()} services to the residents of Indang. Known for professional handling and quick turnaround times.`,
   contactTitle: 'Service Representative', avatarSeed: 'service', agentFallback: 'Staff', agentRole: 'Primary Contact', callIcon: 'call-outline',
-  priceLabel: 'Starting at', priceUnit: '/fee', cta: 'Book Service', ctaTone: 'accent', shareMessage: (i) => `Check out ${i.name} services in Indang!`,
+  priceLabel: 'Starting at', priceUnit: '/fee', cta: 'Call to Book', ctaTone: 'accent', shareMessage: (i) => `Check out ${i.name} services in Indang!`,
 };
 
 export const TRANSPORT = {
@@ -93,7 +93,7 @@ export const TRANSPORT = {
   ],
   aboutTitle: 'Hub Info', about: (i) => `${i.sub}. Reliable transport node in Indang, providing essential connectivity for locals and tourists alike.`,
   contactTitle: 'Dispatch Contact', avatarSeed: 'trans', agentFallback: 'Dispatcher', agentRole: 'Supervisor', callIcon: 'call-outline',
-  priceLabel: 'Base Fare', priceUnit: '/start', cta: 'Book Trip', ctaTone: 'accent', shareMessage: share('Travel via'),
+  priceLabel: 'Base Fare', priceUnit: '/start', cta: 'Call to Book', ctaTone: 'accent', shareMessage: share('Travel via'),
 };
 
 export const AGRICULTURE = {
@@ -107,5 +107,5 @@ export const AGRICULTURE = {
   ],
   aboutTitle: 'Description', about: (i) => `${i.sub}. This facility is a primary part of Indang's agricultural heritage. Lush greenery, fresh produce, and a relaxing environment awaits you.`,
   contactTitle: 'Farm Coordinator', avatarSeed: 'agri', agentFallback: 'Unknown Agent', agentRole: 'Agricultural Lead', callIcon: 'call-outline',
-  priceLabel: 'Starting Price', priceUnit: '/visit', cta: 'Inquire Now', ctaTone: 'accent', shareMessage: (i) => `Check out ${i.name} in Indang, Cavite!`,
+  priceLabel: 'Starting Price', priceUnit: '/visit', cta: 'Call to Inquire', ctaTone: 'accent', shareMessage: (i) => `Check out ${i.name} in Indang, Cavite!`,
 };

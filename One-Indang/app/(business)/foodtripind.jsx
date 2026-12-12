@@ -261,18 +261,6 @@ export default function FoodScreen() {
               <Text style={styles.readMore}> Read more</Text>
             </Text>
 
-            <Text style={styles.sectionTitle}>Contact Person</Text>
-            <View style={styles.agentRow}>
-              <Image source={{ uri: 'https://i.pravatar.cc/150?u=food' }} style={styles.agentAvatar} />
-              <View style={{ flex: 1, marginLeft: 12 }}>
-                <Text style={styles.agentName}>{selectedItem.agent}</Text>
-                <Text style={styles.agentTitle}>Customer Relations</Text>
-              </View>
-              <View style={styles.agentActions}>
-                <Touchable accessibilityRole="button" accessibilityLabel="Send message" style={styles.agentActionBtn}><Ionicons name="chatbubble-ellipses-outline" size={20} color={colors.accentText} /></Touchable>
-                <Touchable accessibilityRole="button" accessibilityLabel="Call" style={styles.agentActionBtn}><Ionicons name="call-outline" size={20} color={colors.accentText} /></Touchable>
-              </View>
-            </View>
           </View>
         </Animated.ScrollView>
 

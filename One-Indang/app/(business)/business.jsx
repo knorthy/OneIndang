@@ -265,9 +265,6 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => {
         <Text style={styles.priceLabel}>Total Price</Text>
         <Text style={styles.priceValue}>{item.price} <Text style={styles.pricePeriod}>/month</Text></Text>
       </View>
-      <Touchable accessibilityRole="button" style={styles.bookBtn}>
-        <Text style={styles.bookBtnText}>Book Now</Text>
-      </Touchable>
     </View>
   </SafeAreaView>
 );

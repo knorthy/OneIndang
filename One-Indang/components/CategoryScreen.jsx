@@ -36,8 +36,10 @@ export default function CategoryScreen({ config }) {
     return () => sub.remove();
   }, [selectedItem]);
 
-  // The primary buttons have no backend yet; they keep the placeholder the screens always had.
-  const handleCta = () => Alert.alert('Coming Soon', 'This feature is not available coming soon...');
+  const handleCta = (item) => {
+    if (item.phone) handleCall(item.phone);
+    else Alert.alert('No phone number', `${item.name} has not listed a phone number yet.`);
+  };
 
   const handleShare = async (item) => {
     try {
@@ -137,9 +139,6 @@ export default function CategoryScreen({ config }) {
               <Touchable accessibilityRole="button" accessibilityLabel="Share" style={[styles.circleBtn, { marginRight: 10 }]} onPress={() => handleShare(selectedItem)}>
                 <Ionicons name="share-social-outline" size={20} color={colors.primaryText} />
               </Touchable>
-              <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.circleBtn}>
-                <Ionicons name="heart-outline" size={20} color={colors.accentText} />
-              </Touchable>
             </View>
           </SafeAreaView>
         </View>
@@ -184,7 +183,7 @@ export default function CategoryScreen({ config }) {
         </View>
         <Touchable accessibilityRole="button"
           style={[styles.bookBtn, { backgroundColor: colors[config.ctaTone] }]}
-          onPress={handleCta}
+          onPress={() => handleCta(selectedItem)}
         >
           <Text style={styles.bookBtnText}>{config.cta}</Text>
         </Touchable>
@@ -272,7 +271,6 @@ export default function CategoryScreen({ config }) {
                 </View>
                 <View style={styles.metaRow}>
                   <Text style={styles.ratingTextSmall}>{item.rating} ★  •  {item.distance}</Text>
-                  <Ionicons name="heart-outline" size={22} color={colors.accentText} />
                 </View>
               </View>
             </Touchable>

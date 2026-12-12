@@ -133,10 +133,6 @@ export default function CartScreen() {
             </View>
         </View>
 
-        <Touchable accessibilityRole="button" style={styles.voucherBtn}>
-            <MaterialCommunityIcons name="ticket-percent-outline" size={24} color={colors.textSecondary} />
-            <Text style={styles.voucherText}>Apply a voucher</Text>
-        </Touchable>
 
         <View style={styles.cutleryRow}>
             <View style={{flexDirection:'row', alignItems:'center'}}>

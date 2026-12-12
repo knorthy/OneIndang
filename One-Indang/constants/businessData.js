@@ -126,7 +126,7 @@ export const AGRICULTURE_GALLERY_IMGS = [
 
 export const AGRICULTURE_REVIEWS_DATA = [
   { id: 1, user: 'Maria Santos', rating: 5, comment: 'Sobrang ganda ng place! Fresh air and fresh veggies.', date: '2 days ago' },
-  { id: 2, user: 'John Doe', rating: 4, comment: 'Nice experience but the road going there is a bit narrow.', date: '1 week ago' },
+  { id: 2, user: 'Local Resident', rating: 4, comment: 'Nice experience but the road going there is a bit narrow.', date: '1 week ago' },
   { id: 3, user: 'Anna Cruz', rating: 5, comment: 'Very accomodating staff and the dragon fruit shake is a must try!', date: '3 weeks ago' },
 ];
 

@@ -30,6 +30,7 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import { useLayout } from '../../hooks/use-layout';
 import Touchable from '../../components/Touchable';
 import { TYPE } from '../../constants/type';
+import { showToast } from '../../components/Toast';
 
 const headerBg = require('../../assets/images/mainbg.webp');
 
@@ -349,7 +350,7 @@ export default function HomeScreen() {
           {/* Title & Create Account Button */}
           {searchQuery === '' && (
             <View style={{ paddingHorizontal: wp(5), marginBottom: hp(3) }}>
-              <Text style={styles.mainTitle}>One Indang ahuy</Text>
+              <Text style={styles.mainTitle}>One Indang</Text>
 
               {!isLoggedIn && (
                 <Touchable accessibilityRole="button"
@@ -426,7 +427,7 @@ export default function HomeScreen() {
               <Text style={[serviceStyles.sectionTitle, { color: colors.primaryText }]}>e-Services</Text>
               <View style={serviceStyles.eServicesGrid}>
                 {filteredEServices.map((item) => (
-                  <Touchable accessibilityRole="button" key={item.id} style={serviceStyles.eServiceItem}>
+                  <Touchable accessibilityRole="button" key={item.id} style={serviceStyles.eServiceItem} onPress={() => showToast(`${item.title} is not available online yet.`)}>
                     <View style={[serviceStyles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
                       <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                     </View>
