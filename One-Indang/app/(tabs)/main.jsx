@@ -314,17 +314,24 @@ export default function HomeScreen() {
               </TouchableOpacity>
 
               <View style={styles.searchInput}>
-                <Ionicons name="search" size={20} color="#999" style={styles.searchIcon} />
+                <Ionicons name="search" size={20} color={COLORS.textGray} style={styles.searchIcon} />
                 <TextInput
-                  style={{ flex: 1, color: '#000', fontSize: 16 }}
+                  style={{ flex: 1, color: '#111', fontSize: 16, minHeight: 44 }}
                   placeholder="Search services..."
-                  placeholderTextColor="#999"
+                  placeholderTextColor={COLORS.textGray}
+                  accessibilityLabel="Search services"
+                  returnKeyType="search"
                   value={searchQuery}
                   onChangeText={setSearchQuery}
                 />
                 {searchQuery.length > 0 && (
-                  <TouchableOpacity onPress={() => setSearchQuery('')}>
-                    <Ionicons name="close-circle" size={20} color="#999" />
+                  <TouchableOpacity
+                    onPress={() => setSearchQuery('')}
+                    accessibilityRole="button"
+                    accessibilityLabel="Clear search"
+                    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                  >
+                    <Ionicons name="close-circle" size={20} color={COLORS.textGray} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -357,43 +364,18 @@ export default function HomeScreen() {
             <>
               <Text style={styles.sectionTitle}>What would you like to do?</Text>
 
-              <View style={[
-                styles.servicesGrid,
-                {
-                  flexDirection: 'row',
-                  flexWrap: 'wrap',
-                  justifyContent: 'space-between'
-                }
-              ]}>
-                {MAIN_SERVICES.map((service, index) => (
+              <View style={styles.servicesGrid}>
+                {MAIN_SERVICES.map((service) => (
                   <TouchableOpacity
-                    key={index}
-                    style={[
-                      styles.serviceCard,
-                      {
-                        width: '30%',
-                        aspectRatio: 1,
-                        marginBottom: 15,
-                        padding: 5,
-                        justifyContent: 'center',
-                        alignItems: 'center'
-                      }
-                    ]}
-                    activeOpacity={0.8}
+                    key={service.route}
+                    style={styles.serviceCard}
+                    activeOpacity={0.7}
+                    accessibilityRole="button"
+                    accessibilityLabel={service.title}
                     onPress={() => handleServicePress(service.route)}
                   >
-                    {renderMainIcon(service)}
-                    <Text
-                      style={[
-                        styles.serviceTitle,
-                        {
-                          fontSize: hp(1.4),
-                          marginTop: 6,
-                          textAlign: 'center'
-                        }
-                      ]}
-                      numberOfLines={2}
-                    >
+                    <View style={styles.serviceIconChip}>{renderMainIcon(service)}</View>
+                    <Text style={styles.serviceTitle} numberOfLines={2}>
                       {service.title}
                     </Text>
                   </TouchableOpacity>

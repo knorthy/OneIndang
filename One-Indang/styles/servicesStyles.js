@@ -59,8 +59,8 @@ const styles = StyleSheet.create({
     marginBottom: hp(4),
   },
   sectionTitle: {
-    fontSize: hp(2.2),
-    fontWeight: '700',
+    fontSize: hp(2.6),
+    fontWeight: '800',
     color: COLORS.primary,
     marginBottom: hp(0.5),
   },
@@ -133,6 +133,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: wp(4),
     marginBottom: hp(1.5),
+    borderWidth: 1,
+    borderColor: '#EEF1F6',
   },
   cardIconBox: {
     width: hp(6),
@@ -153,7 +155,7 @@ const styles = StyleSheet.create({
   },
   cardSubtitle: {
     fontSize: hp(1.6),
-    color: '#777',
+    color: '#5F6368',
   },
   listContainer: {
     borderTopWidth: 1,
