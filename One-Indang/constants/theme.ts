@@ -18,7 +18,7 @@ const light = {
   // text
   text: '#1A2233',
   textSecondary: '#4B5565',
-  textTertiary: '#646C7E',
+  textTertiary: '#5F6779',
   textInverse: '#FFFFFF',
 
   // brand blue: `primary` is a fill that carries white text, `primaryText` is blue used as text/icon/outline
@@ -46,7 +46,6 @@ const light = {
   // chrome
   fillStrong: '#333333',
   disabledFill: '#9CA3AF',
-  shadow: '#001A4D',
   scrim: 'rgba(0,0,0,0.5)',
   overlay: 'rgba(255,255,255,0.92)',
   headerScrim: 'rgba(0,0,0,0)',
@@ -94,7 +93,6 @@ const dark: Palette = {
 
   fillStrong: '#2A3550',
   disabledFill: '#3A4666',
-  shadow: '#000000',
   scrim: 'rgba(0,0,0,0.65)',
   overlay: 'rgba(19,26,43,0.92)',
   headerScrim: 'rgba(11,16,32,0.78)',

@@ -13,7 +13,7 @@ export default function BusinessLayout() {
       >
         <Stack.Screen name="business" />
         <Stack.Screen name="foodtripind" />
-        <Stack.Screen name="order" />
+        <Stack.Screen name="food-detail" />
         <Stack.Screen name="cart" />
         <Stack.Screen name="checkout" />
       </Stack>

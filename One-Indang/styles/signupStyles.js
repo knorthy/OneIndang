@@ -39,7 +39,7 @@ const makeStyles = (colors) => StyleSheet.create({
     paddingHorizontal: wp(10), 
     paddingBottom: hp(15), 
   },
-  
+
   title: {
     fontSize: TYPE.heading, 
     fontWeight: '800',
@@ -163,7 +163,7 @@ const makeStyles = (colors) => StyleSheet.create({
     color: colors.text,
     backgroundColor: colors.surface,
   },
-  
+
   timerContainer: {
     marginBottom: hp(5),
   },
@@ -192,11 +192,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: colors.accent,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 4,
+
   },
   buttonText: {
     color: colors.textInverse,

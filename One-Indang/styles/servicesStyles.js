@@ -41,10 +41,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     paddingHorizontal: wp(4),
     height: hp(6.5),
     marginBottom: hp(3),
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.05,
-    shadowRadius: 5,
+
   },
   searchIcon: {
     marginRight: wp(2),
@@ -86,9 +83,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: hp(1),
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.1,
+
   },
   gridLabel: {
     fontSize: TYPE.label,

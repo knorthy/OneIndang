@@ -21,32 +21,13 @@ import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TYPE } from '../../constants/type';
 import StatusBarScrim from '../../components/StatusBarScrim';
+import { useInlineDetailBack } from '../../hooks/use-inline-detail-back';
 
-const HomeScreen = () => {
+// Detail page for one listing; a module-level component so its tab and viewer state survive parent re-renders.
+const PropertyDetailsScreen = ({ item, onBack }) => {
   const colors = useColors();
   const styles = useStyles(stylesMaker);
   const { width: winWidth } = useWindowDimensions();
-
-  // --- STATE ---
-  const [activeCategory, setActiveCategory] = useState('House');
-  const [searchText, setSearchText] = useState('');
-  const [selectedProperty, setSelectedProperty] = useState(null);
-
-  // --- DATA ---
-  const categories = STUDENT_CATEGORIES;
-
-  const allProperties = STUDENT_PROPERTIES;
-
-  const filteredData = allProperties.filter(item => 
-    item.type === activeCategory && 
-    (item.title.toLowerCase().includes(searchText.toLowerCase()) || 
-     item.location.toLowerCase().includes(searchText.toLowerCase()))
-  );
-
-  const nearbyData = filteredData.slice().reverse(); 
-
-  // COMPONENT: PROPERTY DETAILS PAGE
-  const PropertyDetailsScreen = ({ item, onBack }) => {
     
     // CONDITION: If Scholarship, remove gallery and review tabs
     const tabs = item.type === 'Scholarship' 
@@ -254,6 +235,31 @@ const HomeScreen = () => {
       </View>
     );
   };
+
+const HomeScreen = () => {
+  const colors = useColors();
+  const styles = useStyles(stylesMaker);
+  const { width: winWidth } = useWindowDimensions();
+
+  // --- STATE ---
+  const [activeCategory, setActiveCategory] = useState('House');
+  const [searchText, setSearchText] = useState('');
+  const [selectedProperty, setSelectedProperty] = useState(null);
+  const closeDetail = React.useCallback(() => setSelectedProperty(null), []);
+  useInlineDetailBack(!!selectedProperty, closeDetail);
+
+  // --- DATA ---
+  const categories = STUDENT_CATEGORIES;
+
+  const allProperties = STUDENT_PROPERTIES;
+
+  const filteredData = allProperties.filter(item => 
+    item.type === activeCategory && 
+    (item.title.toLowerCase().includes(searchText.toLowerCase()) || 
+     item.location.toLowerCase().includes(searchText.toLowerCase()))
+  );
+
+  const nearbyData = filteredData.slice().reverse(); 
 
   // MAIN RENDER (Conditional)  
   if (selectedProperty) {

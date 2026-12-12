@@ -2,7 +2,6 @@ import { StyleSheet, Platform } from 'react-native';
 import { hp, wp } from '../helpers/common';
 import { TYPE } from '../constants/type';
 
-
 const makeStyles = (colors, layout) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.canvas },
   scrollContent: { paddingBottom: hp(5) },
@@ -12,11 +11,11 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   locationLabel: { fontSize: TYPE.label, color: colors.textTertiary, marginBottom: hp(0.5) },
   locationRowMain: { flexDirection: 'row', alignItems: 'center' },
   locationMainText: { fontSize: TYPE.subtitle, fontWeight: '700', marginLeft: wp(1) },
-  notificationBtn: { position: 'relative', padding: wp(2), backgroundColor: colors.surface, borderRadius: 50, elevation: 2, shadowColor: colors.shadow, shadowOpacity: 0.1, shadowRadius: 5 },
+  notificationBtn: { position: 'relative', padding: wp(2), backgroundColor: colors.surface, borderRadius: 50,   },
   notificationDot: { position: 'absolute', top: hp(1.5), right: wp(2.8), width: wp(2), height: wp(2), borderRadius: wp(1), borderWidth: 1, borderColor: colors.surface },
 
   searchContainer: { flexDirection: 'row', paddingHorizontal: wp(5), marginTop: hp(3), gap: wp(3) },
-  searchInputWrapper: { flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 15, paddingHorizontal: wp(4), minHeight: hp(6.5), elevation: 1, shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 5 },
+  searchInputWrapper: { flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 15, paddingHorizontal: wp(4), minHeight: hp(6.5),   },
   searchInput: { flex: 1, marginLeft: wp(2), fontSize: TYPE.body, color: colors.text },
 
   categoriesContainer: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(5), marginTop: hp(3) },
@@ -30,7 +29,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
 
   // List Cards Styles 
   horizontalList: { paddingLeft: wp(5), paddingRight: wp(2) },
-  cardContainer: { width: wp(65), backgroundColor: colors.surface, borderRadius: 20, marginRight: wp(4), padding: wp(3), shadowColor: colors.shadow, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 5, marginBottom: hp(2) },
+  cardContainer: { width: wp(65), backgroundColor: colors.surface, borderRadius: 20, marginRight: wp(4), padding: wp(3),      marginBottom: hp(2) },
   cardImageContainer: { position: 'relative', width: '100%', height: hp(18), borderRadius: 15, overflow: 'hidden', marginBottom: hp(1.5) },
   cardImage: { width: '100%', height: '100%', resizeMode: 'cover' },
   cardTypeTag: { position: 'absolute', bottom: hp(1.5), left: wp(3), paddingHorizontal: wp(3), paddingVertical: hp(0.5), borderRadius: 8 },
@@ -46,7 +45,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   ratingText: { fontSize: TYPE.label, color: colors.text, fontWeight: '600' },
 
   nearbyList: { paddingHorizontal: wp(5) },
-  nearbyContainer: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 15, padding: wp(3), marginBottom: hp(2), shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 5, elevation: 3 },
+  nearbyContainer: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 15, padding: wp(3), marginBottom: hp(2),   },
   nearbyImage: { width: wp(22), height: wp(22), borderRadius: 12 },
   nearbyContent: { flex: 1, marginLeft: wp(3), justifyContent: 'space-between', paddingVertical: hp(0.5) },
   tagRatingRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -58,14 +57,14 @@ const makeStyles = (colors, layout) => StyleSheet.create({
   // PROPERTY DETAILS STYLES
   detailsImage: { width: '100%', height: hp(40), justifyContent: 'space-between', paddingBottom: hp(2) },
   detailsHeaderIcons: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(5), marginTop: hp(2) },
-  iconCircle: { width: hp(5), height: hp(5), backgroundColor: colors.surface, borderRadius: 50, justifyContent: 'center', alignItems: 'center', elevation: 2 },
-  
+  iconCircle: { width: hp(5), height: hp(5), backgroundColor: colors.surface, borderRadius: 50, justifyContent: 'center', alignItems: 'center' },
+
   detailsBody: { flex: 1, backgroundColor: colors.surface, marginTop: -hp(2), borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingHorizontal: wp(5), paddingTop: hp(3) },
   flexRowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: hp(2) },
   blueTag: { paddingHorizontal: wp(3), paddingVertical: hp(0.8), borderRadius: 8 },
   detailsTitle: { fontSize: TYPE.heading, fontWeight: '800', marginBottom: hp(1) },
   detailsLocation: { fontSize: TYPE.body, marginBottom: hp(3) },
-  
+
   tabContainer: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border, marginBottom: hp(3) },
   tabItem: { marginRight: wp(8), paddingBottom: hp(1) },
   tabText: { fontSize: TYPE.body },

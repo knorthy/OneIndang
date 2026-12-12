@@ -27,21 +27,15 @@ export default function CheckoutScreen() {
   const colors = useColors();
   const styles = useStyles(makeStyles);
   const router = useRouter();
-  
-  const { cartTotal, placeOrder, cartItems } = useCart();
-  
-  // Use a fallback name if cart is empty (prevent crash after clearing)
-  const [restaurantName, setRestaurantName] = useState("Restaurant");
 
-  useEffect(() => {
-     if (cartItems.length > 0) {
-         setRestaurantName(cartItems[0].restaurant);
-     }
-  }, [cartItems]);
+  const { cartTotal, placeOrder, cartItems } = useCart();
+
+  // Use a fallback name if cart is empty (prevent crash after clearing)
+  const restaurantName = cartItems.length > 0 ? cartItems[0].restaurant : "Restaurant";
 
   const DELIVERY_FEE = 59.00;
   const SERVICE_FEE = 5.00;
-  
+
   // This value updates live. It becomes 64.00 when cart is cleared.
   const currentTotal = (parseFloat(cartTotal || 0) + DELIVERY_FEE + SERVICE_FEE).toFixed(2);
 
@@ -90,7 +84,7 @@ export default function CheckoutScreen() {
         const city = addr.city || addr.subregion || '';
         const region = addr.region || '';
         const formattedAddress = `${street}, ${city}, ${region}`.replace(/^, /, '');
-        
+
         setAddress(formattedAddress || `${mapRegion.latitude.toFixed(5)}, ${mapRegion.longitude.toFixed(5)}`);
       }
       setModalVisible(false);
@@ -203,7 +197,7 @@ export default function CheckoutScreen() {
                 <View style={styles.successIconContainer}>
                     <Ionicons name="checkmark-circle" size={80} color={colors.success} />
                 </View>
-                
+
                 <Text style={styles.successTitle}>Order Placed!</Text>
                 <Text style={styles.successSubtitle}>
                     Your order from <Text style={{fontWeight: 'bold', color: colors.primaryText}}>{restaurantName}</Text> has been received and is being prepared.
@@ -243,7 +237,7 @@ export default function CheckoutScreen() {
                 region={mapRegion}
                 onRegionChangeComplete={onRegionChangeComplete}
             />
-            
+
             <View style={styles.markerFixed}>
                 <Ionicons name="location" size={48} color={colors.accentText} style={{ marginBottom: 24 }} />
             </View>
@@ -273,7 +267,7 @@ export default function CheckoutScreen() {
         style={{ flex: 1 }}
       >
         <View style={styles.flexContainer}>
-          
+
           <View style={styles.header}>
             <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
               <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
@@ -286,7 +280,7 @@ export default function CheckoutScreen() {
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
           >
-            
+
             <View style={styles.section}>
               <View style={styles.sectionHeaderRow}>
                  <Text style={styles.sectionTitle}>Delivery Address</Text>
@@ -329,9 +323,9 @@ export default function CheckoutScreen() {
 
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Payment Method</Text>
-              <PaymentOption method="Cash" icon="cash" label="Cash on Delivery" />
-              <PaymentOption method="GCash" icon="wallet" label="GCash" />
-              <PaymentOption method="Card" icon="credit-card" label="Credit/Debit Card" />
+              {PaymentOption({ method: "Cash", icon: "cash", label: "Cash on Delivery" })}
+              {PaymentOption({ method: "GCash", icon: "wallet", label: "GCash" })}
+              {PaymentOption({ method: "Card", icon: "credit-card", label: "Credit/Debit Card" })}
             </View>
 
             <View style={styles.section}>
@@ -372,7 +366,7 @@ export default function CheckoutScreen() {
 const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   flexContainer: { flex: 1, flexDirection: 'column' },
-  header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface, elevation: 2 },
+  header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface },
   backBtn: { marginRight: 15 },
   headerTitle: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
   scrollContent: { padding: wp(5) },
@@ -380,14 +374,14 @@ const makeStyles = (colors) => StyleSheet.create({
   sectionHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   sectionTitle: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.primaryText },
   mapLinkText: { color: colors.accentText, fontWeight: 'bold', fontSize: TYPE.label },
-  addressBox: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 12, padding: 15, elevation: 2, alignItems: 'center' },
+  addressBox: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 12, padding: 15,  alignItems: 'center' },
   mapPreview: { width: 45, height: 45, borderRadius: 25, backgroundColor: colors.accentSoft, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
   addressInputContainer: { flex: 1 },
   addressLabel: { fontSize: TYPE.caption, color: colors.textSecondary, marginBottom: 2 },
   addressInput: { fontSize: TYPE.body, color: colors.text, fontWeight: '500', padding: 0, maxHeight: 60 },
-  noteContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 12, backgroundColor: colors.surface, padding: 12, borderRadius: 12, elevation: 1 },
+  noteContainer: { flexDirection: 'row', alignItems: 'center', marginTop: 12, backgroundColor: colors.surface, padding: 12, borderRadius: 12 },
   noteInput: { flex: 1, fontSize: TYPE.label, color: colors.text, padding: 0 },
-  paymentOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12, marginBottom: 10, elevation: 1, borderWidth: 1, borderColor: 'transparent' },
+  paymentOption: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12, marginBottom: 10,  borderWidth: 1, borderColor: 'transparent' },
   activePaymentOption: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   unavailableOption: { opacity: 0.7, backgroundColor: colors.surfaceMuted },
   paymentText: { fontSize: TYPE.body, color: colors.text, marginLeft: 12, fontWeight: '500' },
@@ -399,19 +393,19 @@ const makeStyles = (colors) => StyleSheet.create({
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, padding: 15, borderRadius: 12 },
   summaryLabel: { fontSize: TYPE.body, color: colors.primaryText },
   summaryTotal: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.accentText },
-  footer: { backgroundColor: colors.surface, padding: wp(5), borderTopWidth: 1, borderTopColor: colors.border, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', elevation: 10 },
+  footer: { backgroundColor: colors.surface, padding: wp(5), borderTopWidth: 1, borderTopColor: colors.border, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   footerTextContainer: { justifyContent: 'center' },
   footerTotalLabel: { fontSize: TYPE.caption, color: colors.textSecondary },
   footerTotalValue: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
-  placeOrderBtn: { backgroundColor: colors.accent, paddingVertical: 14, paddingHorizontal: 30, borderRadius: 10, elevation: 3 },
+  placeOrderBtn: { backgroundColor: colors.accent, paddingVertical: 14, paddingHorizontal: 30, borderRadius: 10 },
   placeOrderText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
   mapContainer: { flex: 1, position: 'relative' },
   map: { flex: 1 },
   markerFixed: { position: 'absolute', top: '50%', left: '50%', marginLeft: -24, marginTop: -48, alignItems: 'center', justifyContent: 'center' },
-  mapHeader: { position: 'absolute', top: Platform.OS === 'ios' ? 50 : 40, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.overlay, padding: 10, borderRadius: 8, elevation: 4 },
+  mapHeader: { position: 'absolute', top: Platform.OS === 'ios' ? 50 : 40, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.overlay, padding: 10, borderRadius: 8 },
   closeMapBtn: { padding: 5 },
   mapTitle: { fontSize: TYPE.body, fontWeight: 'bold', marginLeft: 15, color: colors.text },
-  mapFooter: { position: 'absolute', bottom: 30, left: 20, right: 20, backgroundColor: colors.surface, padding: 20, borderRadius: 15, elevation: 10, alignItems: 'center' },
+  mapFooter: { position: 'absolute', bottom: 30, left: 20, right: 20, backgroundColor: colors.surface, padding: 20, borderRadius: 15,  alignItems: 'center' },
   mapInstruction: { fontSize: TYPE.label, color: colors.textSecondary, marginBottom: 15 },
   confirmLocationBtn: { backgroundColor: colors.accent, width: '100%', paddingVertical: 15, borderRadius: 10, alignItems: 'center' },
   confirmLocationText: { color: colors.textInverse, fontWeight: 'bold', fontSize: TYPE.body },
@@ -431,11 +425,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderRadius: 20,
     padding: 25,
     alignItems: 'center',
-    elevation: 10,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
+
   },
   successIconContainer: {
     marginBottom: 15,
@@ -479,8 +469,7 @@ const makeStyles = (colors) => StyleSheet.create({
     backgroundColor: colors.accent,
     paddingVertical: 14,
     borderRadius: 12,
-    alignItems: 'center',
-    elevation: 2
+    alignItems: 'center'
   },
   trackOrderText: {
     color: colors.textInverse,

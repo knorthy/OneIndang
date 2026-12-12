@@ -33,10 +33,7 @@ const makeStyles = (colors) => StyleSheet.create({
     marginBottom: hp(3),
     borderWidth: 1,
     borderColor: colors.border,
-    elevation: 3,
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
+
   },
   cardHeader: {
     flexDirection: 'row',
@@ -118,10 +115,7 @@ const makeStyles = (colors) => StyleSheet.create({
     paddingVertical: hp(2),
     borderRadius: 30,
     alignItems: 'center',
-    elevation: 5,
-    shadowColor: colors.accent,
-    shadowOpacity: 0.3,
-    shadowRadius: 5,
+
   },
   applyButtonText: {
     color: colors.textInverse,

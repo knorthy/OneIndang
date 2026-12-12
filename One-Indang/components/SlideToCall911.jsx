@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { View, Text, Animated, PanResponder, Alert } from "react-native";
 import * as Haptics from "expo-haptics";
 import { hp, wp } from "../helpers/common";
@@ -20,10 +20,6 @@ export default function SlideToCall911({ onCall }) {
   const [trackWidth, setTrackWidth] = useState(wp(80));
   const knobSize = hp(6);
   const maxDistance = Math.max(1, trackWidth - knobSize - KNOB_INSET * 2);
-  const maxRef = useRef(maxDistance);
-  useEffect(() => {
-    maxRef.current = maxDistance;
-  }, [maxDistance]);
 
   const textOpacity = pan.interpolate({
     inputRange: [0, maxDistance * 0.8],
@@ -40,19 +36,19 @@ export default function SlideToCall911({ onCall }) {
       { text: "Call 911", style: "destructive", onPress: onCall },
     ]);
 
-  const [panResponder] = useState(() =>
+  const panResponder = useMemo(() =>
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderMove: (_, gesture) => {
-        if (gesture.dx >= 0 && gesture.dx <= maxRef.current) pan.setValue(gesture.dx);
+        if (gesture.dx >= 0 && gesture.dx <= maxDistance) pan.setValue(gesture.dx);
       },
       onPanResponderRelease: (_, gesture) => {
         // Must reach 95% to trigger, otherwise snap back to start
-        if (gesture.dx >= maxRef.current * 0.95) {
+        if (gesture.dx >= maxDistance * 0.95) {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           Animated.parallel([
-            Animated.timing(pan, { toValue: maxRef.current, useNativeDriver: true, duration: 80 }),
+            Animated.timing(pan, { toValue: maxDistance, useNativeDriver: true, duration: 80 }),
             Animated.sequence([
               Animated.timing(scaleAnim, { toValue: 1.2, duration: 100, useNativeDriver: true }),
               Animated.timing(scaleAnim, { toValue: 1, duration: 100, useNativeDriver: true }),
@@ -69,8 +65,10 @@ export default function SlideToCall911({ onCall }) {
       },
       // Another view (e.g. the scroll view) took the gesture: never leave the knob stranded.
       onPanResponderTerminate: snapBack,
-    })
-  );
+    }),
+  // snapBack and the Animated values are stable per mount; only the track width changes the gesture.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [maxDistance]);
 
   return (
     <View>

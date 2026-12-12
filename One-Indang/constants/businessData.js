@@ -3,29 +3,22 @@
 
 // Main Business Categories (from business.jsx)
 export const BUSINESS_CATEGORIES = [
-  { id: '1', name: 'Agriculture', img: 'https://cdn-icons-png.flaticon.com/512/2610/2610368.png', route: '/agri' },
-  { id: '2', name: 'Food', img: 'https://cdn-icons-png.flaticon.com/512/732/732217.png', route: '/foodtripind' },
-  { id: '3', name: 'Tourism', img: 'https://cdn-icons-png.flaticon.com/512/2560/2560421.png', route: '/tourismindang' },
-  { id: '4', name: 'Retail', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png', route: '/retailindang' },
-  { id: '5', name: 'Transport', img: 'https://cdn-icons-png.flaticon.com/512/1048/1048314.png', route: '/transport' },
-  { id: '6', name: 'Education', img: 'https://cdn-icons-png.flaticon.com/512/3976/3976625.png', route: '/education' },
-  { id: '7', name: 'Construction', img: 'https://cdn-icons-png.flaticon.com/512/4327/4327376.png', route: '/construction' },
-  { id: '8', name: 'Services', img: 'https://cdn-icons-png.flaticon.com/512/1067/1067561.png', route: '/serviceindang' },
-];
-
-// Popular Businesses Data (from business.jsx)
-export const POPULAR_BUSINESSES = [
-  { id: '1', name: 'Jollibee Indang', category: 'Food', address: 'Town Plaza', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400', isOpen: true, price: '$1,200', beds: 'N/A', baths: '2', sqft: '1,200' },
-  { id: '2', name: 'Siglo Farm Café', category: 'Food / Agri', address: 'Kayquit 3', image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400', isOpen: false, price: '$800', beds: 'N/A', baths: '1', sqft: '800' },
-  { id: '3', name: 'Woodland Apartment', category: 'Apartment', address: 'Poblacion', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800', isOpen: true, price: '$1,500', beds: '3', baths: '1', sqft: '1,848' },
+  { id: '1', name: 'Agriculture', icon: 'sprout', route: '/agri' },
+  { id: '2', name: 'Food', icon: 'silverware-fork-knife', route: '/foodtripind' },
+  { id: '3', name: 'Tourism', icon: 'compass-outline', route: '/tourismindang' },
+  { id: '4', name: 'Retail', icon: 'storefront-outline', route: '/retailindang' },
+  { id: '5', name: 'Transport', icon: 'bus', route: '/transport' },
+  { id: '6', name: 'Education', icon: 'school-outline', route: '/education' },
+  { id: '7', name: 'Construction', icon: 'hammer-wrench', route: '/construction' },
+  { id: '8', name: 'Services', icon: 'briefcase-outline', route: '/serviceindang' },
 ];
 
 // Business Setup Timeline (from business.jsx)
 export const BUSINESS_SETUP_STAGES = [
-  { id: '1', title: 'BUSINESS REGISTRATION', description: 'Apply for DTI/SEC registration online.' },
-  { id: '2', title: 'LAND DEVELOPMENT', description: 'Verify zoning and obtain Planning Office clearance.' },
-  { id: '3', title: 'FACILITY CONSTRUCTION', description: 'Secure building permits and comply with safety codes.' },
-  { id: '4', title: 'FINAL OPERATION', description: 'Register with BIR and secure Mayor\'s Permit.' },
+  { id: '1', title: 'Register your business', description: 'Apply for DTI/SEC registration online.' },
+  { id: '2', title: 'Prepare the land', description: 'Verify zoning and obtain Planning Office clearance.' },
+  { id: '3', title: 'Build the facility', description: 'Secure building permits and comply with safety codes.' },
+  { id: '4', title: 'Get your permits and open', description: 'Register with BIR and secure Mayor\'s Permit.' },
 ];
 
 // Food Data (from foodtripind.jsx)

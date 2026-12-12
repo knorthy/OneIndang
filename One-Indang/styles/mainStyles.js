@@ -28,11 +28,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     paddingHorizontal: wp(4),
     paddingVertical: hp(0.5),
     marginLeft: wp(2.5),
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.18,
-    shadowRadius: 12,
-    elevation: 8,
+
   },
   searchIcon: {
     marginRight: wp(2),
@@ -46,11 +42,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     padding: 8,
     borderRadius: 30,
     marginRight: wp(2),
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.18,
-    shadowRadius: 12,
-    elevation: 8,
+
   },
   mainTitle: {
     fontSize: TYPE.hero,
@@ -71,10 +63,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     borderRadius: 30,
     flexDirection: "row",
     alignItems: "center",
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 10,
+
   },
   createAccountText: {
     color: colors.accentText,
@@ -110,11 +99,7 @@ const makeStyles = (colors, layout) => StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: colors.border,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+
   },
   serviceIconChip: {
     width: 52,

@@ -42,7 +42,7 @@ export default function LocationPickerModal({
   const [isLoading, setIsLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [mapRegion, setMapRegion] = useState(INDANG_CENTER);
-  
+
   const mapRef = useRef(null);
   const searchTimeout = useRef(null);
 
@@ -78,7 +78,7 @@ export default function LocationPickerModal({
         `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(query)}&location=${INDANG_CENTER.latitude},${INDANG_CENTER.longitude}&radius=10000&components=country:ph&key=${PLACES_API_KEY}`
       );
       const data = await response.json();
-      
+
       const googleResults = data.predictions?.map(place => ({
         id: place.place_id,
         name: place.structured_formatting?.main_text || place.description,
@@ -108,11 +108,11 @@ export default function LocationPickerModal({
   const handleSearchChange = (text) => {
     setSearchQuery(text);
     setShowSuggestions(true);
-    
+
     if (searchTimeout.current) {
       clearTimeout(searchTimeout.current);
     }
-    
+
     searchTimeout.current = setTimeout(() => {
       searchPlaces(text);
     }, 300);
@@ -125,7 +125,7 @@ export default function LocationPickerModal({
         `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=geometry,formatted_address,name&key=${PLACES_API_KEY}`
       );
       const data = await response.json();
-      
+
       if (data.result?.geometry?.location) {
         return {
           lat: data.result.geometry.location.lat,
@@ -145,9 +145,9 @@ export default function LocationPickerModal({
   const handleSelectResult = async (result) => {
     setIsLoading(true);
     Keyboard.dismiss();
-    
+
     let location;
-    
+
     if (result.isLocal && result.coordinates) {
       // Local destination with coordinates
       location = {
@@ -173,7 +173,7 @@ export default function LocationPickerModal({
       setSelectedLocation(location);
       setSearchQuery(location.desc);
       setShowSuggestions(false);
-      
+
       // Animate map to location
       mapRef.current?.animateToRegion({
         latitude: location.lat,
@@ -184,20 +184,20 @@ export default function LocationPickerModal({
     } else {
       Alert.alert('Error', 'Could not get location details. Please try again.');
     }
-    
+
     setIsLoading(false);
   };
 
   // Handle map press to select location
   const handleMapPress = async (event) => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
-    
+
     setIsLoading(true);
     try {
       // Reverse geocode to get address
       const addresses = await Location.reverseGeocodeAsync({ latitude, longitude });
       const address = addresses[0];
-      
+
       const addressString = address 
         ? `${address.name || ''} ${address.street || ''}, ${address.city || ''}`
             .replace(/^[\s,]+|[\s,]+$/g, '')
@@ -210,7 +210,7 @@ export default function LocationPickerModal({
         desc: addressString,
         address: address ? `${address.city}, ${address.region}` : '',
       };
-      
+
       setSelectedLocation(location);
       setSearchQuery(addressString);
       setShowSuggestions(false);
@@ -243,7 +243,7 @@ export default function LocationPickerModal({
 
       const addresses = await Location.reverseGeocodeAsync({ latitude, longitude });
       const address = addresses[0];
-      
+
       const addressString = address 
         ? `${address.name || ''}, ${address.city || ''}, ${address.region || ''}`
             .replace(/^[\s,]+|[\s,]+$/g, '')
@@ -378,7 +378,7 @@ export default function LocationPickerModal({
               </Touchable>
             )}
           </View>
-          
+
           {type === 'origin' && (
             <Touchable accessibilityRole="button" accessibilityLabel="Use my current location" 
               style={styles.currentLocationButton}
@@ -567,11 +567,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderRadius: 12,
     maxHeight: hp(30),
     zIndex: 1000,
-    elevation: 10,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
+
   },
   loadingContainer: {
     padding: 10,
@@ -627,11 +623,7 @@ const makeStyles = (colors) => StyleSheet.create({
     margin: wp(4),
     borderRadius: 20,
     overflow: 'hidden',
-    elevation: 5,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
+
   },
   map: {
     flex: 1,
@@ -675,11 +667,7 @@ const makeStyles = (colors) => StyleSheet.create({
     padding: 15,
     borderRadius: 12,
     alignItems: 'center',
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
+
   },
   popularIcon: {
     width: 48,
@@ -710,11 +698,7 @@ const makeStyles = (colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    elevation: 5,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
+
   },
   selectedInfo: {
     flex: 1,

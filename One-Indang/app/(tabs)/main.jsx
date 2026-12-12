@@ -210,6 +210,7 @@ export default function HomeScreen() {
         onRequestClose={() => setPickerVisible(false)}
       >
         <Touchable
+          accessibilityRole="button" accessibilityLabel="Close"
           style={localStyles.modalOverlay}
           activeOpacity={1}
           onPress={() => setPickerVisible(false)}
@@ -254,6 +255,7 @@ export default function HomeScreen() {
         onRequestClose={() => setGuestModalVisible(false)}
       >
         <Touchable
+          accessibilityRole="button" accessibilityLabel="Close"
           style={localStyles.modalOverlay}
           activeOpacity={1}
           onPress={() => setGuestModalVisible(false)}
@@ -507,11 +509,7 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: 24,
     padding: 24,
-    elevation: 10,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
+
   },
   modalHeader: {
     alignItems: 'center',

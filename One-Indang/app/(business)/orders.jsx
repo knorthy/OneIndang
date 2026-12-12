@@ -73,7 +73,7 @@ export default function OrdersScreen() {
 
 const makeStyles = (colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surfaceMuted },
-  header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface, elevation: 2 },
+  header: { flexDirection: 'row', alignItems: 'center', padding: wp(5), backgroundColor: colors.surface },
   backBtn: { marginRight: 15 },
   headerTitle: { fontSize: TYPE.title, fontWeight: 'bold', color: colors.primaryText },
   scrollContent: { padding: wp(5) },
@@ -81,7 +81,7 @@ const makeStyles = (colors) => StyleSheet.create({
   emptyText: { color: colors.textSecondary, fontSize: TYPE.body, marginTop: 10 },
   browseBtn: { marginTop: 15, backgroundColor: colors.accent, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 20 },
   browseText: { color: colors.textInverse, fontWeight: 'bold' },
-  orderCard: { backgroundColor: colors.surface, borderRadius: 12, padding: 15, marginBottom: 15, elevation: 2 },
+  orderCard: { backgroundColor: colors.surface, borderRadius: 12, padding: 15, marginBottom: 15 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   restaurantName: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.primaryText },
   orderDate: { fontSize: TYPE.caption, color: colors.textSecondary, marginTop: 2 },

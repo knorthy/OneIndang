@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -55,28 +55,28 @@ export default function App() {
   const autocompleteStyles = useStyles(autocompleteStylesMaker);
   const router = useRouter();
   const [userName, setUserName] = useState(null);
-  const [timeGreeting, setTimeGreeting] = useState('');
+  const hourNow = new Date().getHours();
+  const timeGreeting = hourNow >= 17 ? 'Good Evening' : hourNow >= 12 ? 'Good Afternoon' : 'Good Morning';
   const [showAllRecommendations, setShowAllRecommendations] = useState(false);
-  
+
   // User session state
   const [session, setSession] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  
+
   // Bottom Sheet ref for profile
   const profileSheetRef = useRef(null);
 
   // SEARCH STATE
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredRecommendations, setFilteredRecommendations] = useState(recommendations.slice(0, 3));
 
   // STATE FOR LOCATIONS & FARE 
   const [origin, setOrigin] = useState(null); 
   const [destination, setDestination] = useState(null); 
-  
+
   const [distance, setDistance] = useState(''); 
   const [duration, setDuration] = useState(''); 
   const [fare, setFare] = useState(null);
-  
+
   const [selectedTransport, setSelectedTransport] = useState('');
   const [fadeAnim] = useState(() => new Animated.Value(0));
 
@@ -101,13 +101,6 @@ export default function App() {
   const [selectedPlace, setSelectedPlace] = useState(null);
 
   useEffect(() => {
-    const now = new Date();
-    const hour = now.getHours();
-    let greeting = 'Good Morning';
-    if (hour >= 12 && hour < 17) greeting = 'Good Afternoon';
-    else if (hour >= 17) greeting = 'Good Evening';
-    setTimeGreeting(greeting);
-
     AccessibilityInfo.isReduceMotionEnabled().then((reduce) =>
       Animated.timing(fadeAnim, { toValue: 1, duration: reduce ? 0 : 1000, useNativeDriver: true }).start()
     );
@@ -154,7 +147,7 @@ export default function App() {
     return () => {
       authListener?.subscription?.unsubscribe();
     };
-  }, []);
+  }, [fadeAnim]);
 
   // Handle avatar press - open bottom sheet if logged in, otherwise go to login
   const handleAvatarPress = useCallback(() => {
@@ -178,30 +171,19 @@ export default function App() {
     }
   };
 
-  // Handle edit profile
-  const handleEditProfile = () => {
-    profileSheetRef.current?.close();
-    router.push('/profile');
-  };
-
-  // SEARCH FILTERING EFFECT
-  useEffect(() => {
-    if (searchQuery.trim() === '') {
-      setFilteredRecommendations(recommendations.slice(0, 3));
-    } else {
-      const filtered = recommendations.filter(item =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.distance.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-      setFilteredRecommendations(filtered.slice(0, 10));
-    }
+  const filteredRecommendations = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return recommendations.slice(0, 3);
+    return recommendations
+      .filter((item) => item.title.toLowerCase().includes(q) || item.distance.toLowerCase().includes(q))
+      .slice(0, 10);
   }, [searchQuery]);
 
   // --- INDANG SPECIFIC FARE LOGIC ---
   const calculateFareHandler = async () => {
     try {
       const result = await calculateFare(selectedTransport, tricycleType, passengerCount, isDiscounted, origin, destination);
-      
+
       // Prepare receipt data
       const receipt = {
         transportType: selectedTransport,
@@ -214,7 +196,7 @@ export default function App() {
         passengerCount: selectedTransport === 'Tricycle' && tricycleType === 'Regular' ? passengerCount : null,
         isDiscounted: (selectedTransport === 'Jeep' || selectedTransport === 'Bus') && isDiscounted
       };
-      
+
       setReceiptData(receipt);
       setFare(result.fare);
       setDistance(result.distance);
@@ -290,7 +272,7 @@ export default function App() {
     const matchedDestination = popularDestinations.find(
       dest => dest.name.toLowerCase() === item.title.toLowerCase()
     );
-    
+
     // Store selected place data and show custom modal
     setSelectedPlace({ ...item, matchedDestination });
     setShowPlaceModal(true);
@@ -298,7 +280,7 @@ export default function App() {
 
   const handleSetAsOrigin = () => {
     if (!selectedPlace) return;
-    
+
     if (selectedPlace.matchedDestination?.coordinates) {
       setOrigin({ 
         lat: selectedPlace.matchedDestination.coordinates.lat, 
@@ -314,7 +296,7 @@ export default function App() {
 
   const handleSetAsDestination = () => {
     if (!selectedPlace) return;
-    
+
     if (selectedPlace.matchedDestination?.coordinates) {
       setDestination({ 
         lat: selectedPlace.matchedDestination.coordinates.lat, 
@@ -336,7 +318,7 @@ export default function App() {
       animationType="fade"
       onRequestClose={() => setShowPlaceModal(false)}
     >
-      <Touchable 
+      <Touchable accessibilityRole="button" accessibilityLabel="Close"
         style={localStyles.placeModalOverlay} 
         activeOpacity={1} 
         onPress={() => setShowPlaceModal(false)}
@@ -446,9 +428,9 @@ export default function App() {
               <Text style={styles.receiptLabel}>From:</Text>
               <Text style={styles.receiptValue} numberOfLines={2}>{receiptData?.origin}</Text>
             </View>
-            
+
             <View style={styles.receiptDivider} />
-            
+
             <View style={styles.receiptRow}>
               <Icon name="location-on" size={16} color={colors.accentText} />
               <Text style={styles.receiptLabel}>To:</Text>
@@ -463,7 +445,7 @@ export default function App() {
               <Text style={styles.receiptLabel}>Distance:</Text>
               <Text style={styles.receiptValue}>{receiptData?.distance} km</Text>
             </View>
-            
+
             <View style={styles.receiptRow}>
               <Icon name="schedule" size={16} color={colors.textSecondary} />
               <Text style={styles.receiptLabel}>Duration:</Text>
@@ -512,7 +494,7 @@ export default function App() {
             >
               <Text style={styles.actionButtonTextSecondary}>Close</Text>
             </Touchable>
-            
+
             <Touchable accessibilityRole="button" 
               style={styles.actionButtonPrimary}
               onPress={() => {
@@ -533,10 +515,10 @@ export default function App() {
       <StatusBar barStyle={colors.statusBar} />
 
       {/* Receipt Modal */}
-      <ReceiptModal />
+      {ReceiptModal()}
 
       {/* Place Selection Modal */}
-      <PlaceSelectionModal />
+      {PlaceSelectionModal()}
 
       {/* Location Picker Modals */}
       <LocationPickerModal
@@ -626,7 +608,7 @@ export default function App() {
             <Text style={styles.sectionTitle}>Fare Calculator</Text>
           </View>
           <View style={styles.calculatorCard}>
-            
+
             {/* Tricycle Specific Inputs */}
             {selectedTransport === 'Tricycle' && (
                 <View style={styles.tricycleContainer}>
@@ -814,7 +796,6 @@ export default function App() {
       {isLoggedIn && (
         <UserProfileSheet
           ref={profileSheetRef}
-          onEditProfile={handleEditProfile}
           onLogout={handleLogout}
         />
       )}
@@ -835,11 +816,7 @@ const makeLocalStyles = (colors) => StyleSheet.create({
     borderTopRightRadius: 24,
     paddingTop: hp(2),
     paddingBottom: hp(4),
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 10,
+
   },
   placeModalHeader: {
     alignItems: 'center',

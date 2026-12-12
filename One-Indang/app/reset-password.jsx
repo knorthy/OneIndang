@@ -17,7 +17,7 @@ export default function ResetPasswordScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('Waiting for link...');
-  
+
   // This Ref prevents the code from running twice
   const isProcessing = useRef(false);
 
@@ -37,10 +37,10 @@ export default function ResetPasswordScreen() {
 
         if (codeMatch && codeMatch[1]) {
           const code = codeMatch[1];
-          
+
           // Exchange code for session
           const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-          
+
           if (error) {
              // --- THE FIX IS HERE ---
              // If error, check if we are ALREADY logged in from the previous milliseconds
@@ -51,7 +51,7 @@ export default function ResetPasswordScreen() {
              }
              throw error;
           }
-          
+
           setStatus("Verified! Set new password.");
           Alert.alert("Success", "Link verified. Please create your new password.");
         } 
@@ -61,7 +61,7 @@ export default function ResetPasswordScreen() {
             access_token: accessMatch[1],
             refresh_token: refreshMatch[1],
           });
-          
+
           if (error) throw error;
 
           setStatus("Verified! Set new password.");
@@ -118,7 +118,7 @@ export default function ResetPasswordScreen() {
     try {
       // 3. Ensure we have a session before updating
       const { data: { session } } = await supabase.auth.getSession();
-      
+
       if (!session) {
          Alert.alert('Session Missing', 'The app lost the connection. Please click the email link again.');
          return;
@@ -146,9 +146,9 @@ export default function ResetPasswordScreen() {
         <View style={styles.iconContainer}>
             <Ionicons name="lock-closed-outline" size={80} color={colors.primaryText} />
         </View>
-        
+
         <Text style={styles.title}>Set New Password</Text>
-        
+
         {/* Status Indicator */}
         <Text maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite" style={[
             styles.statusText, 
@@ -201,6 +201,6 @@ const makeStyles = (colors) => StyleSheet.create({
   statusText: { fontSize: TYPE.label, color: colors.textSecondary, marginBottom: 20, textAlign: 'center', backgroundColor: colors.surfaceMuted, padding: 8, borderRadius: 8, overflow: 'hidden' },
   inputContainer: { marginBottom: 15 },
   input: { minHeight: 50, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 15, fontSize: TYPE.body, backgroundColor: colors.surfaceMuted, color: colors.text },
-  button: { backgroundColor: colors.accent, minHeight: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 10, shadowColor: colors.accent, shadowOffset: {width: 0, height: 4}, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
+  button: { backgroundColor: colors.accent, minHeight: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 10,    },
   buttonText: { color: colors.textInverse, fontSize: TYPE.body, fontWeight: 'bold' }
 });

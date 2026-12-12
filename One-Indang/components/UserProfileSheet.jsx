@@ -11,7 +11,7 @@ const UserProfileSheet = React.forwardRef(
   ({ onEditProfile, onLogout }, ref) => {
   const colors = useColors();
   const styles = useStyles(makeStyles);
-    
+
     const snapPoints = useMemo(() => ['25%'], []); 
 
     const handleEditPress = useCallback(() => {
@@ -32,20 +32,22 @@ const UserProfileSheet = React.forwardRef(
         handleIndicatorStyle={styles.indicator}
       >
         <BottomSheetView style={styles.container}>
-          
-          <Touchable accessibilityRole="button"
-            style={styles.button}
-            onPress={handleEditPress}
-            activeOpacity={0.7}
-          >
-            <MaterialIcons
-              name="edit"
-              size={hp(2.5)}
-              color={colors.primaryText || colors.text} 
-              style={styles.icon}
-            />
-            <Text style={styles.buttonText}>Edit Profile</Text>
-          </Touchable>
+
+          {onEditProfile && (
+            <Touchable accessibilityRole="button"
+              style={styles.button}
+              onPress={handleEditPress}
+              activeOpacity={0.7}
+            >
+              <MaterialIcons
+                name="edit"
+                size={hp(2.5)}
+                color={colors.primaryText || colors.text} 
+                style={styles.icon}
+              />
+              <Text style={styles.buttonText}>Edit Profile</Text>
+            </Touchable>
+          )}
 
           <Touchable accessibilityRole="button"
             style={[styles.button, styles.logoutButton]}
@@ -60,7 +62,7 @@ const UserProfileSheet = React.forwardRef(
             />
             <Text style={[styles.buttonText, styles.logoutText]}>Logout</Text>
           </Touchable>
-          
+
         </BottomSheetView>
       </BottomSheet>
     );
@@ -72,11 +74,7 @@ UserProfileSheet.displayName = 'UserProfileSheet';
 const makeStyles = (colors) => StyleSheet.create({
   background: {
     backgroundColor: colors.surface,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
-    elevation: 5,
+
   },
   indicator: {
     backgroundColor: colors.surfaceSunken,

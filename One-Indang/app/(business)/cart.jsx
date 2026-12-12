@@ -30,7 +30,7 @@ export default function CartScreen() {
   const colors = useColors();
   const styles = useStyles(makeStyles);
   const router = useRouter();
-  
+
   const { cartItems, addToCart, removeFromCart, cartTotal } = useCart();
   const restaurantName = cartItems.length > 0 ? cartItems[0].restaurant : "Cart Empty";
 
@@ -66,7 +66,7 @@ export default function CartScreen() {
       </View>
 
       <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        
+
         <View style={styles.section}>
             <Text style={styles.sectionTitle}>Orders</Text>
             {cartItems.length === 0 ? (
@@ -81,7 +81,7 @@ export default function CartScreen() {
                             <Text style={styles.itemName} numberOfLines={1}>{item.name}</Text>
                             <Text style={styles.itemPrice}>₱ {item.price.toFixed(2)}</Text>
                         </View>
-                        
+
                         <View style={styles.qtyContainer}>
                             <Touchable accessibilityRole="button" accessibilityLabel="Decrease quantity" onPress={() => removeFromCart(item.id)} style={styles.qtyBtn}>
                                 <Ionicons name="remove" size={16} color={colors.textSecondary} />
@@ -133,7 +133,6 @@ export default function CartScreen() {
             </View>
         </View>
 
-
         <View style={styles.cutleryRow}>
             <View style={{flexDirection:'row', alignItems:'center'}}>
                 <MaterialCommunityIcons name="silverware-fork-knife" size={20} color={colors.textSecondary} />
@@ -180,7 +179,7 @@ const makeStyles = (colors) => StyleSheet.create({
   upsellImg: { width: 70, height: 70, marginBottom: 5 },
   upsellName: { fontSize: TYPE.caption, fontWeight: 'bold', textAlign: 'center', marginBottom: 2, color: colors.primaryText },
   upsellPrice: { fontSize: TYPE.caption, color: colors.textSecondary, marginBottom: 5 },
-  upsellAdd: { position: 'absolute', right: 5, bottom: 5, backgroundColor: colors.accent, borderRadius: 15, padding: 4, elevation: 2 },
+  upsellAdd: { position: 'absolute', right: 5, bottom: 5, backgroundColor: colors.accent, borderRadius: 15, padding: 4 },
   summaryContainer: { padding: wp(5) },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
   summaryLabel: { fontSize: TYPE.label, color: colors.primaryText },
@@ -189,7 +188,7 @@ const makeStyles = (colors) => StyleSheet.create({
   voucherText: { marginLeft: 8, fontWeight: 'bold', color: colors.primaryText },
   cutleryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: wp(5), marginBottom: 10 },
   cutleryText: { marginLeft: 10, fontSize: TYPE.label, fontWeight: 'bold', color: colors.primaryText },
-  footer: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, padding: wp(5), elevation: 20 },
+  footer: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, padding: wp(5) },
   footerTotalRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15 },
   footerTotalLabel: { fontSize: TYPE.body, fontWeight: 'bold', color: colors.primaryText },
   footerTotalValue: { fontSize: TYPE.subtitle, fontWeight: 'bold', color: colors.primaryText },

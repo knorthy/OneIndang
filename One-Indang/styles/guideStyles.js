@@ -37,10 +37,7 @@ const makeStyles = (colors) => StyleSheet.create({
     paddingHorizontal: wp(4),
     height: hp(6.5),
     marginBottom: hp(3),
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.05,
-    shadowRadius: 5,
+
   },
   searchIcon: {
     marginRight: wp(2),

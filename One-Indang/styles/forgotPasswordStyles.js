@@ -45,7 +45,7 @@ const makeStyles = (colors) => StyleSheet.create({
     paddingHorizontal: wp(10), 
     paddingBottom: hp(15), 
   },
-  
+
   formContainer: {
     gap: hp(3),
   },
@@ -147,11 +147,7 @@ const makeStyles = (colors) => StyleSheet.create({
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: colors.accent,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 4,
+
   },
   continueButtonText: {
     color: colors.textInverse,

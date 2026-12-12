@@ -51,20 +51,10 @@ const AccountSetupScreen = () => {
     password: false,
   });
 
-  const [passwordCriteria, setPasswordCriteria] = useState({
-    length: false,
-    format: false,
-  });
-
-  useEffect(() => {
-    const isLengthValid = password.length >= 8;
-    const isFormatValid = /^(?=.*[a-zA-Z])(?=.*[0-9])/.test(password);
-    
-    setPasswordCriteria({
-      length: isLengthValid,
-      format: isFormatValid
-    });
-  }, [password]);
+  const passwordCriteria = {
+    length: password.length >= 8,
+    format: /^(?=.*[a-zA-Z])(?=.*[0-9])/.test(password),
+  };
 
   useEffect(() => {
     let interval;
