@@ -1,16 +1,16 @@
 import React, { useState, useCallback, memo } from 'react';
-import { 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  Image, 
-  StyleSheet, 
-  ScrollView, 
-  Dimensions, 
-  LayoutAnimation, 
-  Platform, 
-  UIManager 
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Dimensions,
+  LayoutAnimation,
+  Platform,
+  UIManager
 } from 'react-native';
+import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack, useRouter } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'; 
@@ -86,7 +86,7 @@ const BusinessListScreen = () => {
               {BUSINESS_CATEGORIES.map((cat) => (
                 <TouchableOpacity accessibilityRole="button" style={styles.catItem} key={cat.id} onPress={() => router.push(cat.route)}>
                   <View style={styles.catCircle}>
-                    <Image source={{ uri: cat.img }} style={styles.catImage} />
+                    <Image source={{ uri: cat.img }} style={styles.catImage} contentFit="contain" />
                   </View>
                   <Text style={styles.catName}>{cat.name}</Text>
                 </TouchableOpacity>
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
   gridContainer: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: wp(5) },
   catItem: { alignItems: 'center', width: wp(22), marginBottom: hp(2) }, 
   catCircle: { width: wp(16), height: wp(16), borderRadius: wp(8), backgroundColor: 'rgba(224, 242, 254, 0.7)', justifyContent: 'center', alignItems: 'center' },
-  catImage: { width: wp(9), height: wp(9), resizeMode: 'contain' },
+  catImage: { width: wp(9), height: wp(9) },
   catName: { marginTop: hp(0.8), fontSize: wp(2.6), fontWeight: '600', color: '#333', textAlign: 'center' },
   
   popularCard: { width: width * 0.82, marginRight: wp(4), borderRadius: wp(6), backgroundColor: '#fff', elevation: 4, overflow: 'hidden' },

@@ -1,5 +1,15 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Alert, Platform, ToastAndroid } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Alert,
+  Platform,
+  ToastAndroid
+} from 'react-native';
+import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -9,9 +19,9 @@ import { COLORS } from '../../constants/theme';
 
 // --- UPSELL DATA ---
 const UPSELL_ITEMS = [
-    { id: 'u1', name: 'Siomai (4pcs)', price: 45.00, img: require('../../assets/images/foods/siomai.png'), qty: 1 }, 
-    { id: 'u2', name: 'Coke Regular', price: 35.00, img: require('../../assets/images/foods/coke.png'), qty: 1 },
-    { id: 'u3', name: 'Buchi (2pcs)', price: 40.00, img: require('../../assets/images/foods/buchi.png'), qty: 1 },
+    { id: 'u1', name: 'Siomai (4pcs)', price: 45.00, img: require('../../assets/images/foods/siomai.webp'), qty: 1 }, 
+    { id: 'u2', name: 'Coke Regular', price: 35.00, img: require('../../assets/images/foods/coke.webp'), qty: 1 },
+    { id: 'u3', name: 'Buchi (2pcs)', price: 40.00, img: require('../../assets/images/foods/buchi.webp'), qty: 1 },
 ];
 
 export default function CartScreen() {
@@ -61,7 +71,7 @@ export default function CartScreen() {
                 cartItems.map((item) => (
                     <View key={item.id} style={styles.cartItem}>
                         <View style={styles.itemImageContainer}>
-                            <Image source={item.img} style={styles.itemImage} />
+                            <Image source={item.img} style={styles.itemImage} contentFit="contain" />
                         </View>
                         <View style={styles.itemInfo}>
                             <Text style={styles.itemName} numberOfLines={1}>{item.name}</Text>
@@ -87,7 +97,7 @@ export default function CartScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.upsellScroll}>
                 {UPSELL_ITEMS.map((item) => (
                     <View key={item.id} style={styles.upsellCard}>
-                        <Image source={item.img} style={styles.upsellImg} />
+                        <Image source={item.img} style={styles.upsellImg} contentFit="contain" />
                         <Text style={styles.upsellName} numberOfLines={1}>{item.name}</Text>
                         <Text style={styles.upsellPrice}>+ ₱{item.price.toFixed(2)}</Text>
                         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Increase quantity" style={styles.upsellAdd} onPress={() => handleAddUpsell(item)}>
@@ -158,7 +168,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 15, color: COLORS.text },
   cartItem: { flexDirection: 'row', alignItems: 'center', marginBottom: 15 },
   itemImageContainer: { width: 60, height: 60, borderRadius: 8, backgroundColor: '#F5F5F5', justifyContent:'center', alignItems:'center', marginRight: 12 },
-  itemImage: { width: '90%', height: '90%', resizeMode: 'contain' },
+  itemImage: { width: '90%', height: '90%' },
   itemInfo: { flex: 1 },
   itemName: { fontSize: 14, fontWeight: 'bold', color: COLORS.text },
   itemPrice: { fontSize: 13, color: COLORS.textGray, marginTop: 4 },
@@ -167,7 +177,7 @@ const styles = StyleSheet.create({
   qtyText: { fontSize: 14, fontWeight: 'bold', paddingHorizontal: 5, color: COLORS.text },
   upsellScroll: { flexDirection: 'row' },
   upsellCard: { width: 130, marginRight: 10, borderWidth: 1, borderColor: '#EEE', borderRadius: 10, padding: 10, alignItems: 'center' },
-  upsellImg: { width: 70, height: 70, resizeMode: 'contain', marginBottom: 5 },
+  upsellImg: { width: 70, height: 70, marginBottom: 5 },
   upsellName: { fontSize: 12, fontWeight: 'bold', textAlign: 'center', marginBottom: 2, color: COLORS.text },
   upsellPrice: { fontSize: 11, color: COLORS.textGray, marginBottom: 5 },
   upsellAdd: { position: 'absolute', right: 5, bottom: 5, backgroundColor: COLORS.secondary, borderRadius: 15, padding: 4, elevation: 2 },

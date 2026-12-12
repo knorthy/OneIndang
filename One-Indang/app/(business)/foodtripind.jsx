@@ -1,20 +1,20 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  Image, 
-  TouchableOpacity, 
-  TextInput, 
-  Dimensions, 
-  FlatList, 
-  Platform, 
-  StatusBar, 
-  Animated, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Dimensions,
+  FlatList,
+  Platform,
+  StatusBar,
+  Animated,
   Modal,
   BackHandler // 1. Import BackHandler
 } from 'react-native';
+import { Image } from 'expo-image';
 import { useRouter, Stack } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -36,7 +36,7 @@ const FOOD_DATA = [
     sub: 'Fried Chicken • Burgers • Spaghetti', 
     rating: '4.8', 
     distance: '0.2 km', 
-    image: require('../../assets/images/foods/jollibee.png'), 
+    image: require('../../assets/images/foods/jollibee.webp'), 
     verified: true, 
     location: 'Indang Town Plaza', 
     tag: 'Bida ang Saya', 
@@ -53,7 +53,7 @@ const FOOD_DATA = [
     sub: 'Farm-to-Table • Organic • Coffee', 
     rating: '4.9', 
     distance: '1.5 km', 
-    image: require('../../assets/images/foods/siglo.png'), 
+    image: require('../../assets/images/foods/siglo.webp'), 
     verified: true, 
     location: 'Brgy. Kayquit', 
     tag: 'Relaxing', 
@@ -70,7 +70,7 @@ const FOOD_DATA = [
     sub: 'Grilled Chicken • Unli Rice', 
     rating: '4.6', 
     distance: '0.5 km', 
-    image: require('../../assets/images/foods/celyns.png'), 
+    image: require('../../assets/images/foods/celyns.webp'), 
     verified: false, 
     location: 'San Gregorio St.', 
     tag: 'Budget Meal', 
@@ -87,7 +87,7 @@ const FOOD_DATA = [
     sub: 'Milk Tea • Fruit Tea • Snacks', 
     rating: '4.5', 
     distance: '0.3 km', 
-    image: require('../../assets/images/foods/milktea.png'), 
+    image: require('../../assets/images/foods/milktea.webp'), 
     verified: false, 
     location: 'Poblacion 1', 
     tag: 'Student Choice', 
@@ -104,7 +104,7 @@ const FOOD_DATA = [
     sub: 'Bulalo • Kare-Kare • Lutong Bahay', 
     rating: '4.7', 
     distance: '2.1 km', 
-    image: require('../../assets/images/foods/kusina.png'), 
+    image: require('../../assets/images/foods/kusina.webp'), 
     verified: true, 
     location: 'Brgy. Alulod', 
     tag: 'Family Feast', 

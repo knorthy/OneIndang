@@ -1,18 +1,17 @@
 import React, { useState, useRef } from 'react';
-import { 
-  View, 
-  Text, 
-  TextInput, 
-  ScrollView, 
-  Image, 
-  TouchableOpacity, 
+import {
+  View,
+  Text,
+  TextInput,
+  ScrollView,
+  TouchableOpacity,
   FlatList,
   SafeAreaView,
   Platform,
   StatusBar,
-  ImageBackground,
   Modal
 } from 'react-native';
+import { Image, ImageBackground } from 'expo-image';
 import { Ionicons, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
 
 // Importing your helpers
@@ -227,7 +226,7 @@ const HomeScreen = () => {
                             <Image 
                                 source={{ uri: item }} 
                                 style={styles.fullScreenImage} 
-                                resizeMode="contain" 
+                                contentFit="contain" 
                             />
                         </View>
                     )}
@@ -238,7 +237,7 @@ const HomeScreen = () => {
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
           
           {/* Main Image Header */}
-          <ImageBackground source={{ uri: item.image }} style={styles.detailsImage} resizeMode="cover">
+          <ImageBackground source={{ uri: item.image }} style={styles.detailsImage} contentFit="cover">
             <View style={styles.detailsHeaderIcons}>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.iconCircle} onPress={onBack}>
                 <Ionicons name="arrow-back" size={hp(3)} color="black" />

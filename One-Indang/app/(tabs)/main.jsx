@@ -6,12 +6,11 @@ import {
   ScrollView,
   StatusBar,
   TextInput,
-  Image,
   Alert,
   Modal,
   StyleSheet,
-  ImageBackground, // Import ImageBackground
-} from "react-native";
+} from 'react-native';
+import { Image, ImageBackground } from 'expo-image';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { hp, wp } from "../../helpers/common";
@@ -30,7 +29,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 
-const headerBg = require('../../assets/images/mainbg.png');
+const headerBg = require('../../assets/images/mainbg.webp');
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -297,7 +296,7 @@ export default function HomeScreen() {
         <ImageBackground
           source={headerBg}
           style={[styles.headerBackground, { paddingTop: insets.top }]}
-          resizeMode="cover"
+          contentFit="cover"
         >
           {/* Header Search Bar */}
           <View style={styles.headerContainer}>

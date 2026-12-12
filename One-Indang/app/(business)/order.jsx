@@ -1,8 +1,17 @@
 import React, { useState, useRef, useMemo } from 'react';
-import { 
-  View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, 
-  StatusBar, Dimensions, SafeAreaView, Platform, Animated
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  StatusBar,
+  Dimensions,
+  SafeAreaView,
+  Platform,
+  Animated
 } from 'react-native';
+import { Image } from 'expo-image';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -15,30 +24,30 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 // --- LOCAL IMAGES MAP ---
 const RESTAURANT_MENUS = {
   "Jollibee Indang": [
-    { id: 'j1', category: 'Best Sellers', name: 'Chickenjoy - 1pc w/ Rice', price: 99.00, img: require('../../assets/images/foods/chickenjoy.png') },
-    { id: 'j2', category: 'Best Sellers', name: 'Jolly Spaghetti', price: 60.00, img: require('../../assets/images/foods/spaghetti.png') },
-    { id: 'j3', category: 'Burgers', name: 'Yumburger', price: 45.00, img: require('../../assets/images/foods/yumburger.png') },
-    { id: 'j4', category: 'Burgers', name: 'Cheesy Yumburger', price: 65.00, img: require('../../assets/images/foods/yumburger.png') },
-    { id: 'j5', category: 'Sandwiches', name: 'Jolly Hotdog', price: 85.00, img: require('../../assets/images/foods/hotdog.png') },
-    { id: 'j6', category: 'Dessert', name: 'Peach Mango Pie', price: 48.00, img: require('../../assets/images/foods/pie.png') },
-    { id: 'j7', category: 'Buckets', name: 'Chickenjoy Bucket (6pcs)', price: 499.00, img: require('../../assets/images/foods/bucket.png') },
+    { id: 'j1', category: 'Best Sellers', name: 'Chickenjoy - 1pc w/ Rice', price: 99.00, img: require('../../assets/images/foods/chickenjoy.webp') },
+    { id: 'j2', category: 'Best Sellers', name: 'Jolly Spaghetti', price: 60.00, img: require('../../assets/images/foods/spaghetti.webp') },
+    { id: 'j3', category: 'Burgers', name: 'Yumburger', price: 45.00, img: require('../../assets/images/foods/yumburger.webp') },
+    { id: 'j4', category: 'Burgers', name: 'Cheesy Yumburger', price: 65.00, img: require('../../assets/images/foods/yumburger.webp') },
+    { id: 'j5', category: 'Sandwiches', name: 'Jolly Hotdog', price: 85.00, img: require('../../assets/images/foods/hotdog.webp') },
+    { id: 'j6', category: 'Dessert', name: 'Peach Mango Pie', price: 48.00, img: require('../../assets/images/foods/pie.webp') },
+    { id: 'j7', category: 'Buckets', name: 'Chickenjoy Bucket (6pcs)', price: 499.00, img: require('../../assets/images/foods/bucket.webp') },
   ],
   "Siglo Farm Café": [
-    { id: 's1', category: 'Coffee', name: 'Barako Brew', price: 120.00, img: require('../../assets/images/foods/coffee.png') },
-    { id: 's2', category: 'Coffee', name: 'Iced Caramel Macchiato', price: 150.00, img: require('../../assets/images/foods/macchiato.png') },
-    { id: 's3', category: 'Mains', name: 'Siglo Salad', price: 220.00, img: require('../../assets/images/foods/salad.png') },
-    { id: 's4', category: 'Mains', name: 'Chicken Adobo w/ Red Rice', price: 280.00, img: require('../../assets/images/foods/adobo.png') },
-    { id: 's5', category: 'Tea', name: 'Fresh Herbal Tea (Tarragon)', price: 90.00, img: require('../../assets/images/foods/tea.png') },
+    { id: 's1', category: 'Coffee', name: 'Barako Brew', price: 120.00, img: require('../../assets/images/foods/coffee.webp') },
+    { id: 's2', category: 'Coffee', name: 'Iced Caramel Macchiato', price: 150.00, img: require('../../assets/images/foods/macchiato.webp') },
+    { id: 's3', category: 'Mains', name: 'Siglo Salad', price: 220.00, img: require('../../assets/images/foods/salad.webp') },
+    { id: 's4', category: 'Mains', name: 'Chicken Adobo w/ Red Rice', price: 280.00, img: require('../../assets/images/foods/adobo.webp') },
+    { id: 's5', category: 'Tea', name: 'Fresh Herbal Tea (Tarragon)', price: 90.00, img: require('../../assets/images/foods/tea.webp') },
   ],
   "Celyns Inasal": [
-    { id: 'c1', category: 'Inasal', name: 'Paa (Leg) w/ Unli Rice', price: 135.00, img: require('../../assets/images/foods/inasal.png') },
-    { id: 'c2', category: 'Inasal', name: 'Pecho (Breast) w/ Unli Rice', price: 145.00, img: require('../../assets/images/foods/inasal.png') },
+    { id: 'c1', category: 'Inasal', name: 'Paa (Leg) w/ Unli Rice', price: 135.00, img: require('../../assets/images/foods/inasal.webp') },
+    { id: 'c2', category: 'Inasal', name: 'Pecho (Breast) w/ Unli Rice', price: 145.00, img: require('../../assets/images/foods/inasal.webp') },
   ],
   "Indang Town Milk Tea": [
-    { id: 'm1', category: 'Milk Tea', name: 'Pearl Milk Tea (Large)', price: 95.00, img: require('../../assets/images/foods/milktea.png') },
+    { id: 'm1', category: 'Milk Tea', name: 'Pearl Milk Tea (Large)', price: 95.00, img: require('../../assets/images/foods/milktea.webp') },
   ],
   "Kusina ni Lolo": [
-    { id: 'k1', category: 'Soup', name: 'Special Bulalo (Good for 3)', price: 650.00, img: require('../../assets/images/foods/bulalo.png') },
+    { id: 'k1', category: 'Soup', name: 'Special Bulalo (Good for 3)', price: 650.00, img: require('../../assets/images/foods/bulalo.webp') },
   ]
 };
 
@@ -68,11 +77,11 @@ export default function OrderScreen() {
   }, [currentMenu]);
 
   const getHeroImage = () => {
-    if (name.includes('Jollibee')) return require('../../assets/images/foods/jollibee.png');
-    if (name.includes('Siglo')) return require('../../assets/images/foods/siglo.png');
-    if (name.includes('Celyns')) return require('../../assets/images/foods/celyns.png');
-    if (name.includes('Milk')) return require('../../assets/images/foods/milktea.png');
-    return require('../../assets/images/foods/kusina.png');
+    if (name.includes('Jollibee')) return require('../../assets/images/foods/jollibee.webp');
+    if (name.includes('Siglo')) return require('../../assets/images/foods/siglo.webp');
+    if (name.includes('Celyns')) return require('../../assets/images/foods/celyns.webp');
+    if (name.includes('Milk')) return require('../../assets/images/foods/milktea.webp');
+    return require('../../assets/images/foods/kusina.webp');
   };
 
   const getCartItemQty = (id) => {
@@ -127,7 +136,7 @@ export default function OrderScreen() {
           <View style={styles.heroContainer}>
              <Image source={getHeroImage()} style={styles.heroImage} />
              <View style={styles.logoBadge}>
-               <Image source={getHeroImage()} style={styles.logoImg} />
+               <Image source={getHeroImage()} style={styles.logoImg} contentFit="contain" />
              </View>
           </View>
 
@@ -205,7 +214,7 @@ export default function OrderScreen() {
 const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => (
   <View style={styles.foodCard}>
     <View style={styles.imageContainer}>
-      <Image source={img} style={styles.foodImg} />
+      <Image source={img} style={styles.foodImg} contentFit="contain" />
     </View>
     <View style={styles.foodContent}>
         <Text style={styles.foodName} numberOfLines={2}>{name}</Text>
@@ -240,7 +249,7 @@ const styles = StyleSheet.create({
   heroContainer: { height: hp(22), backgroundColor: '#E5E7EB' },
   heroImage: { width: '100%', height: '100%', resizeMode: 'cover' },
   logoBadge: { position: 'absolute', bottom: -30, alignSelf: 'center', width: 70, height: 70, backgroundColor: '#FFF', borderRadius: 35, elevation: 5, justifyContent: 'center', alignItems: 'center' },
-  logoImg: { width: '80%', height: '80%', resizeMode: 'contain' },
+  logoImg: { width: '80%', height: '80%' },
   infoSection: { paddingHorizontal: wp(5), marginTop: 40, alignItems: 'center' },
   restaurantName: { fontSize: 22, fontWeight: 'bold', color: COLORS.text },
   mainRatingRow: { flexDirection: 'row', marginTop: 4, marginBottom: 15, alignItems: 'center' },
@@ -263,7 +272,7 @@ const styles = StyleSheet.create({
   menuGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   foodCard: { width: wp(43), backgroundColor: '#FFF', borderRadius: 12, marginBottom: 20, elevation: 3, overflow: 'hidden' },
   imageContainer: { height: wp(30), width: '100%', backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  foodImg: { width: '90%', height: '90%', resizeMode: 'contain' },
+  foodImg: { width: '90%', height: '90%' },
   foodContent: { padding: 10 },
   foodName: { fontWeight: '700', fontSize: 13, color: '#333', height: 35 },
   foodPrice: { fontWeight: '600', color: '#555', marginTop: 4, fontSize: 13 },

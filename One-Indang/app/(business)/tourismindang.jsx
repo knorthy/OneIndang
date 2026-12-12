@@ -1,18 +1,18 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  Image, 
-  TouchableOpacity, 
-  TextInput, 
-  Dimensions, 
-  Linking, 
-  Share, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Dimensions,
+  Linking,
+  Share,
   Alert,
   BackHandler // 1. Import BackHandler
 } from 'react-native';
+import { Image } from 'expo-image';
 import { useRouter, Stack } from 'expo-router';
 
 // IMPORT DATA

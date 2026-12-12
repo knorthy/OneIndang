@@ -13,9 +13,9 @@ import {
   Linking, //  for Google Maps
   Switch,   //  for Discount Toggle
   Modal,    //  for Receipt Modal
-  Image,    //  for displaying recommendation images
   StyleSheet, // for local styles
 } from 'react-native';
+import { Image } from 'expo-image';
 import LocationPickerModal from '../../components/LocationPickerModal';
 import UserProfileSheet from '../../components/UserProfileSheet';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -759,7 +759,7 @@ export default function App() {
                 <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.fullCard} activeOpacity={0.9} onPress={() => handleRecommendationPress(item)}>
                   <View style={styles.fullCardImageContainer}>
                     {item.image ? (
-                      <Image source={item.image} style={styles.fullCardImage} resizeMode="cover" />
+                      <Image source={item.image} style={styles.fullCardImage} contentFit="cover" />
                     ) : (
                       <View style={styles.cardImagePlaceholder}>
                         <Icon name="photo" size={Math.round(hp(3))} color="#BDBDBD" />
@@ -784,7 +784,7 @@ export default function App() {
                     <View style={styles.cardImageContainer}>
                       <View style={styles.cardImage}>
                         {item.image ? (
-                          <Image source={item.image} style={styles.cardImageFill} resizeMode="cover" />
+                          <Image source={item.image} style={styles.cardImageFill} contentFit="cover" />
                         ) : (
                           <View style={styles.blankImage} />
                         )}
