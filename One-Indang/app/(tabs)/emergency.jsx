@@ -93,7 +93,7 @@ export default function EmergencyScreen() {
 
         <View style={styles.appHeader}>
           <Text style={styles.headerTitle}>Emergency</Text>
-          <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle}>
+          <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle} onPress={() => Alert.alert("Notifications", "No new emergency alerts at this time.")}>
             <Ionicons name="notifications-outline" size={wp(6)} color={colors.primaryText} />
           </Touchable>
         </View>

@@ -25,7 +25,6 @@ export default function RootLayout() {
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="(business)" options={{ headerShown: false }} />
-          <Stack.Screen name="(emergency)" options={{ headerShown: false }} />
           <Stack.Screen name="(services)" options={{ headerShown: false }} />
           <Stack.Screen name="(students)" options={{ headerShown: false }} />
         </Stack>

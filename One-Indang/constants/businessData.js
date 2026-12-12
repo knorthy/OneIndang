@@ -194,3 +194,65 @@ export const TOURISM_REVIEWS_DATA = [
   { id: 2, user: 'Nature Seeker', rating: 4, comment: 'Breathtaking views from the mountain. Worth the hike!', date: '1 week ago' },
   { id: 3, user: 'Adventure Fan', rating: 5, comment: 'River adventure was thrilling! Great guides and equipment.', date: '3 days ago' },
 ];
+
+// --- SERVICE ---
+export const SERVICE_BASE_DATA = [
+  { id: '1', name: 'Indang Quick-Wash', sub: 'Laundry & Dry Cleaning', rating: '4.8', distance: '0.4 km', image: 'https://images.unsplash.com/photo-1545173168-9f18675ee2e2?w=400', tag: 'Express', verified: true, category: 'Laundry', location: 'Poblacion 2', price: '150', time: '1-Day', staff: '6 members', agent: 'Liza M.', phone: '0464151234' },
+  { id: '2', name: 'Teodoro IT Solutions', sub: 'Computer & Mobile Repair', rating: '4.9', distance: '0.6 km', image: 'https://images.unsplash.com/photo-1591405351990-4726e331f121?w=400', tag: 'Best Tech', verified: true, category: 'Repairs', location: 'Near Plaza', price: '500', time: 'Same-Day', staff: '2 Experts', agent: 'Mark Teodoro', phone: '09123456789' },
+  { id: '3', name: 'Bayad Center Indang', sub: 'Bills & Remittance', rating: '4.7', distance: '0.2 km', image: 'https://images.unsplash.com/photo-1601597111158-2fcee29a4a0a?w=400', tag: 'Official', verified: true, category: 'Payment', location: 'Poblacion 1', price: '15', time: 'Instant', staff: '4 Counters', agent: 'Admin', phone: '0464150000' },
+  { id: '4', name: 'Auto-Fix Mechanic', sub: 'Motorcycle & Car Care', rating: '4.5', distance: '1.8 km', image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400', tag: 'Pro', verified: false, category: 'Wellness', location: 'Brgy. Alulod', price: '350', time: 'Varies', staff: '3 Mechanics', agent: 'Mang Ben', phone: '09998887777' },
+];
+
+// Expanded Data for Scrolling
+export const SERVICE_BUSINESSES = [
+  ...SERVICE_BASE_DATA,
+  { ...SERVICE_BASE_DATA[0], id: '5', name: 'Labada King', location: 'Brgy. Mataas na Lupa' },
+  { ...SERVICE_BASE_DATA[1], id: '6', name: 'Phone Doctor', location: 'Town Plaza' },
+  { ...SERVICE_BASE_DATA[3], id: '7', name: 'Indang Car Wash', location: 'Brgy. Bancod' },
+  { ...SERVICE_BASE_DATA[2], id: '8', name: 'Palawan Express', location: 'Poblacion 3' },
+];
+
+export const SERVICE_FILTERS = ['All', 'Laundry', 'Repairs', 'Payment', 'Wellness'];
+
+export const SERVICE_GALLERY_IMGS = [
+  'https://images.unsplash.com/photo-1545173168-9f18675ee2e2?w=400',
+  'https://images.unsplash.com/photo-1591405351990-4726e331f121?w=400',
+  'https://images.unsplash.com/photo-1601597111158-2fcee29a4a0a?w=400',
+  'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400',
+];
+
+export const SERVICE_REVIEWS_DATA = [
+  { id: 1, user: 'Regular Customer', rating: 5, comment: 'Always on time and very clean clothes!', date: '2 days ago' },
+  { id: 2, user: 'Tech Fan', rating: 4, comment: 'Fixed my laptop in 2 hours. Great service.', date: '1 week ago' },
+];
+
+// --- TRANSPORT ---
+export const TRANSPORT_BASE_DATA = [
+  { id: '1', name: 'Indang Central Terminal', sub: 'Bus & Jeepney Routes • To Trece/Manila', rating: '4.5', distance: '0.2 km', image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400', tag: 'Main Hub', verified: true, category: 'Terminals', location: 'Poblacion 4', price: 'Varies', capacity: 'Large', time: '4AM - 10PM', agent: 'LGU Terminal', phone: '0464150000' },
+  { id: '2', name: 'Tricycle TODA - Town Plaza', sub: 'Local Neighborhood Service', rating: '4.8', distance: '0.1 km', image: 'https://images.unsplash.com/photo-1599321520108-36940a696414?w=400', tag: '24/7', verified: true, category: 'Tricycle', location: 'Indang Plaza', price: '20', capacity: '4 Pax', time: '24/7', agent: 'TODA Dispatch', phone: '09123456789' },
+  { id: '3', name: 'Indang Rent-a-Car', sub: 'Self-drive & Chauffeur Services', rating: '4.7', distance: '1.5 km', image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400', tag: 'Reliable', verified: true, category: 'Rentals', location: 'Brgy. San Jose', price: '1,500', capacity: '5 Seats', time: 'Daily', agent: 'Leo Rentals', phone: '09987654321' },
+  { id: '4', name: 'Shuttle Express', sub: 'Point-to-Point Van Service', rating: '4.4', distance: '0.5 km', image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400', tag: 'Direct', verified: false, category: 'Terminals', location: 'Poblacion 1', price: '80', capacity: '14 Pax', time: 'Scheduled', agent: 'Express Dispatch', phone: '09112223333' },
+];
+
+// Expanded Data for Scrolling
+export const TRANSPORT_HUBS = [
+  ...TRANSPORT_BASE_DATA,
+  { ...TRANSPORT_BASE_DATA[1], id: '5', name: 'Bancod Tricycle Station', location: 'Brgy. Bancod' },
+  { ...TRANSPORT_BASE_DATA[3], id: '6', name: 'Van Terminal to Dasma', location: 'Poblacion 3' },
+  { ...TRANSPORT_BASE_DATA[0], id: '7', name: 'Jeepney Stop (Alulod)', location: 'Brgy. Alulod' },
+  { ...TRANSPORT_BASE_DATA[2], id: '8', name: 'Motorcycle Rentals', location: 'Town Plaza' },
+];
+
+export const TRANSPORT_FILTERS = ['All', 'Terminals', 'Tricycle', 'Rentals', 'Logistics'];
+
+export const TRANSPORT_GALLERY_IMGS = [
+  'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400',
+  'https://images.unsplash.com/photo-1599321520108-36940a696414?w=400',
+  'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400',
+  'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400',
+];
+
+export const TRANSPORT_REVIEWS_DATA = [
+  { id: 1, user: 'Commuter 1', rating: 5, comment: 'Very organized terminal. Buses leave on time.', date: '1 day ago' },
+  { id: 2, user: 'Tourist', rating: 4, comment: 'Tricycle drivers are friendly but fares can vary.', date: '3 days ago' },
+];
