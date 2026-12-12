@@ -2,9 +2,6 @@ import React, { useState } from 'react';
 import { 
   Text, 
   View, 
-  ScrollView, 
-  TouchableOpacity, 
-  SafeAreaView, 
   StatusBar,
   TextInput,
   Linking
@@ -14,6 +11,9 @@ import { router } from 'expo-router';
 import stylesMaker from '../../styles/citizenStyles';
 import { CITIZEN_GUIDE_DATA } from '../../constants/citizenData';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function CitizenGuideScreen() {
   const colors = useColors();
@@ -41,19 +41,19 @@ export default function CitizenGuideScreen() {
   }).filter(section => section !== null); // Remove null sections
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={28} color={colors.text} />
-        </TouchableOpacity>
+        </Touchable>
         <Text style={styles.headerTitle}>Citizen Guide</Text>
         <View style={{ width: 40 }} /> 
       </View>
 
-      <ScrollView 
+      <ColumnScrollView 
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -69,9 +69,9 @@ export default function CitizenGuideScreen() {
              onChangeText={setSearchQuery} // Updates state as you type
            />
            {searchQuery.length > 0 && (
-             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
+             <Touchable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
                <Ionicons name="close-circle" size={20} color={colors.textTertiary} />
-             </TouchableOpacity>
+             </Touchable>
            )}
         </View>
 
@@ -112,18 +112,18 @@ export default function CitizenGuideScreen() {
 
                     {/* Website */}
                     {item.website ? (
-                      <TouchableOpacity accessibilityRole="button" onPress={() => openLink(item.website)} style={styles.detailRow}>
+                      <Touchable accessibilityRole="button" onPress={() => openLink(item.website)} style={styles.detailRow}>
                         <MaterialCommunityIcons name="web" size={18} color={colors.info} style={styles.detailIcon} />
                         <Text style={[styles.detailText, styles.linkText]}>Visit Website</Text>
-                      </TouchableOpacity>
+                      </Touchable>
                     ) : null}
 
                     {/* Phone */}
                     {item.phone && item.phone !== "N/A" && (
-                      <TouchableOpacity accessibilityRole="button" onPress={() => openLink(`tel:${item.phone}`)} style={styles.detailRow}>
+                      <Touchable accessibilityRole="button" onPress={() => openLink(`tel:${item.phone}`)} style={styles.detailRow}>
                         <Ionicons name="call-outline" size={18} color={colors.info} style={styles.detailIcon} />
                         <Text style={[styles.detailText, styles.linkText]}>{item.phone}</Text>
-                      </TouchableOpacity>
+                      </Touchable>
                     )}
 
                   </View>
@@ -140,7 +140,7 @@ export default function CitizenGuideScreen() {
         )}
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ColumnScrollView>
     </SafeAreaView>
   );
 }

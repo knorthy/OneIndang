@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
 
-const makeStyles = (colors) => StyleSheet.create({
+const makeStyles = (colors, layout) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.canvas,
@@ -99,7 +99,7 @@ const makeStyles = (colors) => StyleSheet.create({
     justifyContent: "space-between",
   },
   serviceCard: {
-    width: "31%",
+    width: layout.sizeClass === 'compact' ? "31%" : "15%", // 3 columns on phones, one row of 6 once there is room
     backgroundColor: colors.surface,
     borderRadius: 20,
     paddingVertical: 16,

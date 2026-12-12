@@ -3,7 +3,7 @@
     "name": "One-Indang",
     "slug": "One-Indang",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/oneindang.png",
     "scheme": "oneindang",
     "userInterfaceStyle": "automatic",

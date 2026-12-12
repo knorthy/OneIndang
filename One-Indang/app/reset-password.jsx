@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, StyleSheet, StatusBar, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { supabase } from '../services/supabase'; 
 import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
-import { useColors, useStyles } from '../hooks/use-colors'; 
+import { useColors, useStyles } from '../hooks/use-colors';
+import Touchable from '../components/Touchable';
+import ColumnScrollView from '../components/ColumnScrollView'; 
 
 export default function ResetPasswordScreen() {
   const colors = useColors();
@@ -140,7 +142,7 @@ export default function ResetPasswordScreen() {
     <View style={styles.container}>
       <StatusBar barStyle={colors.statusBar} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+      <ColumnScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.iconContainer}>
             <Ionicons name="lock-closed-outline" size={80} color={colors.primaryText} />
         </View>
@@ -178,14 +180,14 @@ export default function ResetPasswordScreen() {
             />
         </View>
 
-        <TouchableOpacity accessibilityRole="button" 
+        <Touchable accessibilityRole="button" 
             style={[styles.button, !status.includes('Verified') && !status.includes('active') && { opacity: 0.5 }]} 
             onPress={handleUpdatePassword} 
             disabled={loading}
         >
             <Text style={styles.buttonText}>{loading ? 'Updating...' : 'Update Password'}</Text>
-        </TouchableOpacity>
-      </ScrollView>
+        </Touchable>
+      </ColumnScrollView>
       </KeyboardAvoidingView>
     </View>
   );

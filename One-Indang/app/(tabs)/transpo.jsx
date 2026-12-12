@@ -3,7 +3,6 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
   ScrollView,
   StatusBar,
   Animated,
@@ -30,6 +29,8 @@ import { recommendations } from '../../constants/recommendations';
 import { popularDestinations, searchDestinations } from '../../constants/popularDestinations';
 import { styles as stylesMaker, autocompleteStyles as autocompleteStylesMaker } from '../../styles/transpoStyles';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
 
 // Ignore specific warnings
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
@@ -38,12 +39,12 @@ const TransportIcon = ({ name, icon, onPress, isSelected }) => {
   const colors = useColors();
   const styles = useStyles(stylesMaker);
   return (
-  <TouchableOpacity accessibilityRole="button" onPress={onPress} style={styles.transportItem}>
+  <Touchable accessibilityRole="button" onPress={onPress} style={styles.transportItem}>
     <View style={[styles.transportIconContainer, isSelected && styles.selectedTransportIcon]}>
       <Icon name={icon} size={32} color={isSelected ? colors.textInverse : colors.accentText} />
     </View>
     <Text style={styles.transportName}>{name}</Text>
-  </TouchableOpacity>
+  </Touchable>
 );
 };
 
@@ -337,7 +338,7 @@ export default function App() {
       animationType="fade"
       onRequestClose={() => setShowPlaceModal(false)}
     >
-      <TouchableOpacity 
+      <Touchable 
         style={localStyles.placeModalOverlay} 
         activeOpacity={1} 
         onPress={() => setShowPlaceModal(false)}
@@ -358,7 +359,7 @@ export default function App() {
           {/* Action Buttons */}
           <View style={localStyles.placeModalActions}>
             {/* Set as Origin Button */}
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={localStyles.placeActionButton} 
               onPress={handleSetAsOrigin}
               activeOpacity={0.7}
@@ -371,10 +372,10 @@ export default function App() {
                 <Text style={localStyles.placeActionSubtitle}>Start your trip from here</Text>
               </View>
               <Icon name="chevron-right" size={24} color={colors.textTertiary} />
-            </TouchableOpacity>
+            </Touchable>
 
             {/* Set as Destination Button */}
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={localStyles.placeActionButton} 
               onPress={handleSetAsDestination}
               activeOpacity={0.7}
@@ -387,19 +388,19 @@ export default function App() {
                 <Text style={localStyles.placeActionSubtitle}>End your trip here</Text>
               </View>
               <Icon name="chevron-right" size={24} color={colors.textTertiary} />
-            </TouchableOpacity>
+            </Touchable>
           </View>
 
           {/* Cancel Button */}
-          <TouchableOpacity accessibilityRole="button" 
+          <Touchable accessibilityRole="button" 
             style={localStyles.placeCancelButton} 
             onPress={() => setShowPlaceModal(false)}
             activeOpacity={0.7}
           >
             <Text style={localStyles.placeCancelText}>Cancel</Text>
-          </TouchableOpacity>
+          </Touchable>
         </View>
-      </TouchableOpacity>
+      </Touchable>
     </Modal>
   );
 
@@ -416,12 +417,12 @@ export default function App() {
           {/* Header */}
           <View style={styles.receiptHeader}>
             <Text style={styles.receiptTitle}>Trip Receipt</Text>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close receipt" 
+            <Touchable accessibilityRole="button" accessibilityLabel="Close receipt" 
               onPress={() => setShowReceiptModal(false)}
               style={styles.closeButton}
             >
               <Icon name="close" size={24} color={colors.textSecondary} />
-            </TouchableOpacity>
+            </Touchable>
           </View>
 
           {/* Transport Type */}
@@ -507,14 +508,14 @@ export default function App() {
 
           {/* Action Buttons */}
           <View style={styles.receiptActions}>
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.actionButtonSecondary}
               onPress={() => setShowReceiptModal(false)}
             >
               <Text style={styles.actionButtonTextSecondary}>Close</Text>
-            </TouchableOpacity>
+            </Touchable>
             
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.actionButtonPrimary}
               onPress={() => {
                 setShowReceiptModal(false);
@@ -522,7 +523,7 @@ export default function App() {
               }}
             >
               <Text style={styles.actionButtonTextPrimary}>Get Directions</Text>
-            </TouchableOpacity>
+            </Touchable>
           </View>
         </View>
       </View>
@@ -561,7 +562,7 @@ export default function App() {
       <View style={styles.fixedHeader}>
         <View style={styles.header}>
           {userName ? (
-            <TouchableOpacity accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
+            <Touchable accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
               <View style={styles.avatar}>
                 <Text style={styles.avatarText}>{userName[0].toUpperCase()}</Text>
               </View>
@@ -569,9 +570,9 @@ export default function App() {
                 <Text style={styles.greeting}>Welcome, {userName}!</Text>
                 <Text style={styles.timeGreeting}>{timeGreeting}</Text>
               </View>
-            </TouchableOpacity>
+            </Touchable>
           ) : (
-            <TouchableOpacity accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
+            <Touchable accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
               <View style={styles.avatar}>
                 <Icon name="person" size={24} color={colors.accentText} />
               </View>
@@ -579,7 +580,7 @@ export default function App() {
                 <Text style={styles.greeting}>Welcome to One-Indang</Text>
                 <Text style={styles.timeGreeting}>{timeGreeting}</Text>
               </View>
-            </TouchableOpacity>
+            </Touchable>
           )}
         </View>
 
@@ -599,7 +600,7 @@ export default function App() {
         </View>
       </View>
 
-      <ScrollView
+      <ColumnScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="always"
@@ -633,31 +634,31 @@ export default function App() {
                 <View style={styles.tricycleContainer}>
                     <Text style={styles.tricycleLabel}>Trip Type:</Text>
                     <View style={styles.trikeTypeRow}>
-                        <TouchableOpacity accessibilityRole="button" 
+                        <Touchable accessibilityRole="button" 
                             style={[styles.typeBtn, tricycleType === 'Regular' && styles.activeTypeBtn]}
                             onPress={() => setTricycleType('Regular')}
                         >
                             <Text style={[styles.typeBtnText, tricycleType === 'Regular' && styles.activeTypeBtnText]}>Regular</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity accessibilityRole="button" 
+                        </Touchable>
+                        <Touchable accessibilityRole="button" 
                             style={[styles.typeBtn, tricycleType === 'Special' && styles.activeTypeBtn]}
                             onPress={() => setTricycleType('Special')}
                         >
                             <Text style={[styles.typeBtnText, tricycleType === 'Special' && styles.activeTypeBtnText]}>Special</Text>
-                        </TouchableOpacity>
+                        </Touchable>
                     </View>
 
                     {tricycleType === 'Regular' && (
                         <View style={styles.passengerRow}>
                             <Text style={styles.tricycleLabel}>Passengers:</Text>
                             <View style={styles.counterContainer}>
-                                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove passenger" onPress={decrementPassenger} style={styles.counterBtn}>
+                                <Touchable accessibilityRole="button" accessibilityLabel="Remove passenger" onPress={decrementPassenger} style={styles.counterBtn}>
                                     <Icon name="remove" size={20} color={colors.textInverse} />
-                                </TouchableOpacity>
+                                </Touchable>
                                 <Text style={styles.counterText}>{passengerCount}</Text>
-                                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add passenger" onPress={incrementPassenger} style={styles.counterBtn}>
+                                <Touchable accessibilityRole="button" accessibilityLabel="Add passenger" onPress={incrementPassenger} style={styles.counterBtn}>
                                     <Icon name="add" size={20} color={colors.textInverse} />
-                                </TouchableOpacity>
+                                </Touchable>
                             </View>
                         </View>
                     )}
@@ -687,7 +688,7 @@ export default function App() {
               </View>
 
               <View style={styles.inputsColumn}>
-                <TouchableOpacity accessibilityRole="button" 
+                <Touchable accessibilityRole="button" 
                   style={[styles.inputWrapperTop, { zIndex: 1000 }]}
                   onPress={() => setShowOriginPicker(true)}
                   activeOpacity={0.7}
@@ -698,7 +699,7 @@ export default function App() {
                   >
                     {origin?.desc || 'Select starting point'}
                   </Text>
-                  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Use my current location"
+                  <Touchable accessibilityRole="button" accessibilityLabel="Use my current location"
                     style={styles.currentLocationBtn}
                     onPress={(e) => {
                       e.stopPropagation();
@@ -706,10 +707,10 @@ export default function App() {
                     }}
                   >
                     <Icon name="my-location" size={16} color={colors.accentText} />
-                  </TouchableOpacity>
-                </TouchableOpacity>
+                  </Touchable>
+                </Touchable>
 
-                <TouchableOpacity accessibilityRole="button" 
+                <Touchable accessibilityRole="button" 
                   style={[styles.inputWrapperBottom, { zIndex: 900 }]}
                   onPress={() => setShowDestinationPicker(true)}
                   activeOpacity={0.7}
@@ -721,12 +722,12 @@ export default function App() {
                     {destination?.desc || 'Select destination'}
                   </Text>
                   <Icon name="chevron-right" size={20} color={colors.textTertiary} />
-                </TouchableOpacity>
+                </Touchable>
               </View>
 
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Swap origin and destination" onPress={swapLocations} style={styles.swapButton}>
+              <Touchable accessibilityRole="button" accessibilityLabel="Swap origin and destination" onPress={swapLocations} style={styles.swapButton}>
                 <Icon name="swap-vert" size={24} color={colors.text} />
-              </TouchableOpacity>
+              </Touchable>
             </View>
 
             {distance !== '' && (
@@ -741,11 +742,11 @@ export default function App() {
             )}
 
             <View style={styles.distanceRow}>
-              <TouchableOpacity accessibilityRole="button" style={styles.calculateBtn} onPress={selectedTransport === 'Personal Car' ? handleDirection : calculateFareHandler}>
+              <Touchable accessibilityRole="button" style={styles.calculateBtn} onPress={selectedTransport === 'Personal Car' ? handleDirection : calculateFareHandler}>
                 <Text style={styles.calculateBtnText}>
                     {selectedTransport === 'Personal Car' ? 'Open Maps' : 'Calculate'}
                 </Text>
-              </TouchableOpacity>
+              </Touchable>
             </View>
           </View>
         </View>
@@ -756,16 +757,16 @@ export default function App() {
             <Text style={styles.sectionTitle}>
               {searchQuery.trim() ? `Search Results (${filteredRecommendations.length})` : 'Featured Places'}
             </Text>
-            <TouchableOpacity accessibilityRole="button" onPress={() => setShowAllRecommendations(!showAllRecommendations)}>
+            <Touchable accessibilityRole="button" onPress={() => setShowAllRecommendations(!showAllRecommendations)}>
               <Text style={styles.showAll}>
                 {showAllRecommendations ? 'Show less' : searchQuery.trim() ? 'Show all results' : 'Show featured'}
               </Text>
-            </TouchableOpacity>
+            </Touchable>
           </View>
           {showAllRecommendations ? (
-            <ScrollView keyboardShouldPersistTaps="handled" style={styles.fullRecommendationsContainer} showsVerticalScrollIndicator={false}>
+            <ColumnScrollView keyboardShouldPersistTaps="handled" style={styles.fullRecommendationsContainer} showsVerticalScrollIndicator={false}>
               {filteredRecommendations.map((item) => (
-                <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.fullCard} activeOpacity={0.9} onPress={() => handleRecommendationPress(item)}>
+                <Touchable accessibilityRole="button" key={item.id} style={styles.fullCard} activeOpacity={0.9} onPress={() => handleRecommendationPress(item)}>
                   <View style={styles.fullCardImageContainer}>
                     {item.image ? (
                       <Image source={item.image} style={styles.fullCardImage} contentFit="cover" />
@@ -782,9 +783,9 @@ export default function App() {
                       <Text style={styles.fullCardDistance}>{item.distance}</Text>
                     </View>
                   </View>
-                </TouchableOpacity>
+                </Touchable>
               ))}
-            </ScrollView>
+            </ColumnScrollView>
           ) : (
             <Animated.View style={{ opacity: fadeAnim }}>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.recommendationsContainer}>
@@ -809,7 +810,7 @@ export default function App() {
             </Animated.View>
           )}
         </View>
-      </ScrollView>
+      </ColumnScrollView>
 
       {/* User Profile Bottom Sheet */}
       {isLoggedIn && (

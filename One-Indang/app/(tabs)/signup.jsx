@@ -3,12 +3,10 @@ import {
   View, 
   Text, 
   TextInput, 
-  TouchableOpacity, 
   KeyboardAvoidingView, 
   Platform, 
   Keyboard,
-  TouchableWithoutFeedback,
-  ScrollView
+  TouchableWithoutFeedback
 } from 'react-native';
 import { Ionicons, Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
@@ -19,6 +17,8 @@ import { styles as stylesMaker } from '../../styles/signupStyles';
 import { showToast } from '../../components/Toast';
 import { auth } from '../../services/supabase';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
 
 const AccountSetupScreen = () => {
   const colors = useColors();
@@ -269,9 +269,9 @@ const AccountSetupScreen = () => {
         <View style={styles.mainWrapper}>
             
           <View style={styles.header}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={handleBack}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={handleBack}>
               <Ionicons name="chevron-back" size={hp(3.5)} color={colors.text} />
-            </TouchableOpacity>
+            </Touchable>
             
             <View style={styles.progressContainer}>
                 <View style={[styles.progressSegment, { backgroundColor: colors.accent }]} />
@@ -284,7 +284,7 @@ const AccountSetupScreen = () => {
             style={{ flex: 1 }} 
             keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
           >
-            <ScrollView 
+            <ColumnScrollView 
               contentContainerStyle={[styles.scrollContent, { flexGrow: 1, paddingBottom: 150 }]} 
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
@@ -350,9 +350,9 @@ const AccountSetupScreen = () => {
                                         if(errors.password) setErrors({...errors, password: false});
                                     }}
                                 />
-                                <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
+                                <Touchable accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
                                     <Ionicons name={showPassword ? "eye-outline" : "eye-off-outline"} size={hp(2.5)} color={colors.text} />
-                                </TouchableOpacity>
+                                </Touchable>
                                 </View>
 
                                 <View style={styles.criteriaContainer}>
@@ -407,9 +407,9 @@ const AccountSetupScreen = () => {
                                     Resend code in {formatTime(timerCount)} seconds
                                 </Text>
                             ) : (
-                                <TouchableOpacity accessibilityRole="button" onPress={handleResendCode}>
+                                <Touchable accessibilityRole="button" onPress={handleResendCode}>
                                     <Text style={styles.resendLinkText}>Resend Code</Text>
-                                </TouchableOpacity>
+                                </Touchable>
                             )}
                         </View>
                     </>
@@ -418,7 +418,7 @@ const AccountSetupScreen = () => {
                 {/* FOOTER */}
                 <View style={[styles.footerContainer, { marginTop: 40 }]}>
                     {currentStep === 1 ? (
-                        <TouchableOpacity accessibilityRole="button" 
+                        <Touchable accessibilityRole="button" 
                             activeOpacity={0.8}
                             onPress={validateAndSubmit}
                             disabled={isLoading}
@@ -427,9 +427,9 @@ const AccountSetupScreen = () => {
                             <Text style={styles.buttonText}>
                                 {isLoading ? 'Creating Account...' : 'Create Account'}
                             </Text>
-                        </TouchableOpacity>
+                        </Touchable>
                     ) : (
-                        <TouchableOpacity accessibilityRole="button" 
+                        <Touchable accessibilityRole="button" 
                             activeOpacity={0.8}
                             disabled={!isFullCode || isLoading}
                             onPress={handleVerifyOtp} 
@@ -441,21 +441,21 @@ const AccountSetupScreen = () => {
                             <Text style={styles.buttonText}>
                                 {isLoading ? 'Verifying...' : 'Continue'} 
                             </Text>
-                        </TouchableOpacity>
+                        </Touchable>
                     )}
 
                     {currentStep === 1 && (
                         <View style={styles.signinContainer}>
                             <Text style={styles.signinText}>Already have an account? </Text>
                             {/* FIX: Push to login with PARAMS */}
-                            <TouchableOpacity accessibilityRole="button" onPress={() => router.push({ pathname: '/login', params: params })}>
+                            <Touchable accessibilityRole="button" onPress={() => router.push({ pathname: '/login', params: params })}>
                                 <Text style={styles.signinLinkText}>Signin</Text>
-                            </TouchableOpacity>
+                            </Touchable>
                         </View>
                     )}
                 </View>
 
-            </ScrollView>
+            </ColumnScrollView>
           </KeyboardAvoidingView>
 
         </View>

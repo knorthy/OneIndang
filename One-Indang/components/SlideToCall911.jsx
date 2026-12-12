@@ -1,10 +1,11 @@
-import React, { useRef } from "react";
-import { View, Text, TouchableOpacity, Animated, PanResponder, Alert } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { View, Text, Animated, PanResponder, Alert } from "react-native";
 import * as Haptics from "expo-haptics";
 import Ionicons from "react-native-vector-icons/Ionicons";
-import { wp } from "../helpers/common";
+import { hp, wp } from "../helpers/common";
 import stylesMaker from "../styles/emergencyStyles";
 import { useColors, useStyles } from '../hooks/use-colors';
+import Touchable from './Touchable';
 
 // Slide is the fast path; the tap button below is the fallback for screen readers,
 // switch control and anyone who can't drag, so it asks for confirmation first.
@@ -13,7 +14,15 @@ export default function SlideToCall911({ onCall }) {
   const styles = useStyles(stylesMaker);
   const pan = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(1)).current;
-  const maxDistance = wp(68);
+  // Travel is measured from the real track, so the slider fits any card width (tablet, landscape).
+  const KNOB_INSET = 5;
+  const [trackWidth, setTrackWidth] = useState(wp(80));
+  const knobSize = hp(6);
+  const maxDistance = Math.max(1, trackWidth - knobSize - KNOB_INSET * 2);
+  const maxRef = useRef(maxDistance);
+  useEffect(() => {
+    maxRef.current = maxDistance;
+  }, [maxDistance]);
 
   const textOpacity = pan.interpolate({
     inputRange: [0, maxDistance * 0.8],
@@ -35,14 +44,14 @@ export default function SlideToCall911({ onCall }) {
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderMove: (_, gesture) => {
-        if (gesture.dx >= 0 && gesture.dx <= maxDistance) pan.setValue(gesture.dx);
+        if (gesture.dx >= 0 && gesture.dx <= maxRef.current) pan.setValue(gesture.dx);
       },
       onPanResponderRelease: (_, gesture) => {
         // Must reach 95% to trigger, otherwise snap back to start
-        if (gesture.dx >= maxDistance * 0.95) {
+        if (gesture.dx >= maxRef.current * 0.95) {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           Animated.parallel([
-            Animated.timing(pan, { toValue: maxDistance, useNativeDriver: true, duration: 80 }),
+            Animated.timing(pan, { toValue: maxRef.current, useNativeDriver: true, duration: 80 }),
             Animated.sequence([
               Animated.timing(scaleAnim, { toValue: 1.2, duration: 100, useNativeDriver: true }),
               Animated.timing(scaleAnim, { toValue: 1, duration: 100, useNativeDriver: true }),
@@ -64,7 +73,7 @@ export default function SlideToCall911({ onCall }) {
 
   return (
     <View>
-      <View style={styles.sliderTrack}>
+      <View style={styles.sliderTrack} onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}>
         <Animated.View style={[styles.sliderContent, { opacity: textOpacity }]}>
           <Text style={styles.sliderText}>Slide to Call 911</Text>
           <Ionicons name="arrow-forward" size={wp(5)} color={colors.accentText} style={styles.arrowPos} />
@@ -80,7 +89,7 @@ export default function SlideToCall911({ onCall }) {
         </Animated.View>
       </View>
 
-      <TouchableOpacity
+      <Touchable
         accessibilityRole="button"
         accessibilityLabel="Call 911"
         accessibilityHint="Asks you to confirm, then dials the emergency number"
@@ -88,7 +97,7 @@ export default function SlideToCall911({ onCall }) {
         onPress={confirmAndCall}
       >
         <Text style={{ color: colors.accentText, fontWeight: "700", fontSize: 15 }}>Or tap to call 911</Text>
-      </TouchableOpacity>
+      </Touchable>
     </View>
   );
 }

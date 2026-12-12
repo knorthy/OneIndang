@@ -3,10 +3,7 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
-  TouchableOpacity,
   StatusBar,
-  Dimensions,
   Modal,
   BackHandler
 } from 'react-native';
@@ -16,8 +13,9 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { hp, wp } from '../../helpers/common';
 import { auth } from '../../services/supabase';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
 
-const { width } = Dimensions.get('window');
 
 export default function RestaurantDetailsScreen() {
   const colors = useColors();
@@ -89,17 +87,17 @@ export default function RestaurantDetailsScreen() {
             source={{ uri: image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4' }} 
             style={styles.headerImage} 
         />
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={() => router.back()}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={24} color={colors.text} />
-        </TouchableOpacity>
+        </Touchable>
         
         <View style={styles.headerIcons}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.iconBtn}><Ionicons name="heart-outline" size={24} color={colors.text} /></TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.iconBtn}><Ionicons name="share-social-outline" size={24} color={colors.text} /></TouchableOpacity>
+            <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.iconBtn}><Ionicons name="heart-outline" size={24} color={colors.text} /></Touchable>
+            <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.iconBtn}><Ionicons name="share-social-outline" size={24} color={colors.text} /></Touchable>
         </View>
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.titleSection}>
             <View style={styles.badge}><Text style={styles.badgeText}>Fast Food</Text></View>
             <View style={styles.ratingRow}>
@@ -113,13 +111,13 @@ export default function RestaurantDetailsScreen() {
 
         <View style={styles.tabContainer}>
             {['About', 'Gallery', 'Review'].map((tab) => (
-                <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
+                <Touchable accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
                     key={tab} 
                     onPress={() => setActiveTab(tab)}
                     style={[styles.tab, activeTab === tab && styles.activeTab]}
                 >
                     <Text style={[styles.tabText, activeTab === tab && styles.activeTabText]}>{tab}</Text>
-                </TouchableOpacity>
+                </Touchable>
             ))}
         </View>
 
@@ -153,19 +151,19 @@ export default function RestaurantDetailsScreen() {
                 <Text style={styles.contactName}>Manager On Duty</Text>
                 <Text style={styles.contactRole}>Customer Relations</Text>
             </View>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.contactBtn}><Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.accentText} /></TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Call" style={styles.contactBtn}><Ionicons name="call-outline" size={22} color={colors.accentText} /></TouchableOpacity>
+            <Touchable accessibilityRole="button" accessibilityLabel="Send message" style={styles.contactBtn}><Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.accentText} /></Touchable>
+            <Touchable accessibilityRole="button" accessibilityLabel="Call" style={styles.contactBtn}><Ionicons name="call-outline" size={22} color={colors.accentText} /></Touchable>
         </View>
-      </ScrollView>
+      </ColumnScrollView>
 
       <View style={styles.bottomBar}>
         <View>
             <Text style={styles.avgLabel}>Avg. Cost</Text>
             <Text style={styles.priceText}>₱250 <Text style={styles.perPerson}>/person</Text></Text>
         </View>
-        <TouchableOpacity accessibilityRole="button" style={styles.orderButton} onPress={handleOrderNow}>
+        <Touchable accessibilityRole="button" style={styles.orderButton} onPress={handleOrderNow}>
             <Text style={styles.orderButtonText}>Order Now</Text>
-        </TouchableOpacity>
+        </Touchable>
       </View>
 
       {/* Auth Modal */}
@@ -177,9 +175,9 @@ export default function RestaurantDetailsScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Close" style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
               <Ionicons name="close" size={24} color={colors.textSecondary} />
-            </TouchableOpacity>
+            </Touchable>
             
             <View style={styles.modalIconContainer}>
               <Ionicons name="lock-closed" size={48} color={colors.accentText} />
@@ -190,19 +188,19 @@ export default function RestaurantDetailsScreen() {
               Please sign in or create an account to place an order.
             </Text>
             
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.modalPrimaryBtn}
               onPress={() => handleAuthNavigation('/(tabs)/login')}
             >
               <Text style={styles.modalPrimaryBtnText}>Sign In</Text>
-            </TouchableOpacity>
+            </Touchable>
             
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.modalSecondaryBtn}
               onPress={() => handleAuthNavigation('/(tabs)/signup')}
             >
               <Text style={styles.modalSecondaryBtnText}>Create Account</Text>
-            </TouchableOpacity>
+            </Touchable>
           </View>
         </View>
       </Modal>

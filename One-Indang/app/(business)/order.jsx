@@ -1,13 +1,10 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
   StatusBar,
-  Dimensions,
-  SafeAreaView,
   Platform,
   Animated
 } from 'react-native';
@@ -18,8 +15,10 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { hp, wp } from '../../helpers/common'; 
 import { useCart } from '../../context/CartContext'; 
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useLayout } from '../../hooks/use-layout';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 // --- LOCAL IMAGES MAP ---
 const RESTAURANT_MENUS = {
@@ -66,6 +65,10 @@ export default function OrderScreen() {
   const [isFavorite, setIsFavorite] = useState(false);
   const scrollY = useRef(new Animated.Value(0)).current;
   const horizontalScrollRef = useRef(null); 
+  const { width: winWidth, maxContentWidth, insets } = useLayout();
+  const contentWidth = Math.min(winWidth - insets.left - insets.right, maxContentWidth ?? winWidth);
+  // keep the active menu page aligned after rotation / window resize
+  useEffect(() => { horizontalScrollRef.current?.scrollTo({ x: activeTab * contentWidth, animated: false }); }, [contentWidth]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const currentMenu = useMemo(() => {
     if (RESTAURANT_MENUS[name]) return RESTAURANT_MENUS[name];
@@ -97,7 +100,7 @@ export default function OrderScreen() {
 
   const onTabPress = (index) => {
     setActiveTab(index);
-    horizontalScrollRef.current?.scrollTo({ x: index * SCREEN_WIDTH, animated: true });
+    horizontalScrollRef.current?.scrollTo({ x: index * contentWidth, animated: true });
   };
 
   const headerBgOpacity = scrollY.interpolate({
@@ -114,16 +117,16 @@ export default function OrderScreen() {
         <View style={styles.fixedHeaderWrapper}>
             <Animated.View style={[styles.headerBackground, { opacity: headerBgOpacity }]} />
             <View style={styles.headerNav}>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={handleBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={handleBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                   <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
-                </TouchableOpacity>
+                </Touchable>
                 <View style={styles.rightHeaderBtns}>
-                  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isFavorite }} style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                  <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isFavorite }} style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={24} color={isFavorite ? colors.accentText : colors.primaryText} />
-                  </TouchableOpacity>
-                  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.circleBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                  </Touchable>
+                  <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.circleBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name="share-outline" size={24} color={colors.primaryText} />
-                  </TouchableOpacity>
+                  </Touchable>
                 </View>
             </View>
         </View>
@@ -149,7 +152,7 @@ export default function OrderScreen() {
               <Text style={styles.ratingValue}> 4.8 (Verified)</Text>
             </View>
             
-            <TouchableOpacity accessibilityRole="button" style={styles.deliveryBox}>
+            <Touchable accessibilityRole="button" style={styles.deliveryBox}>
               <View style={styles.deliveryContent}>
                 <View style={styles.iconWrapper}><MaterialCommunityIcons name="moped" size={24} color={colors.accentText} /></View>
                 <View style={styles.deliveryTextContainer}>
@@ -158,15 +161,15 @@ export default function OrderScreen() {
                 </View>
                 <Text style={styles.changeText}>Change</Text>
               </View>
-            </TouchableOpacity>
+            </Touchable>
           </View>
 
           <View style={styles.stickyArea}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabScroll}>
               {categories.map((tab, index) => (
-                <TouchableOpacity accessibilityRole="button" key={tab} onPress={() => onTabPress(index)} style={[styles.tabBtn, activeTab === index && styles.activeTab]}>
+                <Touchable accessibilityRole="button" key={tab} onPress={() => onTabPress(index)} style={[styles.tabBtn, activeTab === index && styles.activeTab]}>
                   <Text style={[styles.tabText, activeTab === index && styles.activeTabText]}>{tab}</Text>
-                </TouchableOpacity>
+                </Touchable>
               ))}
             </ScrollView>
           </View>
@@ -175,7 +178,7 @@ export default function OrderScreen() {
             {categories.map((category, catIndex) => {
                const filteredItems = currentMenu.filter(item => item.category === category);
                return (
-                <View key={catIndex} style={[styles.menuPage]}>
+                <View key={catIndex} style={[styles.menuPage, { width: contentWidth }]}>
                   <Text style={styles.sectionHeader}>{category}</Text>
                   <View style={styles.menuGrid}>
                     {filteredItems.map((item) => (
@@ -196,7 +199,7 @@ export default function OrderScreen() {
 
         {cartCount > 0 && (
           <View style={styles.cartBarContainer}>
-            <TouchableOpacity accessibilityRole="button" style={styles.cartBar} onPress={handleViewCart} activeOpacity={0.9}>
+            <Touchable accessibilityRole="button" style={styles.cartBar} onPress={handleViewCart} activeOpacity={0.9}>
               <View style={styles.cartLeft}>
                 <View style={styles.cartBadge}><Text style={styles.cartBadgeText}>{cartCount}</Text></View>
                 <View style={{marginLeft: 12}}>
@@ -205,7 +208,7 @@ export default function OrderScreen() {
                 </View>
               </View>
               <Text style={styles.cartPriceText}>₱ {cartTotal.toFixed(2)}</Text>
-            </TouchableOpacity>
+            </Touchable>
           </View>
         )}
       </View>
@@ -226,18 +229,18 @@ const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => {
         <Text style={styles.foodPrice}>₱ {price.toFixed(2)}</Text>
         
         {qty === 0 ? (
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add one more" style={styles.addBtnCircle} onPress={onAdd}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Add one more" style={styles.addBtnCircle} onPress={onAdd}>
                 <Ionicons name="add" size={24} color={colors.accentText} />
-            </TouchableOpacity>
+            </Touchable>
         ) : (
             <View style={styles.counterControl}>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove one" onPress={onRemove} style={styles.counterBtn}>
+                <Touchable accessibilityRole="button" accessibilityLabel="Remove one" onPress={onRemove} style={styles.counterBtn}>
                     <Ionicons name="remove" size={18} color={colors.textInverse} />
-                </TouchableOpacity>
+                </Touchable>
                 <Text style={styles.counterVal}>{qty}</Text>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add one more" onPress={onAdd} style={styles.counterBtn}>
+                <Touchable accessibilityRole="button" accessibilityLabel="Add one more" onPress={onAdd} style={styles.counterBtn}>
                     <Ionicons name="add" size={18} color={colors.textInverse} />
-                </TouchableOpacity>
+                </Touchable>
             </View>
         )}
     </View>
@@ -273,7 +276,7 @@ const makeStyles = (colors) => StyleSheet.create({
   activeTab: { borderBottomColor: colors.accent },
   tabText: { fontWeight: '600', color: colors.textSecondary, fontSize: 14 },
   activeTabText: { color: colors.accentText },
-  menuPage: { width: SCREEN_WIDTH, paddingHorizontal: wp(5), paddingTop: 20 },
+  menuPage: { paddingHorizontal: wp(5), paddingTop: 20 },
   sectionHeader: { fontSize: 20, fontWeight: 'bold', marginBottom: 15, color: colors.primaryText },
   menuGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   foodCard: { width: wp(43), backgroundColor: colors.surface, borderRadius: 12, marginBottom: 20, elevation: 3, overflow: 'hidden' },

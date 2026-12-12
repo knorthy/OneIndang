@@ -3,13 +3,9 @@ import {
   View,
   Text,
   TextInput,
-  ScrollView,
-  TouchableOpacity,
   FlatList,
-  SafeAreaView,
-  Platform,
-  StatusBar,
-  Modal
+  Modal,
+  useWindowDimensions
 } from 'react-native';
 import { Image, ImageBackground } from 'expo-image';
 import { Ionicons, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
@@ -19,12 +15,16 @@ import { hp, wp } from '../../helpers/common';
 
 // Importing student data constants
 import { STUDENT_CATEGORIES, STUDENT_PROPERTIES, GALLERY_IMAGES, MOCK_REVIEWS } from '../../constants/studentData';
-import { styles as stylesMaker, SCREEN_WIDTH, SCREEN_HEIGHT } from '../../styles/studmainStyles.js';
+import { styles as stylesMaker } from '../../styles/studmainStyles.js';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const HomeScreen = () => {
   const colors = useColors();
   const styles = useStyles(stylesMaker);
+  const { width: winWidth } = useWindowDimensions();
 
   // --- STATE ---
   const [activeCategory, setActiveCategory] = useState('House');
@@ -116,12 +116,12 @@ const HomeScreen = () => {
                                      </View>
                                  </View>
                                  <View style={{ flexDirection: 'row', gap: wp(4) }}>
-                                     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send email" style={styles.agentBtn}>
+                                     <Touchable accessibilityRole="button" accessibilityLabel="Send email" style={styles.agentBtn}>
                                         <Ionicons name="mail-outline" size={hp(2.5)} color={colors.textInverse} />
-                                     </TouchableOpacity>
-                                     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open website" style={styles.agentBtn}>
+                                     </Touchable>
+                                     <Touchable accessibilityRole="button" accessibilityLabel="Open website" style={styles.agentBtn}>
                                         <Ionicons name="globe-outline" size={hp(2.5)} color={colors.textInverse} />
-                                     </TouchableOpacity>
+                                     </Touchable>
                                  </View>
                              </View>
                         </>
@@ -141,12 +141,12 @@ const HomeScreen = () => {
                                     </View>
                                 </View>
                                 <View style={{ flexDirection: 'row', gap: wp(4) }}>
-                                    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.agentBtn}>
+                                    <Touchable accessibilityRole="button" accessibilityLabel="Send message" style={styles.agentBtn}>
                                     <Ionicons name="chatbubble-ellipses-outline" size={hp(2.5)} color={colors.textInverse} />
-                                    </TouchableOpacity>
-                                    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Call" style={styles.agentBtn}>
+                                    </Touchable>
+                                    <Touchable accessibilityRole="button" accessibilityLabel="Call" style={styles.agentBtn}>
                                     <Ionicons name="call-outline" size={hp(2.5)} color={colors.textInverse} />
-                                    </TouchableOpacity>
+                                    </Touchable>
                                 </View>
                             </View>
                         </>
@@ -157,13 +157,13 @@ const HomeScreen = () => {
             return (
                 <View style={styles.galleryContainer}>
                     {galleryImages.map((img, index) => (
-                        <TouchableOpacity accessibilityRole="button" accessibilityLabel={`View photo ${index + 1}`} 
+                        <Touchable accessibilityRole="button" accessibilityLabel={`View photo ${index + 1}`} 
                             key={index} 
                             onPress={() => openImageViewer(index)}
                             activeOpacity={0.8}
                         >
                             <Image source={{ uri: img }} style={styles.galleryImage} />
-                        </TouchableOpacity>
+                        </Touchable>
                     ))}
                 </View>
             );
@@ -207,20 +207,21 @@ const HomeScreen = () => {
             onRequestClose={() => setIsViewerVisible(false)}
         >
             <View style={styles.modalContainer}>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close photo viewer" 
+                <Touchable accessibilityRole="button" accessibilityLabel="Close photo viewer" 
                     style={styles.closeButton} 
                     onPress={() => setIsViewerVisible(false)}
                 >
                     <Ionicons name="close" size={hp(4)} color={colors.textInverse} />
-                </TouchableOpacity>
+                </Touchable>
 
                 <FlatList 
+                    key={winWidth}
                     data={galleryImages}
                     horizontal
                     pagingEnabled
                     initialScrollIndex={selectedImageIndex}
                     getItemLayout={(data, index) => (
-                        {length: SCREEN_WIDTH, offset: SCREEN_WIDTH * index, index}
+                        {length: winWidth, offset: winWidth * index, index}
                     )}
                     showsHorizontalScrollIndicator={false}
                     keyExtractor={(_, index) => index.toString()}
@@ -237,18 +238,18 @@ const HomeScreen = () => {
             </View>
         </Modal>
 
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
+        <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
           
           {/* Main Image Header */}
           <ImageBackground source={{ uri: item.image }} style={styles.detailsImage} contentFit="cover">
             <View style={styles.detailsHeaderIcons}>
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.iconCircle} onPress={onBack}>
+              <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.iconCircle} onPress={onBack}>
                 <Ionicons name="arrow-back" size={hp(3)} color={colors.text} />
-              </TouchableOpacity>
+              </Touchable>
               <View style={{ flexDirection: 'row', gap: wp(3) }}>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.iconCircle}>
+                <Touchable accessibilityRole="button" accessibilityLabel="Share" style={styles.iconCircle}>
                   <Ionicons name="share-social-outline" size={hp(3)} color={colors.text} />
-                </TouchableOpacity>
+                </Touchable>
               </View>
             </View>
           </ImageBackground>
@@ -279,7 +280,7 @@ const HomeScreen = () => {
               {/* Tabs */}
               <View style={styles.tabContainer}>
                  {tabs.map(tab => (
-                    <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
+                    <Touchable accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
                       key={tab} 
                       style={[styles.tabItem, activeTab === tab && { borderBottomColor: colors.primaryText, borderBottomWidth: 3 }]}
                       onPress={() => setActiveTab(tab)}
@@ -287,7 +288,7 @@ const HomeScreen = () => {
                       <Text style={[styles.tabText, activeTab === tab ? { color: colors.primaryText, fontWeight: '700' } : { color: colors.textTertiary }]}>
                           {tab}
                       </Text>
-                    </TouchableOpacity>
+                    </Touchable>
                  ))}
               </View>
 
@@ -295,7 +296,7 @@ const HomeScreen = () => {
               {renderContent()}
 
           </View>
-        </ScrollView>
+        </ColumnScrollView>
 
         {/* Bottom Footer - Button Changes based on Type */}
         <View style={styles.footerBar}>
@@ -306,12 +307,12 @@ const HomeScreen = () => {
                  {item.type !== 'Scholarship' && <Text style={{ fontSize: hp(1.6), fontWeight: '400' }}> /month</Text>}
               </Text>
            </View>
-           <TouchableOpacity accessibilityRole="button" style={[styles.bookBtn, { backgroundColor: colors.primary }]}>
+           <Touchable accessibilityRole="button" style={[styles.bookBtn, { backgroundColor: colors.primary }]}>
               {/* Conditional Button Text */}
               <Text style={styles.bookBtnText}>
                   {item.type === 'Scholarship' ? 'Apply' : 'Chat'}
               </Text>
-           </TouchableOpacity>
+           </Touchable>
         </View>
       </View>
     );
@@ -320,8 +321,8 @@ const HomeScreen = () => {
   // MAIN RENDER (Conditional)  
   if (selectedProperty) {
     return (
-      <SafeAreaView style={styles.container}>
-         <View style={{ paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, flex: 1 }}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+         <View style={{ flex: 1 }}>
             <PropertyDetailsScreen item={selectedProperty} onBack={() => setSelectedProperty(null)} />
          </View>
       </SafeAreaView>
@@ -330,7 +331,7 @@ const HomeScreen = () => {
 
 
   const renderRecommendedCard = ({ item }) => (
-    <TouchableOpacity accessibilityRole="button" 
+    <Touchable accessibilityRole="button" 
       style={styles.cardContainer} 
       activeOpacity={0.9} 
       onPress={() => setSelectedProperty(item)} 
@@ -360,11 +361,11 @@ const HomeScreen = () => {
            )}
         </View>
       </View>
-    </TouchableOpacity>
+    </Touchable>
   );
 
   const renderNearbyCard = ({ item }) => (
-    <TouchableOpacity accessibilityRole="button" 
+    <Touchable accessibilityRole="button" 
       style={styles.nearbyContainer} 
       activeOpacity={0.9}
       onPress={() => setSelectedProperty(item)} 
@@ -391,13 +392,13 @@ const HomeScreen = () => {
             {item.type === 'Scholarship' ? item.price : `₱${item.price}`}
          </Text>
       </View>
-    </TouchableOpacity>
+    </Touchable>
   );
 
   const renderCategory = ({ item }) => {
     const isActive = activeCategory === item.name;
     return (
-      <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: isActive }} 
+      <Touchable accessibilityRole="button" accessibilityState={{ selected: isActive }} 
         style={styles.categoryItem} 
         onPress={() => setActiveCategory(item.name)}
       >
@@ -405,14 +406,14 @@ const HomeScreen = () => {
           <FontAwesome5 name={item.icon} size={hp(2.5)} color={isActive ? colors.textInverse : colors.textSecondary} />
         </View>
         <Text style={[styles.categoryText, isActive && { color: colors.primaryText, fontWeight: '700' }]}>{item.name}</Text>
-      </TouchableOpacity>
+      </Touchable>
     );
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={{ paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, flex: 1 }}>
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+      <View style={{ flex: 1 }}>
+        <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
           
           {/* Header */}
           <View style={styles.header}>
@@ -453,7 +454,7 @@ const HomeScreen = () => {
           {/* Recommended */}
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.primaryText }]}>Recommended {activeCategory}s</Text>
-            <TouchableOpacity accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></TouchableOpacity>
+            <Touchable accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></Touchable>
           </View>
           <FlatList 
             horizontal
@@ -467,13 +468,13 @@ const HomeScreen = () => {
           {/* Nearby */}
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.primaryText }]}>Nearby {activeCategory}s</Text>
-            <TouchableOpacity accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></TouchableOpacity>
+            <Touchable accessibilityRole="button"><Text style={[styles.seeAllText, { color: colors.accentText }]}>See all</Text></Touchable>
           </View>
           <View style={styles.nearbyList}>
             {nearbyData.map((prop) => (<View key={prop.id}>{renderNearbyCard({item: prop})}</View>))}
           </View>
 
-        </ScrollView>
+        </ColumnScrollView>
       </View>
     </SafeAreaView>
   );

@@ -2,11 +2,9 @@ import React, { useState, useCallback, memo } from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
   StyleSheet,
   ScrollView,
-  Dimensions,
-  LayoutAnimation,
+    LayoutAnimation,
   Platform,
   UIManager
 } from 'react-native';
@@ -18,19 +16,23 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 // --- HELPERS IMPORT ---
 import { hp, wp } from '../../helpers/common';
 import { BUSINESS_CATEGORIES, POPULAR_BUSINESSES, BUSINESS_SETUP_STAGES } from '../../constants/businessData';
-import { useColors, useStyles } from '../../hooks/use-colors'; 
+import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { useLayout } from '../../hooks/use-layout'; 
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
-const { width } = Dimensions.get('window');
 
 
 // --- DATA ---
 
 
 const BusinessListScreen = () => {
+  const { width: winWidth, maxContentWidth } = useLayout();
+  const contentWidth = Math.min(winWidth, maxContentWidth ?? winWidth);
   const colors = useColors();
   const styles = useStyles(makeStyles);
   const router = useRouter(); 
@@ -65,10 +67,10 @@ const BusinessListScreen = () => {
   }
 
   return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <Stack.Screen options={{ headerShown: false }} />
 
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(15) }}>
+        <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(15) }}>
           
           <View style={styles.headerBox}>
             <Text style={styles.title}>BUSINESS</Text>
@@ -81,12 +83,12 @@ const BusinessListScreen = () => {
             </View>
             <View style={styles.gridContainer}>
               {BUSINESS_CATEGORIES.map((cat) => (
-                <TouchableOpacity accessibilityRole="button" style={styles.catItem} key={cat.id} onPress={() => router.push(cat.route)}>
+                <Touchable accessibilityRole="button" style={styles.catItem} key={cat.id} onPress={() => router.push(cat.route)}>
                   <View style={styles.catCircle}>
                     <Image source={{ uri: cat.img }} style={styles.catImage} contentFit="contain" />
                   </View>
                   <Text style={styles.catName}>{cat.name}</Text>
-                </TouchableOpacity>
+                </Touchable>
               ))}
             </View>
           </View>
@@ -95,16 +97,16 @@ const BusinessListScreen = () => {
           <View style={styles.sectionContainer}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.sectionLabel}>POPULAR BUSINESSES</Text>
-              <TouchableOpacity accessibilityRole="button" onPress={toggleShowAll} style={styles.toggleBtn}>
+              <Touchable accessibilityRole="button" onPress={toggleShowAll} style={styles.toggleBtn}>
                 <Text style={styles.moreText}>{showAll ? 'Show Less' : 'Show All'}</Text>
                 <Ionicons name={showAll ? "chevron-up" : "chevron-forward"} size={16} color={colors.primaryText} />
-              </TouchableOpacity>
+              </Touchable>
             </View>
 
             <ScrollView 
               horizontal={!showAll}
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={!showAll ? { paddingHorizontal: (width - (width * 0.82)) / 2 } : { paddingHorizontal: wp(5) }}
+              contentContainerStyle={!showAll ? { paddingHorizontal: Math.max(wp(5), (contentWidth - Math.min(contentWidth * 0.82, 360)) / 2) } : { paddingHorizontal: wp(5) }}
             >
               <View style={showAll ? styles.verticalList : { flexDirection: 'row' }}>
                 {displayedBusinesses.map((item) => (
@@ -129,7 +131,7 @@ const BusinessListScreen = () => {
               </View>
               <View style={styles.favListContainer}>
                 {favorites.map((fav) => (
-                  <TouchableOpacity accessibilityRole="button" 
+                  <Touchable accessibilityRole="button" 
                     key={fav.id} 
                     style={styles.favListItem}
                     onPress={() => setSelectedProperty(fav)}
@@ -139,10 +141,10 @@ const BusinessListScreen = () => {
                         <Text style={styles.favListTitle}>{fav.name}</Text>
                         <Text style={styles.favListSub}>{fav.category}</Text>
                     </View>
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove from saved places" style={styles.removeBtn} onPress={() => toggleFavorite(fav)}>
+                    <Touchable accessibilityRole="button" accessibilityLabel="Remove from saved places" style={styles.removeBtn} onPress={() => toggleFavorite(fav)}>
                         <Ionicons name="trash-outline" size={18} color={colors.textInverse} />
-                    </TouchableOpacity>
-                  </TouchableOpacity>
+                    </Touchable>
+                  </Touchable>
                 ))}
               </View>
             </View>
@@ -185,7 +187,7 @@ const BusinessListScreen = () => {
               })}
             </View>
           </View>
-        </ScrollView>
+        </ColumnScrollView>
       </SafeAreaView>
   );
 };
@@ -196,7 +198,7 @@ const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical 
   const colors = useColors();
   const styles = useStyles(makeStyles);
   return (
-  <TouchableOpacity accessibilityRole="button" 
+  <Touchable accessibilityRole="button" 
     style={[styles.popularCard, isVertical && styles.verticalCard]} 
     onPress={onPress}
   >
@@ -205,15 +207,15 @@ const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical 
       <View style={[styles.statusBadge, { backgroundColor: item.isOpen ? colors.successFill : colors.accent }]}>
           <Text style={styles.statusText}>{item.isOpen ? 'OPEN' : 'CLOSED'}</Text>
       </View>
-      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.heartBtn} onPress={() => toggleFavorite(item)}>
+      <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.heartBtn} onPress={() => toggleFavorite(item)}>
         <Ionicons name={isLiked ? "heart" : "heart-outline"} size={22} color={isLiked ? colors.accentText : colors.text} />
-      </TouchableOpacity>
+      </Touchable>
     </View>
     <View style={styles.popularInfo}>
       <Text style={styles.popularName}>{item.name}</Text>
       <Text style={styles.popularSubtext}>{item.category} • {item.address}</Text>
     </View>
-  </TouchableOpacity>
+  </Touchable>
 );
 });
 
@@ -221,16 +223,16 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => {
   const colors = useColors();
   const styles = useStyles(makeStyles);
   return (
-  <SafeAreaView style={styles.container} edges={['top']}>
-    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
+  <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+    <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
       <View style={styles.detailsHeader}>
         <Image source={{ uri: item.image }} style={styles.detailsMainImg} />
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backCircle} onPress={onBack}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Go back" style={styles.backCircle} onPress={onBack}>
           <Ionicons name="arrow-back" size={24} color={colors.text} />
-        </TouchableOpacity>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.detailsHeart} onPress={() => toggleFavorite(item)}>
+        </Touchable>
+        <Touchable accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.detailsHeart} onPress={() => toggleFavorite(item)}>
           <Ionicons name={isLiked ? "heart" : "heart-outline"} size={24} color={isLiked ? colors.accentText : colors.text} />
-        </TouchableOpacity>
+        </Touchable>
       </View>
 
       <View style={styles.detailsContent}>
@@ -255,16 +257,16 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => {
           Discover this beautiful {item.category} in the heart of Indang. Perfect for those looking for quality, comfort, and a great location. <Text style={{color: colors.primaryText, fontWeight: 'bold'}}>Read more</Text>
         </Text>
       </View>
-    </ScrollView>
+    </ColumnScrollView>
 
     <View style={styles.footer}>
       <View>
         <Text style={styles.priceLabel}>Total Price</Text>
         <Text style={styles.priceValue}>{item.price} <Text style={styles.pricePeriod}>/month</Text></Text>
       </View>
-      <TouchableOpacity accessibilityRole="button" style={styles.bookBtn}>
+      <Touchable accessibilityRole="button" style={styles.bookBtn}>
         <Text style={styles.bookBtnText}>Book Now</Text>
-      </TouchableOpacity>
+      </Touchable>
     </View>
   </SafeAreaView>
 );
@@ -282,7 +284,7 @@ const Feature = ({ icon, label }) => {
 };
 
 // --- STYLES ---
-const makeStyles = (colors) => StyleSheet.create({
+const makeStyles = (colors, layout) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   headerBox: { padding: wp(6), alignItems: 'center' },
   title: { fontSize: wp(7), fontWeight: '900', color: colors.primaryText },
@@ -295,7 +297,7 @@ const makeStyles = (colors) => StyleSheet.create({
   catImage: { width: wp(9), height: wp(9) },
   catName: { marginTop: hp(0.8), fontSize: wp(2.6), fontWeight: '600', color: colors.text, textAlign: 'center' },
   
-  popularCard: { width: width * 0.82, marginRight: wp(4), borderRadius: wp(6), backgroundColor: colors.surface, elevation: 4, overflow: 'hidden' },
+  popularCard: { width: Math.min(layout.width * 0.82, 360), marginRight: wp(4), borderRadius: wp(6), backgroundColor: colors.surface, elevation: 4, overflow: 'hidden' },
   verticalCard: { width: '100%', marginBottom: hp(2), marginRight: 0 },
   popularImage: { width: '100%', height: hp(22) },
   verticalImage: { height: hp(18) },

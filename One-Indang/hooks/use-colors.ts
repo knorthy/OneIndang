@@ -1,15 +1,21 @@
 import { useMemo } from 'react';
+import { useWindowDimensions } from 'react-native';
 
 import { palette, type Palette } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { layoutFor, type WindowLayout } from '@/hooks/use-layout';
 
 /** The semantic palette for the current appearance. */
 export function useColors(): Palette {
   return useColorScheme() === 'dark' ? palette.dark : palette.light;
 }
 
-/** Builds a screen's StyleSheet from the current palette; rebuilt only when the appearance changes. */
-export function useStyles<T>(make: (colors: Palette) => T): T {
+/**
+ * Builds a screen's StyleSheet from the current palette and window; rebuilt only when the
+ * appearance or the window size changes. `make(colors, layout)` may ignore the second argument.
+ */
+export function useStyles<T>(make: (colors: Palette, layout: WindowLayout) => T): T {
   const colors = useColors();
-  return useMemo(() => make(colors), [make, colors]);
+  const { width, height } = useWindowDimensions();
+  return useMemo(() => make(colors, layoutFor(width, height)), [make, colors, width, height]);
 }

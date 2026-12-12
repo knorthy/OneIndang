@@ -1,10 +1,7 @@
 import React, { useState, useRef, useMemo, useCallback } from "react";
 import {
-  SafeAreaView,
   View,
   Text,
-  TouchableOpacity,
-  ScrollView,
   Linking,
   Platform,
   TextInput,
@@ -29,6 +26,9 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function EmergencyScreen() {
   const colors = useColors();
@@ -88,14 +88,14 @@ export default function EmergencyScreen() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <Stack.Screen options={{ headerShown: false }} />
 
         <View style={styles.appHeader}>
           <Text style={styles.headerTitle}>Emergency</Text>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle}>
+          <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle}>
             <Ionicons name="notifications-outline" size={wp(6)} color={colors.primaryText} />
-          </TouchableOpacity>
+          </Touchable>
         </View>
 
         <View style={styles.searchSection}>
@@ -110,7 +110,7 @@ export default function EmergencyScreen() {
           </View>
         </View>
 
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollPadding}>
+        <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollPadding}>
           
           <View style={styles.mainCard}>
             <View style={styles.cardHeaderRow}>
@@ -136,12 +136,12 @@ export default function EmergencyScreen() {
                     </Text>
                   </View>
                   <View style={styles.rowActions}>
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.label}`} style={styles.actionIcon} onPress={() => dialNumber(item.rawNumber)}>
+                    <Touchable accessibilityRole="button" accessibilityLabel={`Call ${item.label}`} style={styles.actionIcon} onPress={() => dialNumber(item.rawNumber)}>
                       <Ionicons name="call" size={wp(4.5)} color={colors.accentText} />
-                    </TouchableOpacity>
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${item.label} number`} style={styles.actionIcon} onPress={() => copyToClipboard(item.number, item.label)}>
+                    </Touchable>
+                    <Touchable accessibilityRole="button" accessibilityLabel={`Copy ${item.label} number`} style={styles.actionIcon} onPress={() => copyToClipboard(item.number, item.label)}>
                       <Ionicons name="copy-outline" size={wp(4.5)} color={colors.primaryText} />
-                    </TouchableOpacity>
+                    </Touchable>
                   </View>
                 </View>
               ))}
@@ -149,23 +149,23 @@ export default function EmergencyScreen() {
           </View>
 
           <View style={styles.quickActionsRow}>
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.actionBox} 
               onPress={() => handleOpenSheet("hospitals")}
             >
               <MaterialCommunityIcons name="hospital-building" size={wp(8)} color={colors.teal} />
               <Text style={styles.actionBoxText}>Hospitals</Text>
-            </TouchableOpacity>
+            </Touchable>
 
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.actionBox} 
               onPress={() => handleOpenSheet("fire")}
             >
               <MaterialIcons name="local-fire-department" size={wp(8)} color={colors.teal} />
               <Text style={styles.actionBoxText}>Fire Protection</Text>
-            </TouchableOpacity>
+            </Touchable>
           </View>
-        </ScrollView>
+        </ColumnScrollView>
 
         <BottomSheet
           ref={bottomSheetRef}

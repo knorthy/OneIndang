@@ -1,9 +1,10 @@
 import React, { useCallback, useMemo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { hp, wp } from '../helpers/common';
 import { useColors, useStyles } from '../hooks/use-colors';
+import Touchable from './Touchable';
 
 const UserProfileSheet = React.forwardRef(
   ({ onEditProfile, onLogout }, ref) => {
@@ -31,7 +32,7 @@ const UserProfileSheet = React.forwardRef(
       >
         <BottomSheetView style={styles.container}>
           
-          <TouchableOpacity accessibilityRole="button"
+          <Touchable accessibilityRole="button"
             style={styles.button}
             onPress={handleEditPress}
             activeOpacity={0.7}
@@ -43,9 +44,9 @@ const UserProfileSheet = React.forwardRef(
               style={styles.icon}
             />
             <Text style={styles.buttonText}>Edit Profile</Text>
-          </TouchableOpacity>
+          </Touchable>
 
-          <TouchableOpacity accessibilityRole="button"
+          <Touchable accessibilityRole="button"
             style={[styles.button, styles.logoutButton]}
             onPress={handleLogoutPress}
             activeOpacity={0.7}
@@ -57,7 +58,7 @@ const UserProfileSheet = React.forwardRef(
               style={styles.icon}
             />
             <Text style={[styles.buttonText, styles.logoutText]}>Logout</Text>
-          </TouchableOpacity>
+          </Touchable>
           
         </BottomSheetView>
       </BottomSheet>

@@ -3,12 +3,10 @@ import {
   View, 
   Text, 
   TextInput, 
-  TouchableOpacity, 
   StatusBar,
   Platform,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
-  ScrollView,
   Keyboard
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons'; 
@@ -18,7 +16,9 @@ import stylesMaker from '../../styles/loginStyles';
 import { auth } from '../../services/supabase';
 import { showToast } from '../../components/Toast';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useColors, useStyles } from '../../hooks/use-colors'; // Added useLocalSearchParams
+import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView'; // Added useLocalSearchParams
 
 export default function LoginScreen() {
   const colors = useColors();
@@ -96,9 +96,9 @@ export default function LoginScreen() {
             
           {/* Header */}
           <View style={styles.header}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
               <Ionicons name="chevron-back" size={hp(3.5)} color={colors.text} />
-            </TouchableOpacity>
+            </Touchable>
           </View>
 
           {/* Title */}
@@ -112,7 +112,7 @@ export default function LoginScreen() {
             style={{ flex: 1 }} 
             keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
           >
-            <ScrollView 
+            <ColumnScrollView 
               contentContainerStyle={[
                 styles.scrollContent, 
                 { flexGrow: 1, paddingBottom: 50 } 
@@ -150,7 +150,7 @@ export default function LoginScreen() {
                       onChangeText={setPassword}
                       secureTextEntry={!showPassword}
                     />
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} 
+                    <Touchable accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} 
                       onPress={() => setShowPassword(!showPassword)}
                       style={styles.eyeIcon}
                     >
@@ -159,13 +159,13 @@ export default function LoginScreen() {
                         size={hp(2.5)} 
                         color={colors.text} 
                       />
-                    </TouchableOpacity>
+                    </Touchable>
                   </View>
                 </View>
 
                 {/* Options Row */}
                 <View style={styles.optionsRow}>
-                  <TouchableOpacity accessibilityRole="checkbox" accessibilityState={{ checked: rememberMe }} accessibilityLabel="Remember me" 
+                  <Touchable accessibilityRole="checkbox" accessibilityState={{ checked: rememberMe }} accessibilityLabel="Remember me" 
                     style={styles.checkboxContainer} 
                     onPress={() => setRememberMe(!rememberMe)}
                   >
@@ -173,11 +173,11 @@ export default function LoginScreen() {
                       {rememberMe && <Ionicons name="checkmark" size={hp(1.8)} color={colors.textInverse} />}
                     </View>
                     <Text style={styles.rememberText}>Remember me</Text>
-                  </TouchableOpacity>
+                  </Touchable>
 
-                  <TouchableOpacity accessibilityRole="button" onPress={() => router.push('/forgotpassword')}>
+                  <Touchable accessibilityRole="button" onPress={() => router.push('/forgotpassword')}>
                     <Text style={styles.forgotText}>Forgot Password?</Text>
-                  </TouchableOpacity>
+                  </Touchable>
                 </View>
               </View>
 
@@ -190,7 +190,7 @@ export default function LoginScreen() {
                     bottom: 'auto'
                   }
               ]}>
-                <TouchableOpacity accessibilityRole="button" 
+                <Touchable accessibilityRole="button" 
                   style={[styles.continueButton, isLoading && { opacity: 0.6 }]} 
                   onPress={handleLogin}
                   disabled={isLoading}
@@ -198,10 +198,10 @@ export default function LoginScreen() {
                   <Text style={styles.continueButtonText}>
                     {isLoading ? 'Signing In...' : 'Continue'}
                   </Text>
-                </TouchableOpacity>
+                </Touchable>
               </View>
 
-            </ScrollView>
+            </ColumnScrollView>
           </KeyboardAvoidingView>
 
         </View>

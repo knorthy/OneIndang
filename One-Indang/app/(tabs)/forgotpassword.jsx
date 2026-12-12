@@ -3,12 +3,10 @@ import {
   View, 
   Text, 
   TextInput, 
-  TouchableOpacity, 
   StatusBar,
   Platform,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
-  ScrollView,
   Keyboard
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons'; 
@@ -19,6 +17,8 @@ import { auth } from '../../services/supabase';
 import { showToast } from '../../components/Toast';
 import { useRouter } from 'expo-router';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
 
 export default function ForgotPasswordScreen() {
   const colors = useColors();
@@ -81,9 +81,9 @@ export default function ForgotPasswordScreen() {
             
           {/* Header */}
           <View style={styles.header}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
               <Ionicons name="chevron-back" size={hp(3.5)} color={colors.text} />
-            </TouchableOpacity>
+            </Touchable>
           </View>
 
           {/* Title */}
@@ -101,7 +101,7 @@ export default function ForgotPasswordScreen() {
             style={{ flex: 1 }} 
             keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
           >
-            <ScrollView 
+            <ColumnScrollView 
               contentContainerStyle={[
                 styles.scrollContent, 
                 { flexGrow: 1, paddingBottom: 50 } 
@@ -164,14 +164,14 @@ export default function ForgotPasswordScreen() {
               ]}>
                 {emailSent ? (
                   <>
-                    <TouchableOpacity accessibilityRole="button" 
+                    <Touchable accessibilityRole="button" 
                       style={styles.continueButton} 
                       onPress={() => router.replace('/login')}
                     >
                       <Text style={styles.continueButtonText}>Back to Login</Text>
-                    </TouchableOpacity>
+                    </Touchable>
 
-                    <TouchableOpacity accessibilityRole="button" 
+                    <Touchable accessibilityRole="button" 
                       style={styles.backToLoginButton}
                       onPress={() => {
                         setEmailSent(false);
@@ -179,11 +179,11 @@ export default function ForgotPasswordScreen() {
                       }}
                     >
                       <Text style={styles.backToLoginText}>Try a different email</Text>
-                    </TouchableOpacity>
+                    </Touchable>
                   </>
                 ) : (
                   <>
-                    <TouchableOpacity accessibilityRole="button" 
+                    <Touchable accessibilityRole="button" 
                       style={[styles.continueButton, isLoading && { opacity: 0.6 }]} 
                       onPress={handleResetPassword}
                       disabled={isLoading}
@@ -191,19 +191,19 @@ export default function ForgotPasswordScreen() {
                       <Text style={styles.continueButtonText}>
                         {isLoading ? 'Sending...' : 'Send Reset Link'}
                       </Text>
-                    </TouchableOpacity>
+                    </Touchable>
 
-                    <TouchableOpacity accessibilityRole="button" 
+                    <Touchable accessibilityRole="button" 
                       style={styles.backToLoginButton}
                       onPress={() => router.replace('/login')}
                     >
                       <Text style={styles.backToLoginText}>Back to Login</Text>
-                    </TouchableOpacity>
+                    </Touchable>
                   </>
                 )}
               </View>
 
-            </ScrollView>
+            </ColumnScrollView>
           </KeyboardAvoidingView>
 
         </View>

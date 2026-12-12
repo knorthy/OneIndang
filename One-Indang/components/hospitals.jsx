@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, Alert } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { wp, hp } from '../helpers/common';
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { useColors, useStyles } from '../hooks/use-colors';
+import Touchable from './Touchable';
 
 const HospitalsContent = ({ onCall, onClose }) => {
   const colors = useColors();
@@ -36,9 +37,9 @@ const HospitalsContent = ({ onCall, onClose }) => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Indang Medical</Text>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose}>
           <Ionicons name="close" size={wp(7)} color={colors.text} />
-        </TouchableOpacity>
+        </Touchable>
       </View>
       <BottomSheetScrollView showsVerticalScrollIndicator={false}>
         {data.map((item, idx) => (
@@ -49,12 +50,12 @@ const HospitalsContent = ({ onCall, onClose }) => {
               <View key={i} style={styles.numberRow}>
                 <Text style={styles.numberText}>{num}</Text>
                 <View style={styles.actions}>
-                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.title} ${num}`} onPress={() => onCall(num)}>
+                  <Touchable accessibilityRole="button" accessibilityLabel={`Call ${item.title} ${num}`} onPress={() => onCall(num)}>
                     <Ionicons name="call" size={wp(5.5)} color={colors.teal} style={{marginRight: 15}} />
-                  </TouchableOpacity>
-                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${num}`} onPress={() => copyToClipboard(num)}>
+                  </Touchable>
+                  <Touchable accessibilityRole="button" accessibilityLabel={`Copy ${num}`} onPress={() => copyToClipboard(num)}>
                     <Ionicons name="copy-outline" size={wp(5.5)} color={colors.text} />
-                  </TouchableOpacity>
+                  </Touchable>
                 </View>
               </View>
             ))}

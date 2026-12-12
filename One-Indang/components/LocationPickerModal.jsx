@@ -3,7 +3,6 @@ import {
   View,
   Text,
   Modal,
-  TouchableOpacity,
   StyleSheet,
   TextInput,
   FlatList,
@@ -19,6 +18,7 @@ import { hp, wp } from '../helpers/common';
 import { PLACES_API_KEY } from '../services/transportService';
 import { popularDestinations } from '../constants/popularDestinations';
 import { useColors, useStyles } from '../hooks/use-colors';
+import Touchable from './Touchable';
 
 const INDANG_CENTER = {
   latitude: 14.1947,
@@ -283,7 +283,7 @@ export default function LocationPickerModal({
 
   // Render search result item
   const renderResultItem = ({ item }) => (
-    <TouchableOpacity accessibilityRole="button" 
+    <Touchable accessibilityRole="button" 
       style={styles.resultItem}
       onPress={() => handleSelectResult(item)}
     >
@@ -305,7 +305,7 @@ export default function LocationPickerModal({
           <Text style={styles.localBadgeText}>Local</Text>
         </View>
       )}
-    </TouchableOpacity>
+    </Touchable>
   );
 
   // Render popular destinations grid
@@ -317,7 +317,7 @@ export default function LocationPickerModal({
         numColumns={2}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-          <TouchableOpacity accessibilityRole="button" 
+          <Touchable accessibilityRole="button" 
             style={styles.popularItem}
             onPress={() => handleSelectResult({ ...item, isLocal: true })}
           >
@@ -326,7 +326,7 @@ export default function LocationPickerModal({
             </View>
             <Text style={styles.popularName} numberOfLines={2}>{item.name}</Text>
             <Text style={styles.popularCategory}>{item.category}</Text>
-          </TouchableOpacity>
+          </Touchable>
         )}
         scrollEnabled={false}
       />
@@ -343,9 +343,9 @@ export default function LocationPickerModal({
       <View style={styles.container}>
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.backButton}>
+          <Touchable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.backButton}>
             <Icon name="arrow-back" size={24} color={colors.primaryText} />
-          </TouchableOpacity>
+          </Touchable>
           <Text style={styles.headerTitle}>
             Select {type === 'origin' ? 'Starting Point' : 'Destination'}
           </Text>
@@ -366,7 +366,7 @@ export default function LocationPickerModal({
               placeholderTextColor={colors.textTertiary}
             />
             {searchQuery.length > 0 && (
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" 
+              <Touchable accessibilityRole="button" accessibilityLabel="Clear search" 
                 onPress={() => {
                   setSearchQuery('');
                   setSearchResults([]);
@@ -374,17 +374,17 @@ export default function LocationPickerModal({
                 }}
               >
                 <Icon name="close" size={20} color={colors.textSecondary} />
-              </TouchableOpacity>
+              </Touchable>
             )}
           </View>
           
           {type === 'origin' && (
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Use my current location" 
+            <Touchable accessibilityRole="button" accessibilityLabel="Use my current location" 
               style={styles.currentLocationButton}
               onPress={handleGetCurrentLocation}
             >
               <Icon name="my-location" size={20} color={colors.accentText} />
-            </TouchableOpacity>
+            </Touchable>
           )}
         </View>
 
@@ -467,13 +467,13 @@ export default function LocationPickerModal({
                 )}
               </View>
             </View>
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
               style={styles.confirmButton}
               onPress={handleConfirm}
             >
               <Text style={styles.confirmButtonText}>Confirm</Text>
               <Icon name="check" size={20} color={colors.textInverse} />
-            </TouchableOpacity>
+            </Touchable>
           </View>
         )}
       </View>

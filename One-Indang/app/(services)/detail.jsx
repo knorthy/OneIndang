@@ -1,9 +1,6 @@
 import React from 'react';
 import { 
-  SafeAreaView, 
-  ScrollView, 
   StatusBar,
-  TouchableOpacity,
   View,
   Text
 } from 'react-native';
@@ -13,6 +10,9 @@ import { hp, wp } from '../../helpers/common';
 import makeStyles from '../../styles/detailStyles';
 import { SERVICES_DB } from '../../constants/detailData';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ServiceDetailScreen() {
   const colors = useColors();
@@ -22,27 +22,27 @@ export default function ServiceDetailScreen() {
 
   if (!data) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <Text style={{padding: wp(5)}}>Service not found.</Text>
-        <TouchableOpacity accessibilityRole="button" onPress={() => router.back()}><Text style={{color: colors.primaryText}}>Go Back</Text></TouchableOpacity>
+        <Touchable accessibilityRole="button" onPress={() => router.back()}><Text style={{color: colors.primaryText}}>Go Back</Text></Touchable>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={hp(3)} color={colors.text} />
-        </TouchableOpacity>
+        </Touchable>
         <Text style={styles.headerTitle} numberOfLines={1}>{data.title}</Text>
         <View style={{ width: wp(10) }} />
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ColumnScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         {/* Office Info Card */}
         <View style={styles.card}>
@@ -144,13 +144,13 @@ export default function ServiceDetailScreen() {
         )}
 
         <View style={{height: hp(12)}} />
-      </ScrollView>
+      </ColumnScrollView>
 
       {/* Apply Button */}
       <View style={styles.footer}>
-        <TouchableOpacity accessibilityRole="button" style={styles.applyButton}>
+        <Touchable accessibilityRole="button" style={styles.applyButton}>
           <Text style={styles.applyButtonText}>Apply Now</Text>
-        </TouchableOpacity>
+        </Touchable>
       </View>
 
     </SafeAreaView>

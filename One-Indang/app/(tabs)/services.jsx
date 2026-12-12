@@ -2,10 +2,7 @@ import React, { useState } from 'react';
 import { 
   Text, 
   View, 
-  ScrollView, 
   TextInput, 
-  TouchableOpacity, 
-  SafeAreaView, 
   StatusBar,
 } from 'react-native';
 import { router } from 'expo-router'; 
@@ -14,6 +11,9 @@ import { hp, wp } from '../../helpers/common';
 import { styles as stylesMaker } from '../../styles/servicesStyles';
 import { E_SERVICES, FEATURED_SERVICES, POPULAR_SERVICES, SERVICE_GUIDES } from '../../constants/servicesData';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ServicesScreen() {
   const colors = useColors();
@@ -47,19 +47,19 @@ export default function ServicesScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       {/* Note: We removed Stack.Screen here because _layout handles it now */}
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
       
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Services</Text>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn}>
           <Ionicons name="notifications-outline" size={hp(3)} color={colors.primaryText} />
-        </TouchableOpacity>
+        </Touchable>
       </View>
 
-      <ScrollView 
+      <ColumnScrollView 
         showsVerticalScrollIndicator={false} 
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -75,9 +75,9 @@ export default function ServicesScreen() {
             onChangeText={text => setSearchQuery(text)}
           />
           {searchQuery.length > 0 && (
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
                <Ionicons name="close-circle" size={hp(2.5)} color={colors.textTertiary} />
-            </TouchableOpacity>
+            </Touchable>
           )}
         </View>
 
@@ -90,7 +90,7 @@ export default function ServicesScreen() {
             )}
 
             {filteredPopular.map((service) => (
-              <TouchableOpacity accessibilityRole="button" 
+              <Touchable accessibilityRole="button" 
                 key={service.id} 
                 style={styles.card}
                 onPress={() => router.push({
@@ -105,7 +105,7 @@ export default function ServicesScreen() {
                   <Text style={styles.cardTitle}>{service.title}</Text>
                   <Text style={styles.cardSubtitle}>{service.subtitle}</Text>
                 </View>
-              </TouchableOpacity>
+              </Touchable>
             ))}
           </View>
         )}
@@ -119,12 +119,12 @@ export default function ServicesScreen() {
             )}
             <View style={styles.eServicesGrid}>
               {filteredEServices.map((item) => (
-                <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.eServiceItem}>
+                <Touchable accessibilityRole="button" key={item.id} style={styles.eServiceItem}>
                   <View style={[styles.iconBox, { backgroundColor: colors[item.tone + 'Soft'] }]}>
                     <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={colors[item.tone + 'Text']} />
                   </View>
                   <Text style={styles.gridLabel}>{item.title}</Text>
-                </TouchableOpacity>
+                </Touchable>
               ))}
               {/* Spacer views to keep grid alignment if filtering leaves gaps (optional, but good for flex) */}
               {filteredEServices.length === 1 && <View style={{width: wp(28)}} />} 
@@ -143,7 +143,7 @@ export default function ServicesScreen() {
             
             <View style={styles.featuredGrid}>
               {filteredFeatured.map((item) => (
-                <TouchableOpacity accessibilityRole="button" 
+                <Touchable accessibilityRole="button" 
                   key={item.id} 
                   style={styles.featuredCard}
                   onPress={() => router.push({ pathname: '/(services)/detail', params: { id: item.id } })}
@@ -152,7 +152,7 @@ export default function ServicesScreen() {
                       {renderIcon(item.library, item.icon, hp(3.5), colors[item.tone + 'Text'])}
                    </View>
                    <Text style={styles.featuredTitle}>{item.title}</Text>
-                </TouchableOpacity>
+                </Touchable>
               ))}
               {/* Keep grid aligned if only 1 item matches */}
               {filteredFeatured.length % 2 !== 0 && <View style={styles.featuredCardHidden} />}
@@ -170,7 +170,7 @@ export default function ServicesScreen() {
             
             <View style={styles.listContainer}>
               {filteredGuides.map((guide) => (
-                <TouchableOpacity accessibilityRole="button" 
+                <Touchable accessibilityRole="button" 
                   key={guide.id} 
                   style={styles.listItem}
                   onPress={() => router.push({
@@ -180,7 +180,7 @@ export default function ServicesScreen() {
                 >
                   <Text style={styles.listItemText}>{guide.title}</Text>
                   <Ionicons name="chevron-forward" size={hp(2.5)} color={colors.textSecondary} />
-                </TouchableOpacity>
+                </Touchable>
               ))}
             </View>
           </View>
@@ -199,7 +199,7 @@ export default function ServicesScreen() {
         )}
 
         <View style={{ height: hp(10) }} />
-      </ScrollView>
+      </ColumnScrollView>
     </SafeAreaView>
   );
 }

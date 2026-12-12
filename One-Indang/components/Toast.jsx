@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, Animated, StyleSheet } from 'react-native';
+import { View, Text, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useStyles } from '../hooks/use-colors';
+import Touchable from './Touchable';
 
 let showToastFunction = null;
 
@@ -43,9 +44,9 @@ const Toast = () => {
     <Animated.View accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.toastContainer, { transform: [{ translateY: slideAnim }] }]}>
       <View style={styles.toastContent}>
         <Text style={styles.toastText}>{message}</Text>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={hide} style={styles.closeButton}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={hide} style={styles.closeButton}>
           <Ionicons name="close" size={20} color={colors.textInverse} />
-        </TouchableOpacity>
+        </Touchable>
       </View>
     </Animated.View>
   );

@@ -1,9 +1,8 @@
-import { StyleSheet, Dimensions, Platform } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { hp, wp } from '../helpers/common';
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-const makeStyles = (colors) => StyleSheet.create({
+const makeStyles = (colors, layout) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.canvas },
   scrollContent: { paddingBottom: hp(5) },
 
@@ -89,7 +88,7 @@ const makeStyles = (colors) => StyleSheet.create({
   // IMAGE VIEWER MODAL STYLES
   modalContainer: { flex: 1, backgroundColor: colors.scrim, justifyContent: 'center', alignItems: 'center' },
   closeButton: { position: 'absolute', top: Platform.OS === 'ios' ? hp(6) : hp(3), right: wp(5), zIndex: 10, backgroundColor: colors.scrim, padding: 8, borderRadius: 50 },
-  fullScreenImageContainer: { width: SCREEN_WIDTH, height: SCREEN_HEIGHT, justifyContent: 'center', alignItems: 'center' },
+  fullScreenImageContainer: { width: layout.width, height: layout.height, justifyContent: 'center', alignItems: 'center' },
   fullScreenImage: { width: '100%', height: '80%' },
 
   // Review Styles
@@ -107,4 +106,4 @@ const makeStyles = (colors) => StyleSheet.create({
 
 });
 
-export { makeStyles as styles, SCREEN_WIDTH, SCREEN_HEIGHT };
+export { makeStyles as styles };

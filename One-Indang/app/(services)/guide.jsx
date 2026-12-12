@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { 
-  SafeAreaView, 
-  ScrollView, 
   StatusBar,
   Text,
-  TouchableOpacity,
   View,
   TextInput,
   Keyboard,
@@ -16,6 +13,9 @@ import { hp, wp } from '../../helpers/common';
 import makeStyles from '../../styles/guideStyles';
 import { GUIDE_DATA } from '../../constants/guideData';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function GuideScreen() {
   const colors = useColors();
@@ -63,9 +63,9 @@ export default function GuideScreen() {
 
   if (!data) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <View style={styles.header}>
-           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()}><Ionicons name="arrow-back" size={24} /></TouchableOpacity>
+           <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()}><Ionicons name="arrow-back" size={24} /></Touchable>
            <Text style={{marginLeft: 10, fontSize: 16}}>Category "{categoryId}" not found</Text>
         </View>
       </SafeAreaView>
@@ -73,19 +73,19 @@ export default function GuideScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.surface} />
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={hp(3.5)} color={colors.primaryText} />
-        </TouchableOpacity>
+        </Touchable>
         <Text style={styles.headerTitle} numberOfLines={1}>{data.title}</Text>
         <View style={{ width: wp(8) }} /> 
       </View>
 
-      <ScrollView 
+      <ColumnScrollView 
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -102,9 +102,9 @@ export default function GuideScreen() {
             autoCorrect={false}
           />
           {searchText.length > 0 && (
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => { setSearchText(''); Keyboard.dismiss(); }}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => { setSearchText(''); Keyboard.dismiss(); }}>
                <Ionicons name="close-circle" size={hp(2.5)} color={colors.textTertiary} />
-            </TouchableOpacity>
+            </Touchable>
           )}
         </View>
 
@@ -116,7 +116,7 @@ export default function GuideScreen() {
 
             return (
               <View key={uniqueKey} style={styles.officeContainer}>
-                <TouchableOpacity accessibilityRole="button" 
+                <Touchable accessibilityRole="button" 
                   style={[styles.officeHeader, isExpanded && styles.officeHeaderExpanded]} 
                   onPress={() => toggleOffice(index)}
                   activeOpacity={0.7}
@@ -130,12 +130,12 @@ export default function GuideScreen() {
                       color={colors.text} 
                     />
                   )}
-                </TouchableOpacity>
+                </Touchable>
 
                 {isExpanded && (
                   <View style={styles.itemsContainer}>
                     {office.items.map((item, i) => (
-                      <TouchableOpacity accessibilityRole="button" 
+                      <Touchable accessibilityRole="button" 
                         key={i} 
                         style={styles.itemRow}
                         onPress={() => openPdf(item)}
@@ -145,7 +145,7 @@ export default function GuideScreen() {
                         </View>
                         <Text style={styles.itemText}>{item}</Text>
                         <Ionicons name="arrow-forward-outline" size={hp(2)} color={colors.textTertiary} style={{marginLeft: 'auto'}} />
-                      </TouchableOpacity>
+                      </Touchable>
                     ))}
                   </View>
                 )}
@@ -160,7 +160,7 @@ export default function GuideScreen() {
         )}
 
         <View style={{height: hp(5)}} />
-      </ScrollView>
+      </ColumnScrollView>
     </SafeAreaView>
   );
 }

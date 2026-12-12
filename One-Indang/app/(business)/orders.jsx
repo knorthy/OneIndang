@@ -1,11 +1,13 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { hp, wp } from '../../helpers/common';
 import { useCart } from '../../context/CartContext';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
 
 export default function OrdersScreen() {
   const colors = useColors();
@@ -16,20 +18,20 @@ export default function OrdersScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
+        <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
-        </TouchableOpacity>
+        </Touchable>
         <Text style={styles.headerTitle}>My Orders</Text>
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ColumnScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {orders.length === 0 ? (
           <View style={styles.emptyContainer}>
             <MaterialCommunityIcons name="receipt" size={64} color={colors.textTertiary} />
             <Text style={styles.emptyText}>No active orders yet.</Text>
-            <TouchableOpacity accessibilityRole="button" onPress={() => router.navigate('/(business)/foodtripind')} style={styles.browseBtn}>
+            <Touchable accessibilityRole="button" onPress={() => router.navigate('/(business)/foodtripind')} style={styles.browseBtn}>
                 <Text style={styles.browseText}>Browse Food</Text>
-            </TouchableOpacity>
+            </Touchable>
           </View>
         ) : (
           orders.map((order) => (
@@ -63,7 +65,7 @@ export default function OrdersScreen() {
             </View>
           ))
         )}
-      </ScrollView>
+      </ColumnScrollView>
     </SafeAreaView>
   );
 }

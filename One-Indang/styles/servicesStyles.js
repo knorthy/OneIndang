@@ -1,11 +1,10 @@
-import { StyleSheet, Platform, StatusBar } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { hp, wp } from '../helpers/common';
 
-const makeStyles = (colors) => StyleSheet.create({
+const makeStyles = (colors, layout) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   scrollContent: {
     paddingHorizontal: wp(5),
@@ -75,7 +74,7 @@ const makeStyles = (colors) => StyleSheet.create({
     flexWrap: 'wrap', // Allows wrapping if we search and match weird numbers
   },
   eServiceItem: {
-    width: wp(28),
+    width: '30%',
     alignItems: 'center',
     marginBottom: hp(2), // Added margin in case of wrapping
   },
@@ -103,7 +102,7 @@ const makeStyles = (colors) => StyleSheet.create({
     gap: wp(3),
   },
   featuredCard: {
-    width: wp(43),
+    width: layout.sizeClass === 'compact' ? '48%' : '31.5%',
     backgroundColor: colors.surfaceMuted,
     borderRadius: 16,
     padding: wp(4),
@@ -112,7 +111,7 @@ const makeStyles = (colors) => StyleSheet.create({
     justifyContent: 'space-between',
   },
   featuredCardHidden: {
-    width: wp(43), // Invisible spacer to keep alignment
+    width: layout.sizeClass === 'compact' ? '48%' : '31.5%',
     height: 0,
   },
   featuredIconContainer: {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, Platform, KeyboardAvoidingView, Keyboard, Modal, ActivityIndicator 
+  View, Text, StyleSheet, TextInput, Alert, Platform, KeyboardAvoidingView, Keyboard, Modal, ActivityIndicator 
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -11,6 +11,8 @@ import * as Location from 'expo-location';
 import { hp, wp } from '../../helpers/common';
 import { useCart } from '../../context/CartContext';
 import { useColors, useStyles } from '../../hooks/use-colors';
+import Touchable from '../../components/Touchable';
+import ColumnScrollView from '../../components/ColumnScrollView';
 
 // Default Map Region (Indang, Cavite)
 const INITIAL_REGION = {
@@ -151,7 +153,7 @@ export default function CheckoutScreen() {
   const PaymentOption = ({ method, icon, label }) => {
     const isUnavailable = method !== 'Cash';
     return (
-        <TouchableOpacity accessibilityRole="button" 
+        <Touchable accessibilityRole="button" 
           style={[
             styles.paymentOption, 
             paymentMethod === method && styles.activePaymentOption,
@@ -180,7 +182,7 @@ export default function CheckoutScreen() {
           <View style={[styles.radioCircle, paymentMethod === method && styles.activeRadioCircle]}>
             {paymentMethod === method && <View style={styles.radioDot} />}
           </View>
-        </TouchableOpacity>
+        </Touchable>
     );
   };
 
@@ -218,9 +220,9 @@ export default function CheckoutScreen() {
                     </View>
                 </View>
 
-                <TouchableOpacity accessibilityRole="button" style={styles.trackOrderBtn} onPress={handleSuccessDismiss}>
+                <Touchable accessibilityRole="button" style={styles.trackOrderBtn} onPress={handleSuccessDismiss}>
                     <Text style={styles.trackOrderText}>Track My Order</Text>
-                </TouchableOpacity>
+                </Touchable>
             </View>
         </View>
       </Modal>
@@ -246,21 +248,21 @@ export default function CheckoutScreen() {
             </View>
 
             <View style={styles.mapHeader}>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close map" onPress={() => setModalVisible(false)} style={styles.closeMapBtn}>
+                <Touchable accessibilityRole="button" accessibilityLabel="Close map" onPress={() => setModalVisible(false)} style={styles.closeMapBtn}>
                     <Ionicons name="close" size={24} color={colors.text} />
-                </TouchableOpacity>
+                </Touchable>
                 <Text style={styles.mapTitle}>Pin Location</Text>
             </View>
 
             <View style={styles.mapFooter}>
                 <Text style={styles.mapInstruction}>Drag map to pin your exact location</Text>
-                <TouchableOpacity accessibilityRole="button" style={styles.confirmLocationBtn} onPress={confirmLocation} disabled={isGeocoding}>
+                <Touchable accessibilityRole="button" style={styles.confirmLocationBtn} onPress={confirmLocation} disabled={isGeocoding}>
                     {isGeocoding ? (
                         <ActivityIndicator color={colors.textInverse} />
                     ) : (
                         <Text style={styles.confirmLocationText}>Confirm Location</Text>
                     )}
-                </TouchableOpacity>
+                </Touchable>
             </View>
         </View>
       </Modal>
@@ -272,13 +274,13 @@ export default function CheckoutScreen() {
         <View style={styles.flexContainer}>
           
           <View style={styles.header}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
+            <Touchable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
               <Ionicons name="arrow-back" size={24} color={colors.primaryText} />
-            </TouchableOpacity>
+            </Touchable>
             <Text style={styles.headerTitle}>Checkout</Text>
           </View>
 
-          <ScrollView 
+          <ColumnScrollView 
             showsVerticalScrollIndicator={false} 
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
@@ -287,9 +289,9 @@ export default function CheckoutScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeaderRow}>
                  <Text style={styles.sectionTitle}>Delivery Address</Text>
-                 <TouchableOpacity accessibilityRole="button" onPress={handleOpenMap}>
+                 <Touchable accessibilityRole="button" onPress={handleOpenMap}>
                     <Text style={styles.mapLinkText}>Set on Map</Text>
-                 </TouchableOpacity>
+                 </Touchable>
               </View>
 
               <View style={styles.addressBox}>
@@ -340,14 +342,14 @@ export default function CheckoutScreen() {
               </View>
             </View>
 
-          </ScrollView>
+          </ColumnScrollView>
 
           <View style={styles.footer}>
             <View style={styles.footerTextContainer}>
               <Text style={styles.footerTotalLabel}>Total to Pay</Text>
               <Text style={styles.footerTotalValue}>₱ {currentTotal}</Text>
             </View>
-            <TouchableOpacity accessibilityRole="button" 
+            <Touchable accessibilityRole="button" 
                 style={[styles.placeOrderBtn, isProcessing && { opacity: 0.7 }]} 
                 onPress={handlePlaceOrder}
                 disabled={isProcessing}
@@ -357,7 +359,7 @@ export default function CheckoutScreen() {
               ) : (
                   <Text style={styles.placeOrderText}>Place Order</Text>
               )}
-            </TouchableOpacity>
+            </Touchable>
           </View>
 
         </View>
@@ -423,6 +425,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   successCard: {
     width: '85%',
+    maxWidth: 420,
     backgroundColor: colors.surface,
     borderRadius: 20,
     padding: 25,
