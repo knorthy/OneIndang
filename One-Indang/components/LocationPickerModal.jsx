@@ -280,7 +280,7 @@ export default function LocationPickerModal({
 
   // Render search result item
   const renderResultItem = ({ item }) => (
-    <TouchableOpacity 
+    <TouchableOpacity accessibilityRole="button" 
       style={styles.resultItem}
       onPress={() => handleSelectResult(item)}
     >
@@ -309,12 +309,12 @@ export default function LocationPickerModal({
   const renderPopularDestinations = () => (
     <View style={styles.popularContainer}>
       <Text style={styles.popularTitle}>Popular Destinations in Indang</Text>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={popularDestinations.slice(0, 8)}
         numColumns={2}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-          <TouchableOpacity 
+          <TouchableOpacity accessibilityRole="button" 
             style={styles.popularItem}
             onPress={() => handleSelectResult({ ...item, isLocal: true })}
           >
@@ -340,7 +340,7 @@ export default function LocationPickerModal({
       <View style={styles.container}>
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity onPress={onClose} style={styles.backButton}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.backButton}>
             <Icon name="arrow-back" size={24} color="#003087" />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>
@@ -354,6 +354,7 @@ export default function LocationPickerModal({
           <View style={styles.searchInputContainer}>
             <Icon name="search" size={20} color="#666" style={styles.searchIcon} />
             <TextInput
+              accessibilityLabel={`Search for ${type === 'origin' ? 'starting point' : 'destination'}`}
               style={styles.searchInput}
               placeholder={`Search for ${type === 'origin' ? 'starting point' : 'destination'}...`}
               value={searchQuery}
@@ -362,7 +363,7 @@ export default function LocationPickerModal({
               placeholderTextColor="#999"
             />
             {searchQuery.length > 0 && (
-              <TouchableOpacity 
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" 
                 onPress={() => {
                   setSearchQuery('');
                   setSearchResults([]);
@@ -375,7 +376,7 @@ export default function LocationPickerModal({
           </View>
           
           {type === 'origin' && (
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Use my current location" 
               style={styles.currentLocationButton}
               onPress={handleGetCurrentLocation}
             >
@@ -462,7 +463,7 @@ export default function LocationPickerModal({
                 )}
               </View>
             </View>
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.confirmButton}
               onPress={handleConfirm}
             >

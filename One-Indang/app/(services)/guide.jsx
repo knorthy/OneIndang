@@ -62,7 +62,7 @@ export default function GuideScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-           <TouchableOpacity onPress={() => router.back()}><Ionicons name="arrow-back" size={24} /></TouchableOpacity>
+           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()}><Ionicons name="arrow-back" size={24} /></TouchableOpacity>
            <Text style={{marginLeft: 10, fontSize: 16}}>Category "{categoryId}" not found</Text>
         </View>
       </SafeAreaView>
@@ -75,7 +75,7 @@ export default function GuideScreen() {
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={hp(3.5)} color="#003087" />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>{data.title}</Text>
@@ -90,7 +90,7 @@ export default function GuideScreen() {
         {/* Search Bar */}
         <View style={styles.searchContainer}>
           <Ionicons name="search" size={hp(2.5)} color="#999" style={styles.searchIcon} />
-          <TextInput 
+          <TextInput accessibilityLabel="Search Services" 
             style={styles.searchInput} 
             placeholder="Search Services..." 
             placeholderTextColor="#999"
@@ -99,7 +99,7 @@ export default function GuideScreen() {
             autoCorrect={false}
           />
           {searchText.length > 0 && (
-            <TouchableOpacity onPress={() => { setSearchText(''); Keyboard.dismiss(); }}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => { setSearchText(''); Keyboard.dismiss(); }}>
                <Ionicons name="close-circle" size={hp(2.5)} color="#999" />
             </TouchableOpacity>
           )}
@@ -113,7 +113,7 @@ export default function GuideScreen() {
 
             return (
               <View key={uniqueKey} style={styles.officeContainer}>
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" 
                   style={[styles.officeHeader, isExpanded && styles.officeHeaderExpanded]} 
                   onPress={() => toggleOffice(index)}
                   activeOpacity={0.7}
@@ -132,7 +132,7 @@ export default function GuideScreen() {
                 {isExpanded && (
                   <View style={styles.itemsContainer}>
                     {office.items.map((item, i) => (
-                      <TouchableOpacity 
+                      <TouchableOpacity accessibilityRole="button" 
                         key={i} 
                         style={styles.itemRow}
                         onPress={() => openPdf(item)}

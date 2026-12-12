@@ -51,7 +51,7 @@ export default function ServicesScreen() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Services</Text>
-        <TouchableOpacity style={styles.notificationBtn}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.notificationBtn}>
           <Ionicons name="notifications-outline" size={hp(3)} color={COLORS.primary} />
         </TouchableOpacity>
       </View>
@@ -64,7 +64,7 @@ export default function ServicesScreen() {
         {/* Search Bar */}
         <View style={styles.searchContainer}>
           <Ionicons name="search" size={hp(2.5)} color="#999" style={styles.searchIcon} />
-          <TextInput 
+          <TextInput accessibilityLabel="Search" 
             style={styles.searchInput} 
             placeholder="Search..." 
             placeholderTextColor="#999"
@@ -72,7 +72,7 @@ export default function ServicesScreen() {
             onChangeText={text => setSearchQuery(text)}
           />
           {searchQuery.length > 0 && (
-            <TouchableOpacity onPress={() => setSearchQuery('')}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
                <Ionicons name="close-circle" size={hp(2.5)} color="#999" />
             </TouchableOpacity>
           )}
@@ -87,7 +87,7 @@ export default function ServicesScreen() {
             )}
 
             {filteredPopular.map((service) => (
-              <TouchableOpacity 
+              <TouchableOpacity accessibilityRole="button" 
                 key={service.id} 
                 style={styles.card}
                 onPress={() => router.push({
@@ -116,7 +116,7 @@ export default function ServicesScreen() {
             )}
             <View style={styles.eServicesGrid}>
               {filteredEServices.map((item) => (
-                <TouchableOpacity key={item.id} style={styles.eServiceItem}>
+                <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.eServiceItem}>
                   <View style={[styles.iconBox, { backgroundColor: item.color === COLORS.primary ? COLORS.lightBlueBg : COLORS.lightRedBg }]}>
                     <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={item.color} />
                   </View>
@@ -140,7 +140,7 @@ export default function ServicesScreen() {
             
             <View style={styles.featuredGrid}>
               {filteredFeatured.map((item) => (
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" 
                   key={item.id} 
                   style={styles.featuredCard}
                   onPress={() => router.push({ pathname: '/(services)/detail', params: { id: item.id } })}
@@ -167,7 +167,7 @@ export default function ServicesScreen() {
             
             <View style={styles.listContainer}>
               {filteredGuides.map((guide) => (
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" 
                   key={guide.id} 
                   style={styles.listItem}
                   onPress={() => router.push({

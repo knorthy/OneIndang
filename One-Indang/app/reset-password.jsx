@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, ScrollView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { supabase } from '../services/supabase'; 
 import { Ionicons } from '@expo/vector-icons';
@@ -136,7 +136,8 @@ export default function ResetPasswordScreen() {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
-      <ScrollView contentContainerStyle={styles.content}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.iconContainer}>
             <Ionicons name="lock-closed-outline" size={80} color="#003087" />
         </View>
@@ -144,7 +145,7 @@ export default function ResetPasswordScreen() {
         <Text style={styles.title}>Set New Password</Text>
         
         {/* Status Indicator */}
-        <Text style={[
+        <Text accessibilityLiveRegion="polite" style={[
             styles.statusText, 
             status.includes('Error') ? {color: 'red', backgroundColor: '#FFEBEE'} : 
             status.includes('Verified') || status.includes('active') ? {color: 'green', backgroundColor: '#E8F5E9'} : {}
@@ -153,7 +154,7 @@ export default function ResetPasswordScreen() {
         </Text>
 
         <View style={styles.inputContainer}>
-            <TextInput
+            <TextInput accessibilityLabel="New Password"
                 style={styles.input}
                 placeholder="New Password"
                 secureTextEntry
@@ -164,7 +165,7 @@ export default function ResetPasswordScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-            <TextInput
+            <TextInput accessibilityLabel="Confirm New Password"
                 style={styles.input}
                 placeholder="Confirm New Password"
                 secureTextEntry
@@ -174,7 +175,7 @@ export default function ResetPasswordScreen() {
             />
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity accessibilityRole="button" 
             style={[styles.button, !status.includes('Verified') && !status.includes('active') && { opacity: 0.5 }]} 
             onPress={handleUpdatePassword} 
             disabled={loading}
@@ -182,6 +183,7 @@ export default function ResetPasswordScreen() {
             <Text style={styles.buttonText}>{loading ? 'Updating...' : 'Update Password'}</Text>
         </TouchableOpacity>
       </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 }

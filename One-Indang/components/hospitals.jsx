@@ -33,7 +33,7 @@ const HospitalsContent = ({ onCall, onClose }) => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Indang Medical</Text>
-        <TouchableOpacity onPress={onClose}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose}>
           <Ionicons name="close" size={wp(7)} color="#333" />
         </TouchableOpacity>
       </View>
@@ -46,10 +46,10 @@ const HospitalsContent = ({ onCall, onClose }) => {
               <View key={i} style={styles.numberRow}>
                 <Text style={styles.numberText}>{num}</Text>
                 <View style={styles.actions}>
-                  <TouchableOpacity onPress={() => onCall(num)}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.title} ${num}`} onPress={() => onCall(num)}>
                     <Ionicons name="call" size={wp(5.5)} color="#00C2A0" style={{marginRight: 15}} />
                   </TouchableOpacity>
-                  <TouchableOpacity onPress={() => copyToClipboard(num)}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${num}`} onPress={() => copyToClipboard(num)}>
                     <Ionicons name="copy-outline" size={wp(5.5)} color="#333" />
                   </TouchableOpacity>
                 </View>

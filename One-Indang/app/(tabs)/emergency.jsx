@@ -8,15 +8,12 @@ import {
   Linking,
   Platform,
   TextInput,
-  Animated,
-  PanResponder,
   Alert,
 } from "react-native";
 import { Stack } from "expo-router";
 import { hp, wp } from "../../helpers/common";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Clipboard from 'expo-clipboard';
-import * as Haptics from 'expo-haptics';
 import styles from '../../styles/emergencyStyles';
 
 // GORHOM BOTTOM SHEET IMPORTS
@@ -24,6 +21,7 @@ import BottomSheet, { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 
 // COMPONENT IMPORTS
 import HospitalsContent from "../../components/hospitals";
+import SlideToCall911 from "../../components/SlideToCall911";
 import FireProtectionContent from "../../components/fireprotection";
 
 // Icons
@@ -92,7 +90,7 @@ export default function EmergencyScreen() {
 
         <View style={styles.appHeader}>
           <Text style={styles.headerTitle}>Emergency</Text>
-          <TouchableOpacity style={styles.iconCircle}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={styles.iconCircle}>
             <Ionicons name="notifications-outline" size={wp(6)} color="#003087" />
           </TouchableOpacity>
         </View>
@@ -100,7 +98,7 @@ export default function EmergencyScreen() {
         <View style={styles.searchSection}>
           <View style={styles.searchBar}>
             <Ionicons name="search-outline" size={wp(5)} color="#999" />
-            <TextInput
+            <TextInput accessibilityLabel="Search local services"
               style={styles.searchInput}
               placeholder="Search local services..."
               value={searchQuery}
@@ -109,7 +107,7 @@ export default function EmergencyScreen() {
           </View>
         </View>
 
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollPadding}>
+        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollPadding}>
           
           <View style={styles.mainCard}>
             <View style={styles.cardHeaderRow}>
@@ -135,10 +133,10 @@ export default function EmergencyScreen() {
                     </Text>
                   </View>
                   <View style={styles.rowActions}>
-                    <TouchableOpacity style={styles.actionIcon} onPress={() => dialNumber(item.rawNumber)}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${item.label}`} style={styles.actionIcon} onPress={() => dialNumber(item.rawNumber)}>
                       <Ionicons name="call" size={wp(4.5)} color="#D32F2F" />
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.actionIcon} onPress={() => copyToClipboard(item.number, item.label)}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Copy ${item.label} number`} style={styles.actionIcon} onPress={() => copyToClipboard(item.number, item.label)}>
                       <Ionicons name="copy-outline" size={wp(4.5)} color="#003087" />
                     </TouchableOpacity>
                   </View>
@@ -148,7 +146,7 @@ export default function EmergencyScreen() {
           </View>
 
           <View style={styles.quickActionsRow}>
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.actionBox} 
               onPress={() => handleOpenSheet("hospitals")}
             >
@@ -156,7 +154,7 @@ export default function EmergencyScreen() {
               <Text style={styles.actionBoxText}>Hospitals</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.actionBox} 
               onPress={() => handleOpenSheet("fire")}
             >
@@ -188,76 +186,3 @@ export default function EmergencyScreen() {
   );
 }
 
-const SlideToCall911 = ({ onCall }) => {
-  const pan = useRef(new Animated.Value(0)).current;
-  const scaleAnim = useRef(new Animated.Value(1)).current; 
-  const maxDistance = wp(68); 
-
-  const textOpacity = pan.interpolate({
-    inputRange: [0, maxDistance * 0.8], 
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  });
-
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderMove: (_, gesture) => {
-        if (gesture.dx >= 0 && gesture.dx <= maxDistance) {
-          pan.setValue(gesture.dx);
-        }
-      },
-      onPanResponderRelease: (_, gesture) => {
-        // Must reach 95% to trigger, otherwise SNAP BACK TO START
-        if (gesture.dx >= maxDistance * 0.95) {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-          
-          Animated.parallel([
-            Animated.timing(pan, { toValue: maxDistance, useNativeDriver: true, duration: 80 }),
-            Animated.sequence([
-              Animated.timing(scaleAnim, { toValue: 1.2, duration: 100, useNativeDriver: true }),
-              Animated.timing(scaleAnim, { toValue: 1, duration: 100, useNativeDriver: true }),
-            ])
-          ]).start(() => {
-            onCall(); 
-            setTimeout(() => {
-              Animated.spring(pan, {
-                toValue: 0,
-                useNativeDriver: true,
-                friction: 12,
-              }).start();
-            }, 1000);
-          });
-        } else {
-          // If they let go anywhere else, force it back to 0 immediately
-          Animated.spring(pan, { 
-            toValue: 0, 
-            useNativeDriver: true,
-            bounciness: 0,
-            speed: 30 
-          }).start();
-        }
-      },
-    })
-  ).current;
-
-  return (
-    <View style={styles.sliderTrack}>
-      <Animated.View style={[styles.sliderContent, { opacity: textOpacity }]}>
-        <Text style={styles.sliderText}>Slide to Call 911</Text>
-        <Ionicons name="arrow-forward" size={wp(5)} color="#D32F2F" style={styles.arrowPos} />
-      </Animated.View>
-
-      <Animated.View 
-        {...panResponder.panHandlers} 
-        style={[
-          styles.sliderKnob, 
-          { transform: [{ translateX: pan }, { scale: scaleAnim }] }
-        ]}
-      >
-        <Ionicons name="call" size={wp(6)} color="#FFF" />
-      </Animated.View>
-    </View>
-  );
-};

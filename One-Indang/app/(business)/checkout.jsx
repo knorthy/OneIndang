@@ -149,7 +149,7 @@ export default function CheckoutScreen() {
   const PaymentOption = ({ method, icon, label }) => {
     const isUnavailable = method !== 'Cash';
     return (
-        <TouchableOpacity 
+        <TouchableOpacity accessibilityRole="button" 
           style={[
             styles.paymentOption, 
             paymentMethod === method && styles.activePaymentOption,
@@ -216,7 +216,7 @@ export default function CheckoutScreen() {
                     </View>
                 </View>
 
-                <TouchableOpacity style={styles.trackOrderBtn} onPress={handleSuccessDismiss}>
+                <TouchableOpacity accessibilityRole="button" style={styles.trackOrderBtn} onPress={handleSuccessDismiss}>
                     <Text style={styles.trackOrderText}>Track My Order</Text>
                 </TouchableOpacity>
             </View>
@@ -244,7 +244,7 @@ export default function CheckoutScreen() {
             </View>
 
             <View style={styles.mapHeader}>
-                <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.closeMapBtn}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close map" onPress={() => setModalVisible(false)} style={styles.closeMapBtn}>
                     <Ionicons name="close" size={24} color="#333" />
                 </TouchableOpacity>
                 <Text style={styles.mapTitle}>Pin Location</Text>
@@ -252,7 +252,7 @@ export default function CheckoutScreen() {
 
             <View style={styles.mapFooter}>
                 <Text style={styles.mapInstruction}>Drag map to pin your exact location</Text>
-                <TouchableOpacity style={styles.confirmLocationBtn} onPress={confirmLocation} disabled={isGeocoding}>
+                <TouchableOpacity accessibilityRole="button" style={styles.confirmLocationBtn} onPress={confirmLocation} disabled={isGeocoding}>
                     {isGeocoding ? (
                         <ActivityIndicator color="#FFF" />
                     ) : (
@@ -270,7 +270,7 @@ export default function CheckoutScreen() {
         <View style={styles.flexContainer}>
           
           <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
               <Ionicons name="arrow-back" size={24} color={COLORS.text} />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Checkout</Text>
@@ -285,7 +285,7 @@ export default function CheckoutScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeaderRow}>
                  <Text style={styles.sectionTitle}>Delivery Address</Text>
-                 <TouchableOpacity onPress={handleOpenMap}>
+                 <TouchableOpacity accessibilityRole="button" onPress={handleOpenMap}>
                     <Text style={styles.mapLinkText}>Set on Map</Text>
                  </TouchableOpacity>
               </View>
@@ -296,7 +296,7 @@ export default function CheckoutScreen() {
                 </View>
                 <View style={styles.addressInputContainer}>
                   <Text style={styles.addressLabel}>Street / Area</Text>
-                  <TextInput 
+                  <TextInput accessibilityLabel="Enter delivery address" 
                     style={styles.addressInput}
                     value={address}
                     onChangeText={setAddress}
@@ -311,7 +311,7 @@ export default function CheckoutScreen() {
 
               <View style={styles.noteContainer}>
                 <Ionicons name="create-outline" size={20} color={COLORS.textGray} style={{marginRight: 8}} />
-                <TextInput 
+                <TextInput accessibilityLabel="Add a note (e.g. Red gate)" 
                   style={styles.noteInput}
                   value={note}
                   onChangeText={setNote}
@@ -345,7 +345,7 @@ export default function CheckoutScreen() {
               <Text style={styles.footerTotalLabel}>Total to Pay</Text>
               <Text style={styles.footerTotalValue}>₱ {currentTotal}</Text>
             </View>
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
                 style={[styles.placeOrderBtn, isProcessing && { opacity: 0.7 }]} 
                 onPress={handlePlaceOrder}
                 disabled={isProcessing}

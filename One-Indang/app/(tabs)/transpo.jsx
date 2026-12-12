@@ -34,7 +34,7 @@ import { styles, autocompleteStyles } from '../../styles/transpoStyles';
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
 
 const TransportIcon = ({ name, icon, onPress, isSelected }) => (
-  <TouchableOpacity onPress={onPress} style={styles.transportItem}>
+  <TouchableOpacity accessibilityRole="button" onPress={onPress} style={styles.transportItem}>
     <View style={[styles.transportIconContainer, isSelected && styles.selectedTransportIcon]}>
       <Icon name={icon} size={32} color={isSelected ? "#FFF" : "#D32F2F"} />
     </View>
@@ -349,7 +349,7 @@ export default function App() {
           {/* Action Buttons */}
           <View style={localStyles.placeModalActions}>
             {/* Set as Origin Button */}
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={localStyles.placeActionButton} 
               onPress={handleSetAsOrigin}
               activeOpacity={0.7}
@@ -365,7 +365,7 @@ export default function App() {
             </TouchableOpacity>
 
             {/* Set as Destination Button */}
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={localStyles.placeActionButton} 
               onPress={handleSetAsDestination}
               activeOpacity={0.7}
@@ -382,7 +382,7 @@ export default function App() {
           </View>
 
           {/* Cancel Button */}
-          <TouchableOpacity 
+          <TouchableOpacity accessibilityRole="button" 
             style={localStyles.placeCancelButton} 
             onPress={() => setShowPlaceModal(false)}
             activeOpacity={0.7}
@@ -407,7 +407,7 @@ export default function App() {
           {/* Header */}
           <View style={styles.receiptHeader}>
             <Text style={styles.receiptTitle}>Trip Receipt</Text>
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close receipt" 
               onPress={() => setShowReceiptModal(false)}
               style={styles.closeButton}
             >
@@ -498,14 +498,14 @@ export default function App() {
 
           {/* Action Buttons */}
           <View style={styles.receiptActions}>
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.actionButtonSecondary}
               onPress={() => setShowReceiptModal(false)}
             >
               <Text style={styles.actionButtonTextSecondary}>Close</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.actionButtonPrimary}
               onPress={() => {
                 setShowReceiptModal(false);
@@ -552,7 +552,7 @@ export default function App() {
       <View style={styles.fixedHeader}>
         <View style={styles.header}>
           {userName ? (
-            <TouchableOpacity style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
+            <TouchableOpacity accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
               <View style={styles.avatar}>
                 <Text style={styles.avatarText}>{userName[0].toUpperCase()}</Text>
               </View>
@@ -562,7 +562,7 @@ export default function App() {
               </View>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
+            <TouchableOpacity accessibilityRole="button" style={styles.profileSection} onPress={handleAvatarPress} activeOpacity={0.7}>
               <View style={styles.avatar}>
                 <Icon name="person" size={24} color="#D32F2F" />
               </View>
@@ -579,6 +579,7 @@ export default function App() {
           <View style={[styles.searchBar, { zIndex: 1100 }]}>
             <Icon name="search" size={18} color="#D32F2F" style={{marginRight: 10}} />
             <TextInput
+              accessibilityLabel="Search Indang places"
               placeholder='Search Indang places...'
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -623,13 +624,13 @@ export default function App() {
                 <View style={styles.tricycleContainer}>
                     <Text style={styles.tricycleLabel}>Trip Type:</Text>
                     <View style={styles.trikeTypeRow}>
-                        <TouchableOpacity 
+                        <TouchableOpacity accessibilityRole="button" 
                             style={[styles.typeBtn, tricycleType === 'Regular' && styles.activeTypeBtn]}
                             onPress={() => setTricycleType('Regular')}
                         >
                             <Text style={[styles.typeBtnText, tricycleType === 'Regular' && styles.activeTypeBtnText]}>Regular</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity 
+                        <TouchableOpacity accessibilityRole="button" 
                             style={[styles.typeBtn, tricycleType === 'Special' && styles.activeTypeBtn]}
                             onPress={() => setTricycleType('Special')}
                         >
@@ -641,11 +642,11 @@ export default function App() {
                         <View style={styles.passengerRow}>
                             <Text style={styles.tricycleLabel}>Passengers:</Text>
                             <View style={styles.counterContainer}>
-                                <TouchableOpacity onPress={decrementPassenger} style={styles.counterBtn}>
+                                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove passenger" onPress={decrementPassenger} style={styles.counterBtn}>
                                     <Icon name="remove" size={20} color="white" />
                                 </TouchableOpacity>
                                 <Text style={styles.counterText}>{passengerCount}</Text>
-                                <TouchableOpacity onPress={incrementPassenger} style={styles.counterBtn}>
+                                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add passenger" onPress={incrementPassenger} style={styles.counterBtn}>
                                     <Icon name="add" size={20} color="white" />
                                 </TouchableOpacity>
                             </View>
@@ -677,7 +678,7 @@ export default function App() {
               </View>
 
               <View style={styles.inputsColumn}>
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" 
                   style={[styles.inputWrapperTop, { zIndex: 1000 }]}
                   onPress={() => setShowOriginPicker(true)}
                   activeOpacity={0.7}
@@ -688,7 +689,7 @@ export default function App() {
                   >
                     {origin?.desc || 'Select starting point'}
                   </Text>
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Use my current location"
                     style={styles.currentLocationBtn}
                     onPress={(e) => {
                       e.stopPropagation();
@@ -699,7 +700,7 @@ export default function App() {
                   </TouchableOpacity>
                 </TouchableOpacity>
 
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" 
                   style={[styles.inputWrapperBottom, { zIndex: 900 }]}
                   onPress={() => setShowDestinationPicker(true)}
                   activeOpacity={0.7}
@@ -714,7 +715,7 @@ export default function App() {
                 </TouchableOpacity>
               </View>
 
-              <TouchableOpacity onPress={swapLocations} style={styles.swapButton}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Swap origin and destination" onPress={swapLocations} style={styles.swapButton}>
                 <Icon name="swap-vert" size={24} color="#333" />
               </TouchableOpacity>
             </View>
@@ -731,7 +732,7 @@ export default function App() {
             )}
 
             <View style={styles.distanceRow}>
-              <TouchableOpacity style={styles.calculateBtn} onPress={selectedTransport === 'Personal Car' ? handleDirection : calculateFareHandler}>
+              <TouchableOpacity accessibilityRole="button" style={styles.calculateBtn} onPress={selectedTransport === 'Personal Car' ? handleDirection : calculateFareHandler}>
                 <Text style={styles.calculateBtnText}>
                     {selectedTransport === 'Personal Car' ? 'Open Maps' : 'Calculate'}
                 </Text>
@@ -746,16 +747,16 @@ export default function App() {
             <Text style={styles.sectionTitle}>
               {searchQuery.trim() ? `Search Results (${filteredRecommendations.length})` : 'Featured Places'}
             </Text>
-            <TouchableOpacity onPress={() => setShowAllRecommendations(!showAllRecommendations)}>
+            <TouchableOpacity accessibilityRole="button" onPress={() => setShowAllRecommendations(!showAllRecommendations)}>
               <Text style={styles.showAll}>
                 {showAllRecommendations ? 'Show less' : searchQuery.trim() ? 'Show all results' : 'Show featured'}
               </Text>
             </TouchableOpacity>
           </View>
           {showAllRecommendations ? (
-            <ScrollView style={styles.fullRecommendationsContainer} showsVerticalScrollIndicator={false}>
+            <ScrollView keyboardShouldPersistTaps="handled" style={styles.fullRecommendationsContainer} showsVerticalScrollIndicator={false}>
               {filteredRecommendations.map((item) => (
-                <TouchableOpacity key={item.id} style={styles.fullCard} activeOpacity={0.9} onPress={() => handleRecommendationPress(item)}>
+                <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.fullCard} activeOpacity={0.9} onPress={() => handleRecommendationPress(item)}>
                   <View style={styles.fullCardImageContainer}>
                     {item.image ? (
                       <Image source={item.image} style={styles.fullCardImage} resizeMode="cover" />

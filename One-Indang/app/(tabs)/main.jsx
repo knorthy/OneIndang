@@ -218,14 +218,14 @@ export default function HomeScreen() {
             </View>
 
             <View style={localStyles.optionsContainer}>
-              <TouchableOpacity style={localStyles.optionCard} onPress={openCamera}>
+              <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={openCamera}>
                 <View style={[localStyles.iconCircle, { backgroundColor: '#E3F2FD' }]}>
                   <Ionicons name="camera" size={28} color="#003087" />
                 </View>
                 <Text style={localStyles.optionText}>Take Photo</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={localStyles.optionCard} onPress={openGallery}>
+              <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={openGallery}>
                 <View style={[localStyles.iconCircle, { backgroundColor: '#FFEBEE' }]}>
                   <Ionicons name="images" size={28} color="#D32F2F" />
                 </View>
@@ -233,7 +233,7 @@ export default function HomeScreen() {
               </TouchableOpacity>
             </View>
 
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={localStyles.cancelButton}
               onPress={() => setPickerVisible(false)}
             >
@@ -262,14 +262,14 @@ export default function HomeScreen() {
             </View>
 
             <View style={localStyles.optionsContainer}>
-              <TouchableOpacity style={localStyles.optionCard} onPress={handleGuestLogin}>
+              <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={handleGuestLogin}>
                 <View style={[localStyles.iconCircle, { backgroundColor: '#E3F2FD' }]}>
                   <Ionicons name="log-in" size={28} color="#003087" />
                 </View>
                 <Text style={localStyles.optionText}>Log In</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={localStyles.optionCard} onPress={handleGuestSignup}>
+              <TouchableOpacity accessibilityRole="button" style={localStyles.optionCard} onPress={handleGuestSignup}>
                 <View style={[localStyles.iconCircle, { backgroundColor: '#FFEBEE' }]}>
                   <Ionicons name="person-add" size={28} color="#D32F2F" />
                 </View>
@@ -277,7 +277,7 @@ export default function HomeScreen() {
               </TouchableOpacity>
             </View>
 
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={localStyles.cancelButton}
               onPress={() => setGuestModalVisible(false)}
             >
@@ -288,7 +288,7 @@ export default function HomeScreen() {
       </Modal>
 
       {/* --- SCROLLABLE CONTENT --- */}
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
         bounces={false}
@@ -302,7 +302,7 @@ export default function HomeScreen() {
           {/* Header Search Bar */}
           <View style={styles.headerContainer}>
             <View style={styles.searchBarContainer}>
-              <TouchableOpacity style={styles.avatarButton} onPress={handleAvatarPress}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Account menu" style={styles.avatarButton} onPress={handleAvatarPress}>
                 {profileImage && isLoggedIn ? (
                   <Image
                     source={{ uri: profileImage }}
@@ -344,7 +344,7 @@ export default function HomeScreen() {
               <Text style={styles.mainTitle}>One Indang ahuy</Text>
 
               {!isLoggedIn && (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={styles.createAccountButton}
                   onPress={() => router.push('/signup')}
                 >
@@ -394,7 +394,7 @@ export default function HomeScreen() {
               {searchQuery === '' && <Text style={serviceStyles.sectionSubtitle}>Avail municipal services in just a few taps.</Text>}
 
               {filteredPopular.map((service) => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={service.id}
                   style={serviceStyles.card}
                   onPress={() => router.push({ pathname: '/(services)/detail', params: { id: service.id } })}
@@ -417,7 +417,7 @@ export default function HomeScreen() {
               <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>e-Services</Text>
               <View style={serviceStyles.eServicesGrid}>
                 {filteredEServices.map((item) => (
-                  <TouchableOpacity key={item.id} style={serviceStyles.eServiceItem}>
+                  <TouchableOpacity accessibilityRole="button" key={item.id} style={serviceStyles.eServiceItem}>
                     <View style={[serviceStyles.iconBox, { backgroundColor: item.color === COLORS.primary ? COLORS.lightBlueBg : COLORS.lightRedBg }]}>
                       <MaterialCommunityIcons name={item.icon} size={hp(3.5)} color={item.color} />
                     </View>
@@ -436,7 +436,7 @@ export default function HomeScreen() {
               <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>Featured Services</Text>
               <View style={serviceStyles.featuredGrid}>
                 {filteredFeatured.map((item) => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={item.id}
                     style={serviceStyles.featuredCard}
                     onPress={() => router.push({ pathname: '/(services)/detail', params: { id: item.id } })}
@@ -458,7 +458,7 @@ export default function HomeScreen() {
               <Text style={[serviceStyles.sectionTitle, { color: COLORS.text }]}>Guide to All Services</Text>
               <View style={serviceStyles.listContainer}>
                 {filteredGuides.map((guide) => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={guide.id}
                     style={serviceStyles.listItem}
                     onPress={() => router.push({ pathname: '/(services)/guide', params: { categoryId: guide.id } })}

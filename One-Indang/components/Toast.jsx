@@ -37,10 +37,10 @@ const Toast = () => {
   if (!visible) return null;
 
   return (
-    <Animated.View style={[styles.toastContainer, { transform: [{ translateY: slideAnim }] }]}>
+    <Animated.View accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.toastContainer, { transform: [{ translateY: slideAnim }] }]}>
       <View style={styles.toastContent}>
         <Text style={styles.toastText}>{message}</Text>
-        <TouchableOpacity onPress={hide} style={styles.closeButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={hide} style={styles.closeButton}>
           <Ionicons name="close" size={20} color="white" />
         </TouchableOpacity>
       </View>

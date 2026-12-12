@@ -43,7 +43,7 @@ export default function CitizenGuideScreen() {
       
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={28} color="#1a1a1a" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Citizen Guide</Text>
@@ -58,7 +58,7 @@ export default function CitizenGuideScreen() {
         {/* Search Bar */}
         <View style={styles.searchContainer}>
            <Ionicons name="search" size={20} color="#999" style={styles.searchIcon} />
-           <TextInput 
+           <TextInput accessibilityLabel="Search agencies (e.g. Police, SSS)" 
              placeholder="Search agencies (e.g. Police, SSS)..." 
              placeholderTextColor="#999"
              style={styles.searchInput}
@@ -66,7 +66,7 @@ export default function CitizenGuideScreen() {
              onChangeText={setSearchQuery} // Updates state as you type
            />
            {searchQuery.length > 0 && (
-             <TouchableOpacity onPress={() => setSearchQuery('')}>
+             <TouchableOpacity accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')}>
                <Ionicons name="close-circle" size={20} color="#ccc" />
              </TouchableOpacity>
            )}
@@ -109,7 +109,7 @@ export default function CitizenGuideScreen() {
 
                     {/* Website */}
                     {item.website ? (
-                      <TouchableOpacity onPress={() => openLink(item.website)} style={styles.detailRow}>
+                      <TouchableOpacity accessibilityRole="button" onPress={() => openLink(item.website)} style={styles.detailRow}>
                         <MaterialCommunityIcons name="web" size={18} color="#0070bc" style={styles.detailIcon} />
                         <Text style={[styles.detailText, styles.linkText]}>Visit Website</Text>
                       </TouchableOpacity>
@@ -117,7 +117,7 @@ export default function CitizenGuideScreen() {
 
                     {/* Phone */}
                     {item.phone && item.phone !== "N/A" && (
-                      <TouchableOpacity onPress={() => openLink(`tel:${item.phone}`)} style={styles.detailRow}>
+                      <TouchableOpacity accessibilityRole="button" onPress={() => openLink(`tel:${item.phone}`)} style={styles.detailRow}>
                         <Ionicons name="call-outline" size={18} color="#0070bc" style={styles.detailIcon} />
                         <Text style={[styles.detailText, styles.linkText]}>{item.phone}</Text>
                       </TouchableOpacity>

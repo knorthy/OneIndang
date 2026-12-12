@@ -22,7 +22,7 @@ export default function ServiceDetailScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <Text style={{padding: wp(5)}}>Service not found.</Text>
-        <TouchableOpacity onPress={() => router.back()}><Text style={{color: COLORS.primary}}>Go Back</Text></TouchableOpacity>
+        <TouchableOpacity accessibilityRole="button" onPress={() => router.back()}><Text style={{color: COLORS.primary}}>Go Back</Text></TouchableOpacity>
       </SafeAreaView>
     );
   }
@@ -33,14 +33,14 @@ export default function ServiceDetailScreen() {
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={hp(3)} color="#1a1a1a" />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>{data.title}</Text>
         <View style={{ width: wp(10) }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         {/* Office Info Card */}
         <View style={styles.card}>
@@ -146,7 +146,7 @@ export default function ServiceDetailScreen() {
 
       {/* Apply Button */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.applyButton}>
+        <TouchableOpacity accessibilityRole="button" style={styles.applyButton}>
           <Text style={styles.applyButtonText}>Apply Now</Text>
         </TouchableOpacity>
       </View>

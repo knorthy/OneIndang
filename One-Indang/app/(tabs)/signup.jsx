@@ -266,7 +266,7 @@ const AccountSetupScreen = () => {
         <View style={styles.mainWrapper}>
             
           <View style={styles.header}>
-            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={handleBack}>
               <Ionicons name="chevron-back" size={hp(3.5)} color="black" />
             </TouchableOpacity>
             
@@ -297,7 +297,7 @@ const AccountSetupScreen = () => {
                                 <View style={styles.countryCodeContainer}>
                                     <Text style={styles.countryCodeText}>+63</Text>
                                 </View>
-                                <TextInput
+                                <TextInput accessibilityLabel="Enter mobile number"
                                     style={[styles.phoneInput, errors.phone && styles.inputError]}
                                     value={phone}
                                     placeholder="Enter mobile number" 
@@ -311,7 +311,7 @@ const AccountSetupScreen = () => {
 
                             <View>
                                 <Text style={styles.label}>Full Name</Text>
-                                <TextInput
+                                <TextInput accessibilityLabel="Enter your full name"
                                     style={[styles.input, errors.fullName && styles.inputError]}
                                     placeholder="Enter your full name"
                                     placeholderTextColor="#9CA3AF"
@@ -322,7 +322,7 @@ const AccountSetupScreen = () => {
 
                             <View>
                                 <Text style={styles.label}>Enter your email</Text>
-                                <TextInput
+                                <TextInput accessibilityLabel="Enter your email"
                                     style={[styles.input, errors.email && styles.inputError]}
                                     value={email}
                                     placeholder="Enter your email"
@@ -336,7 +336,7 @@ const AccountSetupScreen = () => {
                             <View>
                                 <Text style={styles.label}>Password</Text>
                                 <View style={[styles.passwordContainer, errors.password && styles.inputError]}>
-                                <TextInput
+                                <TextInput accessibilityLabel="Password"
                                     style={styles.passwordInput}
                                     placeholder="Password"
                                     placeholderTextColor="#9CA3AF"
@@ -347,7 +347,7 @@ const AccountSetupScreen = () => {
                                         if(errors.password) setErrors({...errors, password: false});
                                     }}
                                 />
-                                <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
+                                <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
                                     <Ionicons name={showPassword ? "eye-outline" : "eye-off-outline"} size={hp(2.5)} color="black" />
                                 </TouchableOpacity>
                                 </View>
@@ -379,6 +379,8 @@ const AccountSetupScreen = () => {
                           {otpCode.map((digit, index) => (
                             <TextInput
                               key={index}
+                              accessibilityLabel={`Digit ${index + 1} of 6`}
+                              textContentType="oneTimeCode"
                               ref={(ref) => (inputRefs.current[index] = ref)}
                               style={[
                                 styles.otpBox,
@@ -402,7 +404,7 @@ const AccountSetupScreen = () => {
                                     Resend code in {formatTime(timerCount)} seconds
                                 </Text>
                             ) : (
-                                <TouchableOpacity onPress={handleResendCode}>
+                                <TouchableOpacity accessibilityRole="button" onPress={handleResendCode}>
                                     <Text style={styles.resendLinkText}>Resend Code</Text>
                                 </TouchableOpacity>
                             )}
@@ -413,7 +415,7 @@ const AccountSetupScreen = () => {
                 {/* FOOTER */}
                 <View style={[styles.footerContainer, { marginTop: 40 }]}>
                     {currentStep === 1 ? (
-                        <TouchableOpacity 
+                        <TouchableOpacity accessibilityRole="button" 
                             activeOpacity={0.8}
                             onPress={validateAndSubmit}
                             disabled={isLoading}
@@ -424,7 +426,7 @@ const AccountSetupScreen = () => {
                             </Text>
                         </TouchableOpacity>
                     ) : (
-                        <TouchableOpacity 
+                        <TouchableOpacity accessibilityRole="button" 
                             activeOpacity={0.8}
                             disabled={!isFullCode || isLoading}
                             onPress={handleVerifyOtp} 
@@ -443,7 +445,7 @@ const AccountSetupScreen = () => {
                         <View style={styles.signinContainer}>
                             <Text style={styles.signinText}>Already have an account? </Text>
                             {/* FIX: Push to login with PARAMS */}
-                            <TouchableOpacity onPress={() => router.push({ pathname: '/login', params: params })}>
+                            <TouchableOpacity accessibilityRole="button" onPress={() => router.push({ pathname: '/login', params: params })}>
                                 <Text style={styles.signinLinkText}>Signin</Text>
                             </TouchableOpacity>
                         </View>

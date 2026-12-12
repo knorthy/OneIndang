@@ -93,7 +93,7 @@ export default function LoginScreen() {
             
           {/* Header */}
           <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
               <Ionicons name="chevron-back" size={hp(3.5)} color="black" />
             </TouchableOpacity>
           </View>
@@ -123,7 +123,7 @@ export default function LoginScreen() {
                 <View style={styles.inputGroup}>
                   <Text style={styles.label}>Enter your email</Text>
                   <View style={styles.inputWrapper}>
-                    <TextInput
+                    <TextInput accessibilityLabel="example@email.com"
                       style={styles.input}
                       placeholder="example@email.com"
                       placeholderTextColor="#9CA3AF"
@@ -139,7 +139,7 @@ export default function LoginScreen() {
                 <View style={styles.inputGroup}>
                   <Text style={styles.label}>Password</Text>
                   <View style={styles.inputWrapper}>
-                    <TextInput
+                    <TextInput accessibilityLabel="Password"
                       style={styles.input}
                       placeholder="Password"
                       placeholderTextColor="#9CA3AF"
@@ -147,7 +147,7 @@ export default function LoginScreen() {
                       onChangeText={setPassword}
                       secureTextEntry={!showPassword}
                     />
-                    <TouchableOpacity 
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPassword ? "Hide password" : "Show password"} 
                       onPress={() => setShowPassword(!showPassword)}
                       style={styles.eyeIcon}
                     >
@@ -162,7 +162,7 @@ export default function LoginScreen() {
 
                 {/* Options Row */}
                 <View style={styles.optionsRow}>
-                  <TouchableOpacity 
+                  <TouchableOpacity accessibilityRole="checkbox" accessibilityState={{ checked: rememberMe }} accessibilityLabel="Remember me" 
                     style={styles.checkboxContainer} 
                     onPress={() => setRememberMe(!rememberMe)}
                   >
@@ -172,7 +172,7 @@ export default function LoginScreen() {
                     <Text style={styles.rememberText}>Remember me</Text>
                   </TouchableOpacity>
 
-                  <TouchableOpacity onPress={() => router.push('/forgotpassword')}>
+                  <TouchableOpacity accessibilityRole="button" onPress={() => router.push('/forgotpassword')}>
                     <Text style={styles.forgotText}>Forgot Password?</Text>
                   </TouchableOpacity>
                 </View>
@@ -187,7 +187,7 @@ export default function LoginScreen() {
                     bottom: 'auto'
                   }
               ]}>
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" 
                   style={[styles.continueButton, isLoading && { opacity: 0.6 }]} 
                   onPress={handleLogin}
                   disabled={isLoading}

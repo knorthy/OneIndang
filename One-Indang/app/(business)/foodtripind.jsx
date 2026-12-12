@@ -197,14 +197,14 @@ export default function FoodScreen() {
         <View style={styles.fixedHeaderWrapper}>
             <Animated.View style={[styles.headerBackground, { opacity: headerBgOpacity }]} />
             <View style={styles.headerNav}>
-                <TouchableOpacity style={styles.circleBtn} onPress={() => setSelectedItem(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={() => setSelectedItem(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name="arrow-back" size={24} color={COLORS.text} />
                 </TouchableOpacity>
                 <View style={{ flexDirection: 'row', gap: 12 }}>
-                    <TouchableOpacity style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isFavorite }} style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                         <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={24} color={isFavorite ? COLORS.secondary : COLORS.text} />
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.circleBtn} onPress={handleGoToCart} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open cart" style={styles.circleBtn} onPress={handleGoToCart} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                         <Ionicons name="cart-outline" size={24} color={COLORS.text} />
                     </TouchableOpacity>
                 </View>
@@ -235,7 +235,7 @@ export default function FoodScreen() {
 
             <View style={styles.tabContainer}>
               {['About', 'Gallery', 'Review'].map((tab) => (
-                <TouchableOpacity key={tab} onPress={() => setActiveTab(tab)} style={[styles.tabItem, activeTab === tab && styles.activeTabItem]}>
+                <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} key={tab} onPress={() => setActiveTab(tab)} style={[styles.tabItem, activeTab === tab && styles.activeTabItem]}>
                   <Text style={[styles.tabText, activeTab === tab && styles.activeTabText]}>{tab}</Text>
                 </TouchableOpacity>
               ))}
@@ -270,8 +270,8 @@ export default function FoodScreen() {
                 <Text style={styles.agentTitle}>Customer Relations</Text>
               </View>
               <View style={styles.agentActions}>
-                <TouchableOpacity style={styles.agentActionBtn}><Ionicons name="chatbubble-ellipses-outline" size={20} color={COLORS.secondary} /></TouchableOpacity>
-                <TouchableOpacity style={styles.agentActionBtn}><Ionicons name="call-outline" size={20} color={COLORS.secondary} /></TouchableOpacity>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.agentActionBtn}><Ionicons name="chatbubble-ellipses-outline" size={20} color={COLORS.secondary} /></TouchableOpacity>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Call" style={styles.agentActionBtn}><Ionicons name="call-outline" size={20} color={COLORS.secondary} /></TouchableOpacity>
               </View>
             </View>
           </View>
@@ -282,7 +282,7 @@ export default function FoodScreen() {
             <Text style={styles.footerLabel}>Avg. Cost</Text>
             <Text style={styles.priceText}>₱{selectedItem.price} <Text style={styles.perMonth}>/person</Text></Text>
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity accessibilityRole="button" 
             style={[styles.bookBtn, {backgroundColor: COLORS.secondary}]}
             onPress={() => {
               // Check if user is authenticated
@@ -309,7 +309,7 @@ export default function FoodScreen() {
         >
           <View style={styles.modalOverlay}>
             <View style={styles.modalContent}>
-              <TouchableOpacity style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
                 <Ionicons name="close" size={24} color="#666" />
               </TouchableOpacity>
               
@@ -322,7 +322,7 @@ export default function FoodScreen() {
                 Please sign in or create an account to place an order.
               </Text>
               
-              <TouchableOpacity 
+              <TouchableOpacity accessibilityRole="button" 
                 style={styles.modalPrimaryBtn}
                 onPress={() => {
                   setShowAuthModal(false);
@@ -333,7 +333,7 @@ export default function FoodScreen() {
                 <Text style={styles.modalPrimaryBtnText}>Sign In</Text>
               </TouchableOpacity>
               
-              <TouchableOpacity 
+              <TouchableOpacity accessibilityRole="button" 
                 style={styles.modalSecondaryBtn}
                 onPress={() => {
                   setShowAuthModal(false);
@@ -358,19 +358,19 @@ export default function FoodScreen() {
       {/* Header */}
       <View style={[styles.header, { paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 15 : 20 }]}>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} hitSlop={{top:10, bottom:10, left:10, right:10}}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn} hitSlop={{top:10, bottom:10, left:10, right:10}}>
                 <Ionicons name="arrow-back" size={28} color={COLORS.primary} />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Food</Text>
         </View>
-        <TouchableOpacity style={styles.headerCartBtn} onPress={handleGoToCart} hitSlop={{top:10, bottom:10, left:10, right:10}}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open cart" style={styles.headerCartBtn} onPress={handleGoToCart} hitSlop={{top:10, bottom:10, left:10, right:10}}>
             <Ionicons name="cart-outline" size={26} color={COLORS.primary} />
         </TouchableOpacity>
       </View>
 
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
-          <TextInput 
+          <TextInput accessibilityLabel="Search for restaurants or dishes" 
             placeholder="Search for restaurants or dishes..." 
             style={styles.searchInput}
             placeholderTextColor="#999"
@@ -384,7 +384,7 @@ export default function FoodScreen() {
       <View style={styles.filterRowContainer}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
           {FILTERS.map((filter, index) => (
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: activeIndex === index }} 
               key={filter} 
               onPress={() => setActiveIndex(index)}
               style={[styles.filterPill, activeIndex === index && styles.activePill]}
@@ -395,13 +395,13 @@ export default function FoodScreen() {
         </ScrollView>
       </View>
 
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={filteredData}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.itemContainer} activeOpacity={0.8} onPress={() => setSelectedItem(item)}>
+          <TouchableOpacity accessibilityRole="button" style={styles.itemContainer} activeOpacity={0.8} onPress={() => setSelectedItem(item)}>
             <View style={styles.imageWrapper}>
               <Image source={item.image} style={styles.bizImage} />
               {item.verified && (
@@ -432,7 +432,7 @@ export default function FoodScreen() {
         )}
       />
 
-      <TouchableOpacity style={styles.fab} onPress={handleViewOrders} activeOpacity={0.8}>
+      <TouchableOpacity accessibilityRole="button" style={styles.fab} onPress={handleViewOrders} activeOpacity={0.8}>
         <MaterialCommunityIcons name="receipt-text-outline" size={24} color="#FFF" />
         <Text style={styles.fabText}>My Orders</Text>
       </TouchableOpacity>
@@ -453,7 +453,7 @@ export default function FoodScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            <TouchableOpacity style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
               <Ionicons name="close" size={24} color="#666" />
             </TouchableOpacity>
             
@@ -466,7 +466,7 @@ export default function FoodScreen() {
               Please sign in or create an account to continue.
             </Text>
             
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.modalPrimaryBtn}
               onPress={() => {
                 setShowAuthModal(false);
@@ -477,7 +477,7 @@ export default function FoodScreen() {
               <Text style={styles.modalPrimaryBtnText}>Sign In</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.modalSecondaryBtn}
               onPress={() => {
                 setShowAuthModal(false);

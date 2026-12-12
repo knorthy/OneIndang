@@ -29,7 +29,7 @@ const UserProfileSheet = React.forwardRef(
       >
         <BottomSheetView style={styles.container}>
           
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.button}
             onPress={handleEditPress}
             activeOpacity={0.7}
@@ -43,7 +43,7 @@ const UserProfileSheet = React.forwardRef(
             <Text style={styles.buttonText}>Edit Profile</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.button, styles.logoutButton]}
             onPress={handleLogoutPress}
             activeOpacity={0.7}

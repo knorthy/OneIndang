@@ -42,7 +42,7 @@ export default function CartScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.closeBtn}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close cart" onPress={() => router.back()} style={styles.closeBtn}>
           <Ionicons name="close" size={24} color={COLORS.text} />
         </TouchableOpacity>
         <View>
@@ -51,7 +51,7 @@ export default function CartScreen() {
         </View>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         <View style={styles.section}>
             <Text style={styles.sectionTitle}>Orders</Text>
@@ -69,11 +69,11 @@ export default function CartScreen() {
                         </View>
                         
                         <View style={styles.qtyContainer}>
-                            <TouchableOpacity onPress={() => removeFromCart(item.id)} style={styles.qtyBtn}>
+                            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Decrease quantity" onPress={() => removeFromCart(item.id)} style={styles.qtyBtn}>
                                 <Ionicons name="remove" size={16} color={COLORS.textGray} />
                             </TouchableOpacity>
                             <Text style={styles.qtyText}>{item.qty}</Text>
-                            <TouchableOpacity onPress={() => addToCart(item, item.restaurant)} style={styles.qtyBtn}>
+                            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Increase quantity" onPress={() => addToCart(item, item.restaurant)} style={styles.qtyBtn}>
                                 <Ionicons name="add" size={16} color={COLORS.textGray} />
                             </TouchableOpacity>
                         </View>
@@ -90,7 +90,7 @@ export default function CartScreen() {
                         <Image source={item.img} style={styles.upsellImg} />
                         <Text style={styles.upsellName} numberOfLines={1}>{item.name}</Text>
                         <Text style={styles.upsellPrice}>+ ₱{item.price.toFixed(2)}</Text>
-                        <TouchableOpacity style={styles.upsellAdd} onPress={() => handleAddUpsell(item)}>
+                        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Increase quantity" style={styles.upsellAdd} onPress={() => handleAddUpsell(item)}>
                             <Ionicons name="add" color="white" size={18} />
                         </TouchableOpacity>
                     </View>
@@ -119,7 +119,7 @@ export default function CartScreen() {
             </View>
         </View>
 
-        <TouchableOpacity style={styles.voucherBtn}>
+        <TouchableOpacity accessibilityRole="button" style={styles.voucherBtn}>
             <MaterialCommunityIcons name="ticket-percent-outline" size={24} color={COLORS.textGray} />
             <Text style={styles.voucherText}>Apply a voucher</Text>
         </TouchableOpacity>
@@ -139,7 +139,7 @@ export default function CartScreen() {
             <Text style={styles.footerTotalLabel}>Total <Text style={{fontWeight:'normal', fontSize: 12}}>(incl. fees)</Text></Text>
             <Text style={styles.footerTotalValue}>₱ {total.toFixed(2)}</Text>
         </View>
-        <TouchableOpacity style={styles.checkoutBtn} onPress={handleReviewPayment}>
+        <TouchableOpacity accessibilityRole="button" style={styles.checkoutBtn} onPress={handleReviewPayment}>
             <Text style={styles.checkoutText}>Review payment and address</Text>
         </TouchableOpacity>
       </View>

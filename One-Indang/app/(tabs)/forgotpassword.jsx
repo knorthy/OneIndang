@@ -78,7 +78,7 @@ export default function ForgotPasswordScreen() {
             
           {/* Header */}
           <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backButton}>
               <Ionicons name="chevron-back" size={hp(3.5)} color="black" />
             </TouchableOpacity>
           </View>
@@ -127,7 +127,7 @@ export default function ForgotPasswordScreen() {
                   <View style={styles.inputGroup}>
                     <Text style={styles.label}>Enter your email</Text>
                     <View style={styles.inputWrapper}>
-                      <TextInput
+                      <TextInput accessibilityLabel="example@email.com"
                         style={styles.input}
                         placeholder="example@email.com"
                         placeholderTextColor="#9CA3AF"
@@ -161,14 +161,14 @@ export default function ForgotPasswordScreen() {
               ]}>
                 {emailSent ? (
                   <>
-                    <TouchableOpacity 
+                    <TouchableOpacity accessibilityRole="button" 
                       style={styles.continueButton} 
                       onPress={() => router.replace('/login')}
                     >
                       <Text style={styles.continueButtonText}>Back to Login</Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity 
+                    <TouchableOpacity accessibilityRole="button" 
                       style={styles.backToLoginButton}
                       onPress={() => {
                         setEmailSent(false);
@@ -180,7 +180,7 @@ export default function ForgotPasswordScreen() {
                   </>
                 ) : (
                   <>
-                    <TouchableOpacity 
+                    <TouchableOpacity accessibilityRole="button" 
                       style={[styles.continueButton, isLoading && { opacity: 0.6 }]} 
                       onPress={handleResetPassword}
                       disabled={isLoading}
@@ -190,7 +190,7 @@ export default function ForgotPasswordScreen() {
                       </Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity 
+                    <TouchableOpacity accessibilityRole="button" 
                       style={styles.backToLoginButton}
                       onPress={() => router.replace('/login')}
                     >

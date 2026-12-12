@@ -106,7 +106,7 @@ export default function ConstructionScreen() {
           <Text style={styles.agentTitle}>Listing Representative</Text>
         </View>
         <View style={styles.agentActions}>
-          <TouchableOpacity style={styles.agentActionBtn} onPress={() => handleCall(selectedItem?.phone)}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Call ${selectedItem?.name}`} style={styles.agentActionBtn} onPress={() => handleCall(selectedItem?.phone)}>
             <Ionicons name="call" size={20} color={COLORS.secondary} />
           </TouchableOpacity>
         </View>
@@ -153,18 +153,18 @@ export default function ConstructionScreen() {
 
     return (
       <View style={styles.detailContainer}>
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(15) }}>
+        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(15) }}>
           <View style={styles.imageContainer}>
             <Image source={{ uri: selectedItem?.image }} style={styles.mainImage} />
             <SafeAreaView style={styles.headerOverlay} edges={['top']}>
-              <TouchableOpacity style={styles.circleBtn} onPress={() => setSelectedItem(null)}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={() => setSelectedItem(null)}>
                 <Ionicons name="arrow-back" size={20} color={COLORS.text} />
               </TouchableOpacity>
               <View style={{ flexDirection: 'row' }}>
-                <TouchableOpacity style={[styles.circleBtn, { marginRight: 10 }]} onPress={() => handleShare(selectedItem)}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={[styles.circleBtn, { marginRight: 10 }]} onPress={() => handleShare(selectedItem)}>
                   <Ionicons name="share-social-outline" size={20} color={COLORS.text} />
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.circleBtn}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.circleBtn}>
                   <Ionicons name="heart-outline" size={20} color={COLORS.secondary} />
                 </TouchableOpacity>
               </View>
@@ -186,7 +186,7 @@ export default function ConstructionScreen() {
             {/* TABS HEADER */}
             <View style={styles.tabContainer}>
               {['About', 'Gallery', 'Review'].map((tab) => (
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
                   key={tab} 
                   onPress={() => setActiveTab(tab)} 
                   style={[styles.tabItem, activeTab === tab && styles.activeTabItem]}
@@ -209,7 +209,7 @@ export default function ConstructionScreen() {
             <Text style={styles.footerLabel}>Service Fee / Min</Text>
             <Text style={styles.priceText}>₱{selectedItem?.price} <Text style={styles.perMonth}>/est</Text></Text>
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity accessibilityRole="button" 
             style={[styles.bookBtn, {backgroundColor: COLORS.primary}]}
             onPress={handleInquiry}
           >
@@ -236,7 +236,7 @@ export default function ConstructionScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       
       {/* SCROLLVIEW WITH STICKY HEADER AT INDEX 1 */}
-      <ScrollView 
+      <ScrollView keyboardShouldPersistTaps="handled" 
         stickyHeaderIndices={[1]} 
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: hp(5) }}
@@ -244,7 +244,7 @@ export default function ConstructionScreen() {
         
         {/* Index 0: Header (Scrolls Away) */}
         <View style={styles.headerBox}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
             <Ionicons name="arrow-back" size={24} color={COLORS.text} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Construction</Text>
@@ -254,7 +254,7 @@ export default function ConstructionScreen() {
         <View style={styles.stickyContainer}>
           <View style={styles.searchContainer}>
             <View style={styles.searchBar}>
-              <TextInput 
+              <TextInput accessibilityLabel="Search materials" 
                 placeholder="Search materials..." 
                 style={styles.searchInput}
                 placeholderTextColor="#999"
@@ -268,7 +268,7 @@ export default function ConstructionScreen() {
           <View style={styles.filterRowContainer}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
               {CONSTRUCTION_FILTERS.map((filter, index) => (
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: activeIndex === index }} 
                   key={filter} 
                   onPress={() => setActiveIndex(index)}
                   style={[styles.filterPill, activeIndex === index && styles.activePill]}
@@ -283,7 +283,7 @@ export default function ConstructionScreen() {
         {/* Index 2: List Content */}
         <View style={styles.listContent}>
           {filteredData.map((item) => (
-            <TouchableOpacity key={item.id} style={styles.itemContainer} activeOpacity={0.8} onPress={() => setSelectedItem(item)}>
+            <TouchableOpacity accessibilityRole="button" key={item.id} style={styles.itemContainer} activeOpacity={0.8} onPress={() => setSelectedItem(item)}>
               <View style={styles.imageWrapper}>
                 <Image source={{ uri: item.image }} style={styles.bizImage} />
                 {item.verified && (

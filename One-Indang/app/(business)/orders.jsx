@@ -14,18 +14,18 @@ export default function OrdersScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={24} color={COLORS.text} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>My Orders</Text>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {orders.length === 0 ? (
           <View style={styles.emptyContainer}>
             <MaterialCommunityIcons name="receipt" size={64} color="#DDD" />
             <Text style={styles.emptyText}>No active orders yet.</Text>
-            <TouchableOpacity onPress={() => router.navigate('/(business)/foodtripind')} style={styles.browseBtn}>
+            <TouchableOpacity accessibilityRole="button" onPress={() => router.navigate('/(business)/foodtripind')} style={styles.browseBtn}>
                 <Text style={styles.browseText}>Browse Food</Text>
             </TouchableOpacity>
           </View>

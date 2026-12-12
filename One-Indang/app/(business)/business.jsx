@@ -71,7 +71,7 @@ const BusinessListScreen = () => {
       <SafeAreaView style={styles.container} edges={['top']}>
         <Stack.Screen options={{ headerShown: false }} />
 
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(15) }}>
+        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(15) }}>
           
           <View style={styles.headerBox}>
             <Text style={styles.title}>BUSINESS</Text>
@@ -84,7 +84,7 @@ const BusinessListScreen = () => {
             </View>
             <View style={styles.gridContainer}>
               {BUSINESS_CATEGORIES.map((cat) => (
-                <TouchableOpacity style={styles.catItem} key={cat.id} onPress={() => router.push(cat.route)}>
+                <TouchableOpacity accessibilityRole="button" style={styles.catItem} key={cat.id} onPress={() => router.push(cat.route)}>
                   <View style={styles.catCircle}>
                     <Image source={{ uri: cat.img }} style={styles.catImage} />
                   </View>
@@ -98,7 +98,7 @@ const BusinessListScreen = () => {
           <View style={styles.sectionContainer}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.sectionLabel}>POPULAR BUSINESSES</Text>
-              <TouchableOpacity onPress={toggleShowAll} style={styles.toggleBtn}>
+              <TouchableOpacity accessibilityRole="button" onPress={toggleShowAll} style={styles.toggleBtn}>
                 <Text style={styles.moreText}>{showAll ? 'Show Less' : 'Show All'}</Text>
                 <Ionicons name={showAll ? "chevron-up" : "chevron-forward"} size={16} color={THEME_BLUE} />
               </TouchableOpacity>
@@ -132,7 +132,7 @@ const BusinessListScreen = () => {
               </View>
               <View style={styles.favListContainer}>
                 {favorites.map((fav) => (
-                  <TouchableOpacity 
+                  <TouchableOpacity accessibilityRole="button" 
                     key={fav.id} 
                     style={styles.favListItem}
                     onPress={() => setSelectedProperty(fav)}
@@ -142,7 +142,7 @@ const BusinessListScreen = () => {
                         <Text style={styles.favListTitle}>{fav.name}</Text>
                         <Text style={styles.favListSub}>{fav.category}</Text>
                     </View>
-                    <TouchableOpacity style={styles.removeBtn} onPress={() => toggleFavorite(fav)}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove from saved places" style={styles.removeBtn} onPress={() => toggleFavorite(fav)}>
                         <Ionicons name="trash-outline" size={18} color="white" />
                     </TouchableOpacity>
                   </TouchableOpacity>
@@ -196,7 +196,7 @@ const BusinessListScreen = () => {
 // --- SUB-COMPONENTS ---
 
 const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical }) => (
-  <TouchableOpacity 
+  <TouchableOpacity accessibilityRole="button" 
     style={[styles.popularCard, isVertical && styles.verticalCard]} 
     onPress={onPress}
   >
@@ -205,7 +205,7 @@ const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical 
       <View style={[styles.statusBadge, { backgroundColor: item.isOpen ? SUCCESS_GREEN : HEART_RED }]}>
           <Text style={styles.statusText}>{item.isOpen ? 'OPEN' : 'CLOSED'}</Text>
       </View>
-      <TouchableOpacity style={styles.heartBtn} onPress={() => toggleFavorite(item)}>
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.heartBtn} onPress={() => toggleFavorite(item)}>
         <Ionicons name={isLiked ? "heart" : "heart-outline"} size={22} color={isLiked ? HEART_RED : "#333"} />
       </TouchableOpacity>
     </View>
@@ -218,13 +218,13 @@ const BusinessCard = memo(({ item, isLiked, toggleFavorite, onPress, isVertical 
 
 const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => (
   <SafeAreaView style={styles.container} edges={['top']}>
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
+    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(12) }}>
       <View style={styles.detailsHeader}>
         <Image source={{ uri: item.image }} style={styles.detailsMainImg} />
-        <TouchableOpacity style={styles.backCircle} onPress={onBack}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backCircle} onPress={onBack}>
           <Ionicons name="arrow-back" size={24} color="#333" />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.detailsHeart} onPress={() => toggleFavorite(item)}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isLiked }} style={styles.detailsHeart} onPress={() => toggleFavorite(item)}>
           <Ionicons name={isLiked ? "heart" : "heart-outline"} size={24} color={isLiked ? HEART_RED : "#333"} />
         </TouchableOpacity>
       </View>
@@ -258,7 +258,7 @@ const DetailsView = ({ item, onBack, isLiked, toggleFavorite }) => (
         <Text style={styles.priceLabel}>Total Price</Text>
         <Text style={styles.priceValue}>{item.price} <Text style={styles.pricePeriod}>/month</Text></Text>
       </View>
-      <TouchableOpacity style={styles.bookBtn}>
+      <TouchableOpacity accessibilityRole="button" style={styles.bookBtn}>
         <Text style={styles.bookBtnText}>Book Now</Text>
       </TouchableOpacity>
     </View>

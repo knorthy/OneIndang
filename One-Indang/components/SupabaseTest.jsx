@@ -43,7 +43,7 @@ export default function SupabaseTest() {
 
   return (
     <View style={{ padding: 20, marginTop: 50 }}>
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         onPress={testConnection}
         style={{ backgroundColor: 'blue', padding: 15, borderRadius: 5, marginBottom: 20 }}
       >

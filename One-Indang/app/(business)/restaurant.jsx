@@ -79,17 +79,17 @@ export default function RestaurantDetailsScreen() {
             source={{ uri: image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4' }} 
             style={styles.headerImage} 
         />
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={24} color="black" />
         </TouchableOpacity>
         
         <View style={styles.headerIcons}>
-            <TouchableOpacity style={styles.iconBtn}><Ionicons name="heart-outline" size={24} color="black" /></TouchableOpacity>
-            <TouchableOpacity style={styles.iconBtn}><Ionicons name="share-social-outline" size={24} color="black" /></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" style={styles.iconBtn}><Ionicons name="heart-outline" size={24} color="black" /></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.iconBtn}><Ionicons name="share-social-outline" size={24} color="black" /></TouchableOpacity>
         </View>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.titleSection}>
             <View style={styles.badge}><Text style={styles.badgeText}>Fast Food</Text></View>
             <View style={styles.ratingRow}>
@@ -103,7 +103,7 @@ export default function RestaurantDetailsScreen() {
 
         <View style={styles.tabContainer}>
             {['About', 'Gallery', 'Review'].map((tab) => (
-                <TouchableOpacity 
+                <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === tab }} 
                     key={tab} 
                     onPress={() => setActiveTab(tab)}
                     style={[styles.tab, activeTab === tab && styles.activeTab]}
@@ -143,8 +143,8 @@ export default function RestaurantDetailsScreen() {
                 <Text style={styles.contactName}>Manager On Duty</Text>
                 <Text style={styles.contactRole}>Customer Relations</Text>
             </View>
-            <TouchableOpacity style={styles.contactBtn}><Ionicons name="chatbubble-ellipses-outline" size={22} color="#D32F2F" /></TouchableOpacity>
-            <TouchableOpacity style={styles.contactBtn}><Ionicons name="call-outline" size={22} color="#D32F2F" /></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.contactBtn}><Ionicons name="chatbubble-ellipses-outline" size={22} color="#D32F2F" /></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Call" style={styles.contactBtn}><Ionicons name="call-outline" size={22} color="#D32F2F" /></TouchableOpacity>
         </View>
       </ScrollView>
 
@@ -153,7 +153,7 @@ export default function RestaurantDetailsScreen() {
             <Text style={styles.avgLabel}>Avg. Cost</Text>
             <Text style={styles.priceText}>₱250 <Text style={styles.perPerson}>/person</Text></Text>
         </View>
-        <TouchableOpacity style={styles.orderButton} onPress={handleOrderNow}>
+        <TouchableOpacity accessibilityRole="button" style={styles.orderButton} onPress={handleOrderNow}>
             <Text style={styles.orderButtonText}>Order Now</Text>
         </TouchableOpacity>
       </View>
@@ -167,7 +167,7 @@ export default function RestaurantDetailsScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            <TouchableOpacity style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={styles.modalClose} onPress={() => setShowAuthModal(false)}>
               <Ionicons name="close" size={24} color="#666" />
             </TouchableOpacity>
             
@@ -180,14 +180,14 @@ export default function RestaurantDetailsScreen() {
               Please sign in or create an account to place an order.
             </Text>
             
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.modalPrimaryBtn}
               onPress={() => handleAuthNavigation('/(tabs)/login')}
             >
               <Text style={styles.modalPrimaryBtnText}>Sign In</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity 
+            <TouchableOpacity accessibilityRole="button" 
               style={styles.modalSecondaryBtn}
               onPress={() => handleAuthNavigation('/(tabs)/signup')}
             >

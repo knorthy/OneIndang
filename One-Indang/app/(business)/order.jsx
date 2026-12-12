@@ -103,14 +103,14 @@ export default function OrderScreen() {
         <View style={styles.fixedHeaderWrapper}>
             <Animated.View style={[styles.headerBackground, { opacity: headerBgOpacity }]} />
             <View style={styles.headerNav}>
-                <TouchableOpacity style={styles.circleBtn} onPress={handleBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Go back" style={styles.circleBtn} onPress={handleBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                   <Ionicons name="arrow-back" size={24} color={COLORS.text} />
                 </TouchableOpacity>
                 <View style={styles.rightHeaderBtns}>
-                  <TouchableOpacity style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Save to favourites" accessibilityState={{ selected: !!isFavorite }} style={styles.circleBtn} onPress={() => setIsFavorite(!isFavorite)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={24} color={isFavorite ? COLORS.secondary : COLORS.text} />
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.circleBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel="Share" style={styles.circleBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Ionicons name="share-outline" size={24} color={COLORS.text} />
                   </TouchableOpacity>
                 </View>
@@ -138,7 +138,7 @@ export default function OrderScreen() {
               <Text style={styles.ratingValue}> 4.8 (Verified)</Text>
             </View>
             
-            <TouchableOpacity style={styles.deliveryBox}>
+            <TouchableOpacity accessibilityRole="button" style={styles.deliveryBox}>
               <View style={styles.deliveryContent}>
                 <View style={styles.iconWrapper}><MaterialCommunityIcons name="moped" size={24} color={COLORS.secondary} /></View>
                 <View style={styles.deliveryTextContainer}>
@@ -153,7 +153,7 @@ export default function OrderScreen() {
           <View style={styles.stickyArea}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabScroll}>
               {categories.map((tab, index) => (
-                <TouchableOpacity key={tab} onPress={() => onTabPress(index)} style={[styles.tabBtn, activeTab === index && styles.activeTab]}>
+                <TouchableOpacity accessibilityRole="button" key={tab} onPress={() => onTabPress(index)} style={[styles.tabBtn, activeTab === index && styles.activeTab]}>
                   <Text style={[styles.tabText, activeTab === index && styles.activeTabText]}>{tab}</Text>
                 </TouchableOpacity>
               ))}
@@ -185,7 +185,7 @@ export default function OrderScreen() {
 
         {cartCount > 0 && (
           <View style={styles.cartBarContainer}>
-            <TouchableOpacity style={styles.cartBar} onPress={handleViewCart} activeOpacity={0.9}>
+            <TouchableOpacity accessibilityRole="button" style={styles.cartBar} onPress={handleViewCart} activeOpacity={0.9}>
               <View style={styles.cartLeft}>
                 <View style={styles.cartBadge}><Text style={styles.cartBadgeText}>{cartCount}</Text></View>
                 <View style={{marginLeft: 12}}>
@@ -212,16 +212,16 @@ const MenuItem = ({ name, price, img, qty, onAdd, onRemove }) => (
         <Text style={styles.foodPrice}>₱ {price.toFixed(2)}</Text>
         
         {qty === 0 ? (
-            <TouchableOpacity style={styles.addBtnCircle} onPress={onAdd}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add one more" style={styles.addBtnCircle} onPress={onAdd}>
                 <Ionicons name="add" size={24} color={COLORS.secondary} />
             </TouchableOpacity>
         ) : (
             <View style={styles.counterControl}>
-                <TouchableOpacity onPress={onRemove} style={styles.counterBtn}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Remove one" onPress={onRemove} style={styles.counterBtn}>
                     <Ionicons name="remove" size={18} color="white" />
                 </TouchableOpacity>
                 <Text style={styles.counterVal}>{qty}</Text>
-                <TouchableOpacity onPress={onAdd} style={styles.counterBtn}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Add one more" onPress={onAdd} style={styles.counterBtn}>
                     <Ionicons name="add" size={18} color="white" />
                 </TouchableOpacity>
             </View>
