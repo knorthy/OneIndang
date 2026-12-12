@@ -1,0 +1,25 @@
+[
+  {
+    "title": "MV Santiago Medical & Diagnostic Center",
+    "address": "Poblacion 3, Indang, Cavite (Near Town Plaza)",
+    "numbers": [
+      "(046) 460-5630",
+      "0998-341-4278"
+    ]
+  },
+  {
+    "title": "Indang Municipal Health Center (RHU)",
+    "address": "Ambrocio Mojica St., Poblacion 4, Indang, Cavite",
+    "numbers": [
+      "(046) 460-4708",
+      "(046) 415-0624"
+    ]
+  },
+  {
+    "title": "Indang Municipal Health Office",
+    "address": "New Municipal Building, Indang, Cavite",
+    "numbers": [
+      "(046) 415-0624"
+    ]
+  }
+]

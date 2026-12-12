@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { View, Text, TextInput, ScrollView, Animated, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -15,7 +16,8 @@ import StatusBarScrim from '../../components/StatusBarScrim';
 import { hp, wp } from '../../helpers/common';
 import { TYPE } from '../../constants/type';
 import { FOOD_DATA } from '../../constants/foodData';
-import { FOOD_MENUS, FOOD_REVIEWS } from '../../constants/foodMenus';
+import { FOOD_MENUS } from '../../constants/foodMenus';
+import { ordersAPI } from '../../services/api';
 
 const TABS = ['Menu', 'Gallery', 'Reviews'];
 const peso = (n) => `₱${n.toFixed(2)}`;
@@ -64,14 +66,18 @@ function Restaurant({ restaurant }) {
 
   const menu = useMemo(() => FOOD_MENUS[restaurant.id] ?? [], [restaurant.id]);
   const categories = useMemo(() => [...new Set(menu.map((m) => m.category))], [menu]);
-  const popular = useMemo(() => [...menu].sort((a, b) => b.orders - a.orders).slice(0, 5), [menu]);
+  // Real order counts from the database; the row stays hidden until people have actually ordered.
+  const { data: counts } = useQuery({ queryKey: ['popular', restaurant.id], queryFn: () => ordersAPI.popularItems(restaurant.id), staleTime: 5 * 60_000 });
+  const popular = useMemo(() => {
+    const byId = new Map((counts ?? []).map((c) => [c.menu_item_id, Number(c.orders)]));
+    return menu.filter((m) => byId.get(m.id) > 0).map((m) => ({ ...m, orders: byId.get(m.id) })).sort((a, b) => b.orders - a.orders).slice(0, 5);
+  }, [menu, counts]);
   const q = query.trim().toLowerCase();
   const results = useMemo(
     () => (q ? menu.filter((m) => [m.name, m.desc, m.category].some((t) => t.toLowerCase().includes(q))) : []),
     [menu, q]
   );
   const gallery = useMemo(() => [restaurant.image, ...new Map(menu.map((m) => [m.id, m.img])).values()], [restaurant, menu]);
-  const reviews = FOOD_REVIEWS[restaurant.id] ?? [];
 
   const qtyOf = (itemId) => cartItems.find((i) => i.id === itemId)?.qty ?? 0;
   const add = (item) => addToCart(item, restaurant.name);
@@ -149,7 +155,7 @@ function Restaurant({ restaurant }) {
           <View style={styles.factRow}>
             <View style={styles.fact}>
               <Icon name="moped-outline" size={20} tone="accentText" />
-              <Text style={styles.factText}>₱59 delivery · 25–50 min</Text>
+              <Text style={styles.factText}>₱{restaurant.deliveryFee} delivery · {restaurant.eta}</Text>
             </View>
             <View style={styles.fact}>
               <Icon name="clock-outline" size={20} tone="accentText" />
@@ -212,7 +218,7 @@ function Restaurant({ restaurant }) {
                 </View>
               ) : (
                 <>
-                  {popular.length >= 3 && (
+                  {popular.length >= 1 && (
                     <View style={styles.popularBlock}>
                       <Text accessibilityRole="header" style={styles.sectionTitle}>Popular</Text>
                       <Text style={styles.sectionSub}>Most ordered at {restaurant.name}</Text>
@@ -247,28 +253,8 @@ function Restaurant({ restaurant }) {
 
           {tab === 'Reviews' && (
             <View style={styles.reviews}>
-              <View style={styles.reviewSummary}>
-                <Icon name="star" size={20} tone="star" />
-                <Text style={styles.reviewSummaryText}>{restaurant.rating} · {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}</Text>
-              </View>
-              {reviews.length === 0 && <Text style={styles.resultCount}>No reviews yet.</Text>}
-              {reviews.map((r) => (
-                <View key={r.id} style={styles.review}>
-                  <View style={styles.reviewHead}>
-                    <View style={styles.avatar}><Text style={styles.avatarText}>{r.user[0]}</Text></View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.reviewUser}>{r.user}</Text>
-                      <Text style={styles.reviewDate}>{r.date}</Text>
-                    </View>
-                    <View accessible accessibilityLabel={`${r.rating} out of 5 stars`} style={styles.stars}>
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <MaterialCommunityIcons key={s} name="star" size={14} color={s <= r.rating ? colors.star : colors.border} />
-                      ))}
-                    </View>
-                  </View>
-                  <Text style={styles.reviewComment}>{r.comment}</Text>
-                </View>
-              ))}
+              <Text accessibilityRole="header" style={styles.sectionTitle}>No reviews yet</Text>
+              <Text style={styles.resultCount}>Reviews from customers who have ordered here will appear on this tab.</Text>
             </View>
           )}
         </View>

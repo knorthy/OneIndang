@@ -8,12 +8,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { auth } from '../../services/supabase';
+import { friendlyError } from '../../services/errors';
+import { reportError } from '../../services/monitoring';
+import { queryClient } from '../../services/queryClient';
+import { showToast } from '../../components/Toast';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import { useProfilePhoto, setProfilePhoto } from '../../hooks/use-profile-photo';
 import { useNotifications } from '../../hooks/use-notifications';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
-import { showToast } from '../../components/Toast';
 import { hp, wp } from '../../helpers/common';
 import { TYPE } from '../../constants/type';
 
@@ -91,6 +94,31 @@ export default function ProfileScreen() {
         },
       },
     ]);
+
+  const deleteAccount = () =>
+    Alert.alert(
+      'Delete your account?',
+      'This permanently deletes your profile and your order history. It cannot be undone.',
+      [
+        { text: 'Keep my account', style: 'cancel' },
+        {
+          text: 'Delete account',
+          style: 'destructive',
+          onPress: async () => {
+            const { error } = await auth.deleteAccount();
+            if (error) {
+              reportError(error, 'delete account');
+              showToast(friendlyError(error, 'We could not delete your account. Please try again.'));
+              return;
+            }
+            setProfilePhoto(null);
+            queryClient.clear();
+            showToast('Your account was deleted.');
+            router.replace('/main');
+          },
+        },
+      ]
+    );
 
   const Header = (
     <View style={styles.header}>
@@ -225,11 +253,16 @@ export default function ProfileScreen() {
           <Text accessibilityRole="header" style={[styles.sectionTitle, styles.sectionTitlePad]}>Help</Text>
           <Row icon="phone-alert-outline" label="Emergency hotlines" onPress={() => router.push('/emergency')} />
           <Row icon="book-open-page-variant-outline" label="Citizen's guide" onPress={() => router.push({ pathname: '/services', params: { tab: 'citizen' } })} />
+          <Row icon="shield-lock-outline" label="Privacy policy" onPress={() => router.push('/privacy')} />
+          <Row icon="file-document-outline" label="Terms of use" onPress={() => router.push('/terms')} />
         </View>
 
         <Touchable accessibilityRole="button" style={styles.logout} onPress={logout}>
           <MaterialCommunityIcons name="logout" size={20} color={colors.accentText} />
           <Text style={styles.logoutText}>Log out</Text>
+        </Touchable>
+        <Touchable accessibilityRole="button" style={styles.deleteAccount} onPress={deleteAccount}>
+          <Text style={styles.deleteAccountText}>Delete account</Text>
         </Touchable>
         <Text style={styles.version}>One Indang · v{Constants.expoConfig?.version ?? '1.0.0'}</Text>
       </ColumnScrollView>
@@ -308,6 +341,8 @@ const makeStyles = (colors) => StyleSheet.create({
 
   logout: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 52, marginHorizontal: wp(5), marginTop: hp(4), borderRadius: 14, borderWidth: 1, borderColor: colors.accent },
   logoutText: { fontSize: TYPE.body, fontWeight: '700', color: colors.accentText },
+  deleteAccount: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: hp(1) },
+  deleteAccountText: { fontSize: TYPE.label, fontWeight: '600', color: colors.textSecondary, textDecorationLine: 'underline' },
   version: { textAlign: 'center', fontSize: TYPE.caption, color: colors.textTertiary, marginTop: hp(2) },
 
   guest: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: wp(8), gap: 10 },

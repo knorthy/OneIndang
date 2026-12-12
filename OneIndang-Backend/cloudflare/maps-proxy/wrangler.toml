@@ -1,0 +1,17 @@
+name = "oneindang-maps-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"   # not secret
+
+# Per-user limit: 30 requests a minute. Binding syntax: confirm against current Cloudflare docs at deploy time.
+[[unsafe.bindings]]
+name = "LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+# Secrets (never commit these):
+#   npx wrangler secret put GOOGLE_MAPS_API_KEY
+#   npx wrangler secret put SUPABASE_ANON_KEY

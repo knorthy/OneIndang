@@ -1,193 +1,135 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { ordersAPI } from '../services/api';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { Alert } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
+import { ordersAPI, ordersQuery } from '../services/api';
 import { auth } from '../services/supabase';
+import { friendlyError } from '../services/errors';
+import { reportError } from '../services/monitoring';
+import { restaurantByName } from '../constants/foodData';
 
 const CartContext = createContext();
 
+// A fresh key per distinct basket. The server returns the first order for a repeated key, so a retry
+// after a dropped connection can never create a duplicate order.
+const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+
+const formatOrder = (order) => ({
+  id: order.id,
+  date: new Date(order.order_date).toLocaleString(),
+  status: order.status,
+  statusNote: order.status_note,
+  restaurantName: order.restaurant_name,
+  total: Number(order.total_amount).toFixed(2),
+  address: order.delivery_address,
+  paymentMethod: order.payment_method,
+  items: (order.order_items ?? []).map((item) => ({
+    id: item.id,
+    name: item.item_name,
+    price: Number(item.item_price),
+    qty: item.quantity,
+  })),
+});
+
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
-  const [orders, setOrders] = useState([]); // Order history from database
-  const [isLoading, setIsLoading] = useState(false);
+  const [isPlacing, setIsPlacing] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  const attempt = useRef({ key: null, signature: null });
 
-  // Get current user on mount
+  // Follow sign-in / sign-out without anyone having to call updateUser().
   useEffect(() => {
-    const getUser = async () => {
-      try {
-        const { user } = await auth.getCurrentUser();
-        setCurrentUser(user);
-      } catch (error) {
-        console.log('No user logged in');
-      }
-    };
-    getUser();
+    let alive = true;
+    auth.getCurrentUser().then(({ user }) => alive && setCurrentUser(user)).catch(() => {});
+    const { data } = auth.onAuthStateChange((_event, session) => setCurrentUser(session?.user ?? null));
+    return () => { alive = false; data?.subscription?.unsubscribe(); };
   }, []);
 
-  // Fetch orders from database when user changes
-  const fetchOrders = useCallback(async () => {
-    if (!currentUser?.id) return;
-    
-    setIsLoading(true);
-    try {
-      const response = await ordersAPI.getByUser(currentUser.id);
-      if (response.success) {
-        // Transform database orders to match local format
-        const formattedOrders = response.data.map(order => ({
-          id: order.id,
-          date: new Date(order.order_date).toLocaleString(),
-          status: order.status,
-          restaurantName: order.restaurant_name,
-          total: order.total_amount.toFixed(2),
-          address: order.delivery_address,
-          paymentMethod: order.payment_method,
-          items: order.order_items.map(item => ({
-            id: item.id,
-            name: item.item_name,
-            price: item.item_price,
-            qty: item.quantity
-          }))
-        }));
-        setOrders(formattedOrders);
-      }
-    } catch (error) {
-      console.error('Error fetching orders:', error);
-      // Keep local orders if fetch fails
-    } finally {
-      setIsLoading(false);
-    }
-  }, [currentUser?.id]);
+  const userId = currentUser?.id;
+  const ordersResult = useQuery({ ...ordersQuery(userId), enabled: Boolean(userId), select: (rows) => rows.map(formatOrder) });
+  const orders = ordersResult.data ?? [];
 
-  useEffect(() => {
-    fetchOrders();
-  }, [fetchOrders]);
+  const restaurantName = cartItems[0]?.restaurant ?? null;
+  const restaurant = restaurantName ? restaurantByName(restaurantName) : null;
 
-  // Add Item to Cart
-  const addToCart = (item, restaurantName) => {
-    setCartItems((prev) => {
+  const addToCart = (item, name) => {
+    const add = (prev) => {
       const existing = prev.find((i) => i.id === item.id);
-      if (existing) {
-        return prev.map((i) => i.id === item.id ? { ...i, qty: i.qty + 1 } : i);
-      }
-      return [...prev, { ...item, qty: 1, restaurant: restaurantName }];
-    });
+      if (existing) return prev.map((i) => (i.id === item.id ? { ...i, qty: i.qty + 1 } : i));
+      return [...prev, { ...item, qty: 1, restaurant: name }];
+    };
+    if (restaurantName && name !== restaurantName) {
+      // One basket, one restaurant: ask before throwing the old basket away.
+      Alert.alert(
+        'Start a new basket?',
+        `Your basket has items from ${restaurantName}. Adding from ${name} will clear it.`,
+        [
+          { text: 'Keep my basket', style: 'cancel' },
+          { text: 'Start new basket', style: 'destructive', onPress: () => setCartItems(add([])) },
+        ]
+      );
+      return;
+    }
+    setCartItems(add);
   };
 
   const removeFromCart = (itemId) => {
     setCartItems((prev) => {
       const existing = prev.find((i) => i.id === itemId);
-      if (existing?.qty > 1) {
-        return prev.map((i) => i.id === itemId ? { ...i, qty: i.qty - 1 } : i);
-      }
+      if (existing?.qty > 1) return prev.map((i) => (i.id === itemId ? { ...i, qty: i.qty - 1 } : i));
       return prev.filter((i) => i.id !== itemId);
     });
   };
 
   const clearCart = () => setCartItems([]);
 
-  // Place Order - Now saves to database via Express API
-  const placeOrder = async (orderDetails) => {
-    setIsLoading(true);
-    
+  // Sends ids and quantities only; the server prices the basket. Throws an Error with a plain-language message.
+  const placeOrder = async ({ address, paymentMethod, note }) => {
+    if (!restaurant) throw new Error('This restaurant is not taking orders right now.');
+    setIsPlacing(true);
     try {
-      // Prepare order data for API
-      const orderData = {
-        user_id: currentUser?.id || null,
-        restaurant_name: orderDetails.restaurantName,
-        total_amount: parseFloat(orderDetails.total),
-        delivery_address: orderDetails.address,
-        payment_method: orderDetails.paymentMethod,
-        delivery_note: orderDetails.note || null,
-        items: cartItems.map(item => ({
-          name: item.name,
-          price: item.price,
-          qty: item.qty,
-          img: typeof item.img === 'string' ? item.img : null
-        }))
-      };
-
-      // Send order to Express backend (saved to Supabase database)
-      const response = await ordersAPI.create(orderData);
-      
-      if (response.success) {
-        // Add to local state with the database ID
-        const newOrder = {
-          id: response.data.id,
-          date: new Date(response.data.order_date).toLocaleString(),
-          status: response.data.status,
-          restaurantName: response.data.restaurant_name,
-          total: response.data.total_amount.toFixed(2),
-          address: response.data.delivery_address,
-          paymentMethod: response.data.payment_method,
-          items: cartItems.map(item => ({
-            name: item.name,
-            price: item.price,
-            qty: item.qty
-          }))
-        };
-        
-        setOrders((prev) => [newOrder, ...prev]);
-        clearCart();
-        
-        return { success: true, order: newOrder };
-      } else {
-        throw new Error(response.error || 'Failed to place order');
-      }
-    } catch (error) {
-      console.error('Error placing order:', error);
-      
-      // Fallback: Save order locally if API fails
-      const fallbackOrder = {
-        id: Date.now().toString(),
-        date: new Date().toLocaleString(),
-        status: 'Preparing',
-        items: [...cartItems],
-        ...orderDetails,
-      };
-      
-      setOrders((prev) => [fallbackOrder, ...prev]);
+      const signature = JSON.stringify([restaurant.id, cartItems.map((i) => [i.id, i.qty]).sort(), address, note, paymentMethod]);
+      if (attempt.current.signature !== signature) attempt.current = { key: newKey(), signature };
+      const order = await ordersAPI.create({
+        restaurantId: restaurant.id,
+        items: cartItems,
+        address,
+        paymentMethod,
+        note,
+        idempotencyKey: attempt.current.key,
+      });
+      attempt.current = { key: null, signature: null };
       clearCart();
-      
-      return { success: true, order: fallbackOrder, offline: true };
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Refresh orders from database
-  const refreshOrders = () => {
-    fetchOrders();
-  };
-
-  // Update current user (call this after login/logout)
-  const updateUser = async () => {
-    try {
-      const { user } = await auth.getCurrentUser();
-      setCurrentUser(user);
+      return { success: true, order: formatOrder(order) };
     } catch (error) {
-      setCurrentUser(null);
+      reportError(error, 'placeOrder');
+      throw new Error(friendlyError(error, 'We could not place your order. Please try again.'));
+    } finally {
+      setIsPlacing(false);
     }
   };
 
-  const cartTotal = cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  const refreshOrders = useCallback(() => ordersResult.refetch(), [ordersResult]);
+  const updateUser = async () => {
+    const { user } = await auth.getCurrentUser();
+    setCurrentUser(user);
+  };
 
-  return (
-    <CartContext.Provider value={{ 
-      cartItems, 
-      orders,
-      isLoading,
-      addToCart, 
-      removeFromCart, 
-      clearCart, 
-      placeOrder,
-      refreshOrders,
-      updateUser,
-      cartTotal, 
-      cartCount 
-    }}>
-      {children}
-    </CartContext.Provider>
+  const cartTotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  const deliveryFee = restaurant?.deliveryFee ?? 0;
+  const serviceFee = restaurant?.serviceFee ?? 0;
+
+  const value = useMemo(
+    () => ({
+      cartItems, orders, isLoading: ordersResult.isLoading || isPlacing, restaurant, restaurantName,
+      addToCart, removeFromCart, clearCart, placeOrder, refreshOrders, updateUser,
+      cartTotal, cartCount, deliveryFee, serviceFee, grandTotal: cartTotal + deliveryFee + serviceFee,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cartItems, ordersResult.data, ordersResult.isLoading, isPlacing, restaurant]
   );
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
 
 export const useCart = () => useContext(CartContext);

@@ -19,6 +19,8 @@ import BottomSheet, { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 // COMPONENT IMPORTS
 import HospitalsContent from "../../components/hospitals";
 import SlideToCall911 from "../../components/SlideToCall911";
+import { HOTLINES } from "../../constants/emergencyData";
+import { useContent } from "../../hooks/use-content";
 import FireProtectionContent from "../../components/fireprotection";
 
 // Icons
@@ -27,6 +29,7 @@ import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { reportError } from '../../services/monitoring';
 
 export default function EmergencyScreen() {
   const colors = useColors();
@@ -52,7 +55,7 @@ export default function EmergencyScreen() {
     let phoneNumber =
       Platform.OS === "android" ? `tel:${cleanNumber}` : `telprompt:${cleanNumber}`;
     Linking.openURL(phoneNumber).catch((err) =>
-      console.error("Failed to open dialer", err)
+      reportError(err, 'open dialer')
     );
   };
 
@@ -61,11 +64,7 @@ export default function EmergencyScreen() {
     Alert.alert("Copied!", `${label} number has been copied.`);
   };
 
-  const hotlines = [
-    { label: "Indang Police", number: "0917-542-0193", rawNumber: "09175420193" },
-    { label: "Indang COMCEN", number: "0917-843-1555", rawNumber: "09178431555" },
-    { label: "Indang MDRRMO", number: "(046) 415-0624", rawNumber: "0464150624" },
-  ];
+  const hotlines = useContent('hotlines', HOTLINES);
 
   const filteredHotlines = hotlines.filter(
     (item) =>

@@ -19,6 +19,7 @@ import { useRouter } from 'expo-router';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { reportError } from '../../services/monitoring';
 
 export default function ForgotPasswordScreen() {
   const colors = useColors();
@@ -52,7 +53,6 @@ export default function ForgotPasswordScreen() {
       });
 
       if (error) {
-        console.log('Password reset error:', error.message);
         
         if (error.message.toLowerCase().includes('rate limit')) {
           showToast('Too many requests. Please try again later.');
@@ -65,7 +65,7 @@ export default function ForgotPasswordScreen() {
       setEmailSent(true);
       showToast('Password reset email sent! Check your inbox.');
     } catch (error) {
-      console.log('Unexpected password reset error:', error);
+      reportError(error, 'password reset');
       showToast('Network error. Please check your internet connection.');
     } finally {
       setIsLoading(false);
@@ -121,7 +121,7 @@ export default function ForgotPasswordScreen() {
                     <Text style={styles.emailHighlight}>{email}</Text>
                   </Text>
                   <Text style={styles.successSubtext}>
-                    Click the link in the email to reset your password. If you don't see it, check your spam folder.
+                    Click the link in the email to reset your password. If you don&apos;t see it, check your spam folder.
                   </Text>
                 </View>
               ) : (

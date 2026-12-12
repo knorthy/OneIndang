@@ -152,6 +152,7 @@ const PropertyDetailsScreen = ({ item, onBack }) => {
                     renderItem={({ item }) => (
                         <View style={styles.fullScreenImageContainer}>
                             <Image 
+                                alt="Property photo"
                                 source={{ uri: item }} 
                                 style={styles.fullScreenImage} 
                                 contentFit="contain" 
@@ -282,7 +283,7 @@ const HomeScreen = () => {
       onPress={() => setSelectedProperty(item)} 
     >
       <View style={styles.cardImageContainer}>
-        <Image source={{ uri: item.image }} style={styles.cardImage} />
+        <Image source={{ uri: item.image }} alt={item.title ?? item.name ?? ''} style={styles.cardImage} />
         <View style={[styles.cardTypeTag, { backgroundColor: colors.primary }]}>
           <Text style={styles.cardTypeText}>{item.type}</Text>
         </View>
@@ -315,7 +316,7 @@ const HomeScreen = () => {
       activeOpacity={0.9}
       onPress={() => setSelectedProperty(item)} 
     >
-      <Image source={{ uri: item.image }} style={styles.nearbyImage} />
+      <Image source={{ uri: item.image }} alt={item.title ?? item.name ?? ''} style={styles.nearbyImage} />
       <View style={styles.nearbyContent}>
          <View style={styles.tagRatingRow}>
             <View style={styles.smallTypeTag}>

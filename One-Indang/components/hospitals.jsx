@@ -6,28 +6,14 @@ import { wp, hp } from '../helpers/common';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
 import { TYPE } from '../constants/type';
+import { HOSPITALS } from '../constants/emergencyData';
+import { useContent } from '../hooks/use-content';
 import { Ionicons } from '@expo/vector-icons';
 
 const HospitalsContent = ({ onCall, onClose }) => {
   const colors = useColors();
   const styles = useStyles(makeStyles);
-  const data = [
-    {
-      title: "MV Santiago Medical & Diagnostic Center",
-      address: "Poblacion 3, Indang, Cavite (Near Town Plaza)",
-      numbers: ["(046) 460-5630", "0998-341-4278"]
-    },
-    {
-      title: "Indang Municipal Health Center (RHU)",
-      address: "Ambrocio Mojica St., Poblacion 4, Indang, Cavite",
-      numbers: ["(046) 460-4708", "(046) 415-0624"]
-    },
-    {
-      title: "Indang Municipal Health Office",
-      address: "New Municipal Building, Indang, Cavite",
-      numbers: ["(046) 415-0624"]
-    }
-  ];
+  const data = useContent('hospitals', HOSPITALS);
 
   const copyToClipboard = async (num) => {
     await Clipboard.setStringAsync(num);

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TextInput, StyleSheet, StatusBar, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
-import { supabase } from '../services/supabase'; 
+import { auth } from '../services/supabase';
 import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useColors, useStyles } from '../hooks/use-colors';
@@ -39,12 +39,12 @@ export default function ResetPasswordScreen() {
           const code = codeMatch[1];
 
           // Exchange code for session
-          const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+          const { data, error } = await auth.exchangeCodeForSession(code);
 
           if (error) {
              // --- THE FIX IS HERE ---
              // If error, check if we are ALREADY logged in from the previous milliseconds
-             const sessionCheck = await supabase.auth.getSession();
+             const sessionCheck = await auth.getSessionRaw();
              if (sessionCheck.data.session) {
                  setStatus("Verified! Set new password.");
                  return; // Ignore the error, we are logged in!
@@ -57,7 +57,7 @@ export default function ResetPasswordScreen() {
         } 
         else if (accessMatch && refreshMatch) {
           // Handle Implicit Flow
-          const { error } = await supabase.auth.setSession({
+          const { error } = await auth.setSession({
             access_token: accessMatch[1],
             refresh_token: refreshMatch[1],
           });
@@ -68,7 +68,7 @@ export default function ResetPasswordScreen() {
           Alert.alert("Success", "Link verified. Please create your new password.");
         } else {
            // Fallback: Just check if session is active anyway
-           const { data } = await supabase.auth.getSession();
+           const { data } = await auth.getSessionRaw();
            if (data.session) {
              setStatus("Session active. Set password.");
            } else {
@@ -78,7 +78,7 @@ export default function ResetPasswordScreen() {
         }
       } catch (e) {
         // Final fallback: Check session one last time before showing error
-        const finalCheck = await supabase.auth.getSession();
+        const finalCheck = await auth.getSessionRaw();
         if (finalCheck.data.session) {
             setStatus("Verified! Set new password.");
         } else {
@@ -117,14 +117,14 @@ export default function ResetPasswordScreen() {
     setLoading(true);
     try {
       // 3. Ensure we have a session before updating
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await auth.getSessionRaw();
 
       if (!session) {
          Alert.alert('Session Missing', 'The app lost the connection. Please click the email link again.');
          return;
       }
 
-      const { error } = await supabase.auth.updateUser({ password: password });
+      const { error } = await auth.updatePassword(password);
 
       if (error) throw error;
 

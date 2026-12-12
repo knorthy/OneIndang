@@ -16,9 +16,11 @@ import { hp } from '../../helpers/common';
 import { styles as stylesMaker } from '../../styles/signupStyles';
 import { showToast } from '../../components/Toast';
 import { auth } from '../../services/supabase';
+import { TYPE } from '../../constants/type';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
+import { reportError } from '../../services/monitoring';
 
 const AccountSetupScreen = () => {
   const colors = useColors();
@@ -131,7 +133,6 @@ const AccountSetupScreen = () => {
       });
 
       if (error) {
-        console.log('Signup error:', error);
         if (error.message.toLowerCase().includes('already registered') || error.message.toLowerCase().includes('unique constraint')) {
             showToast('This email or phone number is already registered. Please login.');
         } else {
@@ -153,7 +154,7 @@ const AccountSetupScreen = () => {
         showToast('Account creation failed - no user data');
       }
     } catch (error) {
-      console.log('Signup exception:', error);
+      reportError(error, 'signup');
       showToast('An unexpected error occurred. Please check your connection.');
     } finally {
       setIsLoading(false);
@@ -184,7 +185,6 @@ const AccountSetupScreen = () => {
         router.replace({ pathname: '/login', params: params }); 
       }
     } catch (error) {
-      console.log("Verification error:", error);
       showToast("An error occurred during verification");
       setIsLoading(false);
     }
@@ -403,6 +403,15 @@ const AccountSetupScreen = () => {
                             )}
                         </View>
                     </>
+                )}
+
+                {currentStep === 1 && (
+                    <Text style={{ color: colors.textSecondary, fontSize: TYPE.label, textAlign: 'center', marginTop: 16 }}>
+                        By creating an account you agree to the{' '}
+                        <Text accessibilityRole="link" style={{ color: colors.primaryText, fontWeight: '700' }} onPress={() => router.push('/terms')}>Terms of use</Text>
+                        {' '}and{' '}
+                        <Text accessibilityRole="link" style={{ color: colors.primaryText, fontWeight: '700' }} onPress={() => router.push('/privacy')}>Privacy policy</Text>.
+                    </Text>
                 )}
 
                 {/* FOOTER */}

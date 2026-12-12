@@ -23,6 +23,8 @@ import { auth } from '../../services/supabase';
 import * as Location from 'expo-location'; 
 import { hp, wp } from "../../helpers/common";
 import { calculateFare, getGoogleMapsUrl } from '../../services/transportService';
+import { FARE_RATES } from '../../constants/fares';
+import { useContent } from '../../hooks/use-content';
 import { recommendations } from '../../constants/recommendations';
 import { popularDestinations } from '../../constants/popularDestinations';
 import { styles as stylesMaker, autocompleteStyles as autocompleteStylesMaker } from '../../styles/transpoStyles';
@@ -31,6 +33,7 @@ import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { TYPE } from '../../constants/type';
 import { MaterialIcons as Icon } from '@expo/vector-icons';
+import { reportError } from '../../services/monitoring';
 
 // Ignore specific warnings
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
@@ -73,6 +76,7 @@ export default function App() {
   const [duration, setDuration] = useState(''); 
   const [fare, setFare] = useState(null);
 
+  const fares = useContent('fares', FARE_RATES);
   const [selectedTransport, setSelectedTransport] = useState('');
   const [fadeAnim] = useState(() => new Animated.Value(0));
 
@@ -117,7 +121,7 @@ export default function App() {
           setUserName(name);
         }
       } catch (e) {
-        console.log('Session check error:', e);
+        reportError(e, 'transport session check');
       }
     };
     checkUser();
@@ -156,7 +160,7 @@ export default function App() {
   // --- INDANG SPECIFIC FARE LOGIC ---
   const calculateFareHandler = async () => {
     try {
-      const result = await calculateFare(selectedTransport, tricycleType, passengerCount, isDiscounted, origin, destination);
+      const result = await calculateFare(selectedTransport, tricycleType, passengerCount, isDiscounted, origin, destination, fares);
 
       // Prepare receipt data
       const receipt = {
@@ -709,7 +713,7 @@ export default function App() {
                 <Touchable accessibilityRole="button" key={item.id} style={styles.fullCard} activeOpacity={0.9} onPress={() => handleRecommendationPress(item)}>
                   <View style={styles.fullCardImageContainer}>
                     {item.image ? (
-                      <Image source={item.image} style={styles.fullCardImage} contentFit="cover" />
+                      <Image source={item.image} alt={item.title ?? ""} style={styles.fullCardImage} contentFit="cover" />
                     ) : (
                       <View style={styles.cardImagePlaceholder}>
                         <Icon name="photo" size={Math.round(hp(3))} color={colors.textTertiary} />
@@ -734,7 +738,7 @@ export default function App() {
                     <View style={styles.cardImageContainer}>
                       <View style={styles.cardImage}>
                         {item.image ? (
-                          <Image source={item.image} style={styles.cardImageFill} contentFit="cover" />
+                          <Image source={item.image} alt={item.title ?? ""} style={styles.cardImageFill} contentFit="cover" />
                         ) : (
                           <View style={styles.blankImage} />
                         )}

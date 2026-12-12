@@ -9,7 +9,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 import { hp, wp } from '../../helpers/common';
 import { styles as stylesMaker } from '../../styles/servicesStyles';
-import { E_SERVICES, FEATURED_SERVICES, POPULAR_SERVICES, SERVICE_GUIDES } from '../../constants/servicesData';
+import { SERVICES_CONTENT } from '../../constants/servicesData';
+import { useContent } from '../../hooks/use-content';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
@@ -21,6 +22,7 @@ export default function ServicesScreen() {
   const colors = useColors();
   const styles = useStyles(stylesMaker);
   const [searchQuery, setSearchQuery] = useState('');
+  const { popular: POPULAR_SERVICES, eServices: E_SERVICES, featured: FEATURED_SERVICES, guides: SERVICE_GUIDES } = useContent('services', SERVICES_CONTENT);
   const params = useLocalSearchParams();
   const [tab, setTab] = useState(params.tab === 'citizen' ? 'citizen' : 'services');
 
@@ -218,7 +220,7 @@ export default function ServicesScreen() {
            filteredGuides.length === 0 && (
             <View style={{ alignItems: 'center', marginTop: hp(5) }}>
               <Ionicons name="search-outline" size={hp(8)} color={colors.textTertiary} />
-              <Text style={{ color: colors.textTertiary, marginTop: 10 }}>No services found matching "{searchQuery}"</Text>
+              <Text style={{ color: colors.textTertiary, marginTop: 10 }}>No services found matching &ldquo;{searchQuery}&rdquo;</Text>
             </View>
           )}
   

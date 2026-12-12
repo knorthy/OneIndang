@@ -11,6 +11,7 @@ import ColumnScrollView from './ColumnScrollView';
 import { hp } from '../helpers/common';
 import makeStyles from '../styles/categoryStyles';
 import StatusBarScrim from './StatusBarScrim';
+import { reportError } from '../services/monitoring';
 
 const ICONS = { ion: Ionicons, mci: MaterialCommunityIcons };
 const TABS = ['About', 'Gallery', 'Review'];
@@ -31,7 +32,7 @@ export default function CategoryDetail({ config, selectedItem }) {
   const handleShare = async (item) => {
     try {
       await Share.share({ message: config.shareMessage(item), url: item.image });
-    } catch (error) { console.log(error.message); }
+    } catch (error) { reportError(error, 'category detail'); }
   };
 
   const handleCall = (phone) => { if (phone) Linking.openURL(`tel:${phone}`); };
@@ -64,7 +65,9 @@ export default function CategoryDetail({ config, selectedItem }) {
 
       <Text style={styles.sectionTitle}>{config.contactTitle}</Text>
       <View style={styles.agentRow}>
-        <Image source={{ uri: `https://i.pravatar.cc/150?u=${config.avatarSeed}` }} style={styles.agentAvatar} />
+        <View style={[styles.agentAvatar, { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft }]}>
+          <MaterialCommunityIcons name="account" size={26} color={colors.primaryText} />
+        </View>
         <View style={{ flex: 1, marginLeft: 12 }}>
           <Text style={styles.agentName}>{selectedItem.agent || config.agentFallback}</Text>
           <Text style={styles.agentTitle}>{config.agentRole}</Text>

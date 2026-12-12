@@ -1,19 +1,20 @@
 import { createClient } from '@supabase/supabase-js';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// shortcut: placeholders let the app open without a .env; Supabase calls fail until real values are set
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co';
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-anon-key';
-
-if (!process.env.EXPO_PUBLIC_SUPABASE_URL || !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY) {
-  console.warn('Missing Supabase environment variables');
+// No placeholder fallback on purpose: a build without real values must fail loudly, not look fine.
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('Missing EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_ANON_KEY. Copy .env.example to .env and fill them in.');
 }
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
+    storage: AsyncStorage, // keeps the sign-in across app restarts
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
-    flowType: 'pkce' // Recommended for React Native
+    flowType: 'pkce'
   }
 });
 
@@ -61,9 +62,22 @@ export const auth = {
   },
 
   // Get current user
+  // Read from the stored session (no network call). The database enforces access on every request anyway.
   getCurrentUser: async () => {
-    const { data: { user }, error } = await supabase.auth.getUser();
-    return { user, error };
+    const { data: { session }, error } = await supabase.auth.getSession();
+    return { user: session?.user ?? null, error };
+  },
+
+  // Raw passthroughs for the password-reset deep link flow
+  exchangeCodeForSession: (code) => supabase.auth.exchangeCodeForSession(code),
+  setSession: (tokens) => supabase.auth.setSession(tokens),
+  getSessionRaw: () => supabase.auth.getSession(),
+
+  // Permanently deletes the signed-in account and its data (database function), then signs out locally.
+  deleteAccount: async () => {
+    const { error } = await supabase.rpc('delete_my_account');
+    if (!error) await supabase.auth.signOut({ scope: 'local' });
+    return { error };
   },
 
   // Get session
@@ -97,60 +111,3 @@ export const auth = {
     return { data, error };
   }
 };
-
-// Database helper functions
-export const db = {
-  // Generic select
-  select: async (table, columns = '*', filters = {}) => {
-    let query = supabase.from(table).select(columns);
-
-    // Apply filters
-    Object.entries(filters).forEach(([key, value]) => {
-      if (value !== null && value !== undefined) {
-        query = query.eq(key, value);
-      }
-    });
-
-    const { data, error } = await query;
-    return { data, error };
-  },
-
-  // Insert data
-  insert: async (table, data) => {
-    const { data: result, error } = await supabase
-      .from(table)
-      .insert(data)
-      .select();
-    return { data: result, error };
-  },
-
-  // Update data
-  update: async (table, data, filters = {}) => {
-    let query = supabase.from(table).update(data);
-
-    // Apply filters
-    Object.entries(filters).forEach(([key, value]) => {
-      if (value !== null && value !== undefined) {
-        query = query.eq(key, value);
-      }
-    });
-
-    const { data: result, error } = await query.select();
-    return { data: result, error };
-  },
-
-  // Delete data
-  delete: async (table, filters = {}) => {
-    let query = supabase.from(table).delete();
-
-    // Apply filters
-    Object.entries(filters).forEach(([key, value]) => {
-      if (value !== null && value !== undefined) {
-        query = query.eq(key, value);
-      }
-    });
-
-    const { error } = await query;
-    return { error };
-  }
-};  

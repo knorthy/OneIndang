@@ -15,7 +15,9 @@ import { hp, wp } from "../../helpers/common";
 import stylesMaker from '../../styles/mainStyles';
 import { styles as serviceStylesMaker } from '../../styles/servicesStyles';
 import { auth } from '../../services/supabase';
-import { E_SERVICES, FEATURED_SERVICES, POPULAR_SERVICES, SERVICE_GUIDES, MAIN_SERVICES } from '../../constants/mainData';
+import { reportError } from '../../services/monitoring';
+import { MAIN_SERVICES, SERVICES_CONTENT } from '../../constants/mainData';
+import { useContent } from '../../hooks/use-content';
 import ProfileAvatar from '../../components/ProfileAvatar';
 import { useNotifications } from '../../hooks/use-notifications';
 
@@ -40,8 +42,9 @@ export default function HomeScreen() {
 
   const { isUserLoggedIn } = useLocalSearchParams();
   const [session, setSession] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(isUserLoggedIn === 'true');
   const [searchQuery, setSearchQuery] = useState('');
+  const { popular: POPULAR_SERVICES, eServices: E_SERVICES, featured: FEATURED_SERVICES, guides: SERVICE_GUIDES } = useContent('services', SERVICES_CONTENT);
 
   const { unreadCount } = useNotifications();
 
@@ -74,11 +77,10 @@ export default function HomeScreen() {
           setIsLoggedIn(false);
         }
       } catch (e) {
-        console.log("Session check error:", e);
+        reportError(e, "home session check");
       }
     };
     checkUser();
-    if (isUserLoggedIn === 'true') setIsLoggedIn(true);
 
     const { data: authListener } = auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && session) {

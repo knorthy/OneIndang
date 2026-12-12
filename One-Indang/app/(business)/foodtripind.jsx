@@ -98,7 +98,7 @@ export default function FoodScreen() {
         renderItem={({ item }) => (
           <Touchable accessibilityRole="button" style={styles.itemContainer} activeOpacity={0.8} onPress={() => router.push({ pathname: '/(business)/food-detail', params: { id: item.id } })}>
             <View style={styles.imageWrapper}>
-              <Image source={item.image} style={styles.bizImage} />
+              <Image source={item.image} alt={item.name} style={styles.bizImage} />
               {item.verified && (
                 <View style={styles.checkBadge}>
                   <Ionicons name="checkmark-circle" size={18} color={colors.accentText} />

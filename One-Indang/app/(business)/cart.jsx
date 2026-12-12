@@ -18,28 +18,20 @@ import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView';
 import { TYPE } from '../../constants/type';
+import { UPSELL_ITEMS } from '../../constants/foodMenus';
 
-// --- UPSELL DATA ---
-const UPSELL_ITEMS = [
-    { id: 'u1', name: 'Siomai (4pcs)', price: 45.00, img: require('../../assets/images/foods/siomai.webp'), qty: 1 }, 
-    { id: 'u2', name: 'Coke Regular', price: 35.00, img: require('../../assets/images/foods/coke.webp'), qty: 1 },
-    { id: 'u3', name: 'Buchi (2pcs)', price: 40.00, img: require('../../assets/images/foods/buchi.webp'), qty: 1 },
-];
 
 export default function CartScreen() {
   const colors = useColors();
   const styles = useStyles(makeStyles);
   const router = useRouter();
 
-  const { cartItems, addToCart, removeFromCart, cartTotal } = useCart();
+  const { cartItems, addToCart, removeFromCart, cartTotal, deliveryFee: DELIVERY_FEE, serviceFee: SERVICE_FEE, grandTotal: total } = useCart();
   const restaurantName = cartItems.length > 0 ? cartItems[0].restaurant : "Cart Empty";
 
-  const DELIVERY_FEE = 59.00;
-  const SERVICE_FEE = 5.00;
-  const total = parseFloat(cartTotal) + DELIVERY_FEE + SERVICE_FEE;
 
   const handleAddUpsell = (item) => {
-    addToCart(item, "Upsell Item");
+    addToCart(item, restaurantName);
     if (Platform.OS === 'android') {
         ToastAndroid.show(`${item.name} added!`, ToastAndroid.SHORT);
     }
@@ -75,7 +67,7 @@ export default function CartScreen() {
                 cartItems.map((item) => (
                     <View key={item.id} style={styles.cartItem}>
                         <View style={styles.itemImageContainer}>
-                            <Image source={item.img} style={styles.itemImage} contentFit="contain" />
+                            <Image source={item.img} alt={item.name} style={styles.itemImage} contentFit="contain" />
                         </View>
                         <View style={styles.itemInfo}>
                             <Text style={styles.itemName} numberOfLines={1}>{item.name}</Text>
@@ -101,7 +93,7 @@ export default function CartScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.upsellScroll}>
                 {UPSELL_ITEMS.map((item) => (
                     <View key={item.id} style={styles.upsellCard}>
-                        <Image source={item.img} style={styles.upsellImg} contentFit="contain" />
+                        <Image source={item.img} alt={item.name} style={styles.upsellImg} contentFit="contain" />
                         <Text style={styles.upsellName} numberOfLines={1}>{item.name}</Text>
                         <Text style={styles.upsellPrice}>+ ₱{item.price.toFixed(2)}</Text>
                         <Touchable accessibilityRole="button" accessibilityLabel="Increase quantity" style={styles.upsellAdd} onPress={() => handleAddUpsell(item)}>

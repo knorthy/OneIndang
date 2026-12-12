@@ -19,6 +19,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useColors, useStyles } from '../../hooks/use-colors';
 import Touchable from '../../components/Touchable';
 import ColumnScrollView from '../../components/ColumnScrollView'; // Added useLocalSearchParams
+import { reportError } from '../../services/monitoring';
 
 export default function LoginScreen() {
   const colors = useColors();
@@ -51,7 +52,6 @@ export default function LoginScreen() {
       const { data, error } = await auth.signIn(email, password);
 
       if (error) {
-        console.log('Login error:', error.message);
         
         if (error.message.toLowerCase().includes('invalid login credentials')) {
             showToast('Incorrect email or password. Please try again.');
@@ -80,7 +80,7 @@ export default function LoginScreen() {
         }
       }
     } catch (error) {
-      console.log('Unexpected Login error:', error);
+      reportError(error, 'login');
       showToast('Network error. Please check your internet connection.');
     } finally {
       setIsLoading(false);

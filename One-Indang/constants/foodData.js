@@ -12,7 +12,10 @@ export const FOOD_DATA = [
     category: 'Fast Food', 
     price: '150', 
     capacity: '100+', 
-    time: '24/7', 
+    time: '24/7',
+    deliveryFee: 59,
+    serviceFee: 5,
+    eta: '25–50 min', 
     agent: 'Store Manager',
     desc: 'Philippines’ favorite fast food chain known for its crispylicious Chickenjoy, sweet-style Jolly Spaghetti, and savory Yumburgers.'
   },
@@ -29,7 +32,10 @@ export const FOOD_DATA = [
     category: 'Cafes', 
     price: '350', 
     capacity: '40', 
-    time: '8AM-9PM', 
+    time: '8AM-9PM',
+    deliveryFee: 59,
+    serviceFee: 5,
+    eta: '25–50 min', 
     agent: 'Chef Aris',
     desc: 'Experience fresh, organic dining right in the middle of a lush farm. Famous for their Barako coffee and fresh garden salads.'
   },
@@ -46,7 +52,10 @@ export const FOOD_DATA = [
     category: 'Native', 
     price: '130', 
     capacity: '60', 
-    time: '10AM-8PM', 
+    time: '10AM-8PM',
+    deliveryFee: 59,
+    serviceFee: 5,
+    eta: '25–50 min', 
     agent: 'Celyn S.',
     desc: 'The home of the best Chicken Inasal in town. Enjoy smoky, savory grilled chicken with unlimited rice.'
   },
@@ -63,7 +72,10 @@ export const FOOD_DATA = [
     category: 'Desserts', 
     price: '90', 
     capacity: '15', 
-    time: '11AM-7PM', 
+    time: '11AM-7PM',
+    deliveryFee: 59,
+    serviceFee: 5,
+    eta: '25–50 min', 
     agent: 'Barista Jane',
     desc: 'Your go-to spot for refreshing milk teas and quick snacks. A favorite hangout spot for students.'
   },
@@ -80,7 +92,10 @@ export const FOOD_DATA = [
     category: 'Native', 
     price: '400', 
     capacity: '80', 
-    time: '9AM-10PM', 
+    time: '9AM-10PM',
+    deliveryFee: 59,
+    serviceFee: 5,
+    eta: '25–50 min', 
     agent: 'Lolo Bert',
     desc: 'Authentic Caviteño dishes served in a rustic setting. Famous for their steaming hot Bulalo and Kare-Kare.'
   },
@@ -88,3 +103,4 @@ export const FOOD_DATA = [
 
 export const FOOD_FILTERS = ['All', 'Fast Food', 'Cafes', 'Native', 'Desserts'];
 
+export const restaurantByName = (name) => FOOD_DATA.find((r) => r.name === name) ?? null;

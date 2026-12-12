@@ -1,0 +1,19 @@
+{
+  "TRICYCLE": {
+    "REGULAR_FLAT": 20,
+    "SPECIAL_BASE": 30,
+    "SPECIAL_PER_KM": 5,
+    "BASE_KM": 3
+  },
+  "JEEP": {
+    "BASE_FARE": 13,
+    "BASE_KM": 4,
+    "PER_KM": 1.8
+  },
+  "BUS": {
+    "FLAT_RATE_DISTANCE": 15,
+    "FLAT_RATE_PRICE": 20,
+    "TARGET_DISTANCE": 53,
+    "TARGET_PRICE": 120
+  }
+}

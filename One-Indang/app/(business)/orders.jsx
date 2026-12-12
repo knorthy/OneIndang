@@ -46,6 +46,9 @@ export default function OrdersScreen() {
                     <Text maxFontSizeMultiplier={1.3} style={styles.statusText}>{order.status}</Text>
                 </View>
               </View>
+              {order.status === 'Cancelled' && order.statusNote ? (
+                <Text style={styles.orderDate}>Reason: {order.statusNote}</Text>
+              ) : null}
 
               <View style={styles.divider} />
 
@@ -56,6 +59,9 @@ export default function OrdersScreen() {
                     </Text>
                 ))}
               </View>
+              {order.status === 'Cancelled' && order.statusNote ? (
+                <Text style={styles.orderDate}>Reason: {order.statusNote}</Text>
+              ) : null}
 
               <View style={styles.divider} />
 

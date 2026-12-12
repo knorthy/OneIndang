@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Indang Business</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#15202b; --mute:#5b6773; --line:#dde2e8; --brand:#1d6b45; --warn:#b3261e; --soft:#e6f2ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:12px 16px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:18px; margin:0; margin-right:auto; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  button, select, input { font:inherit; min-height:44px; border-radius:8px; border:1px solid var(--line); padding:8px 14px; background:var(--card); color:var(--ink); }
+  button { cursor:pointer; font-weight:600; }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  button.danger { color:var(--warn); border-color:var(--warn); }
+  button:disabled { opacity:.5; cursor:default; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card.new { border-color:var(--brand); border-width:2px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .mute { color:var(--mute); font-size:14px; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:99px; background:var(--soft); color:var(--brand); font-size:13px; font-weight:700; }
+  .badge.off { background:#fbe9e7; color:var(--warn); }
+  ul { margin:8px 0; padding-left:20px; }
+  h2 { font-size:15px; margin:20px 0 8px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .login { max-width:360px; margin:60px auto; }
+  .login input { width:100%; margin:6px 0 12px; }
+  .err { color:var(--warn); min-height:1.4em; }
+  .item { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+  .item .name { flex:1 1 200px; }
+  .item input[type=number] { width:110px; }
+  .item.soldout .name { color:var(--mute); text-decoration:line-through; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div id="login" class="login card" hidden>
+  <h1>One Indang Business</h1>
+  <p class="mute">Sign in with the account your restaurant was set up with.</p>
+  <form id="loginForm">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="primary" type="submit" style="width:100%">Sign in</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>One Indang Business</h1>
+    <select id="restaurant" aria-label="Restaurant"></select>
+    <button id="openToggle"></button>
+    <button id="signOut">Sign out</button>
+  </header>
+  <main>
+    <div class="err" id="err" role="alert"></div>
+    <div id="noAccess" class="card" hidden>This account is not linked to a restaurant yet. Ask the municipal office to add your email.</div>
+    <div id="content" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabOrders" aria-selected="true">Orders <span id="newCount" class="badge" hidden></span></button>
+        <button role="tab" id="tabMenu" aria-selected="false">Menu</button>
+      </div>
+      <p class="mute" id="keepOpen">Keep this page open on a tablet to hear new orders. It checks every 10 seconds.</p>
+      <section id="orders"></section>
+      <section id="menu" hidden></section>
+    </div>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+const { SUPABASE_URL: URL_, SUPABASE_ANON_KEY: KEY } = window.ONE_INDANG;
+const $ = (id) => document.getElementById(id);
+const peso = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// Build DOM with textContent only: customer-entered text (name, address, note) is never parsed as HTML.
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+}
+
+// ---- session -------------------------------------------------------------
+let session = JSON.parse(localStorage.getItem('oi_session') || 'null');
+const save = (s) => { session = s; s ? localStorage.setItem('oi_session', JSON.stringify(s)) : localStorage.removeItem('oi_session'); };
+
+async function raw(path, opts = {}, token) {
+  const res = await fetch(URL_ + path, { ...opts, headers: { apikey: KEY, Authorization: 'Bearer ' + (token || KEY), 'Content-Type': 'application/json', ...opts.headers } });
+  const text = await res.text();
+  let body = null; try { body = text ? JSON.parse(text) : null; } catch { /* not JSON */ }
+  if (!res.ok) { const e = new Error(body?.message || body?.msg || body?.error_description || 'Request failed'); e.status = res.status; throw e; }
+  return body;
+}
+function setSession(r) { save({ access: r.access_token, refresh: r.refresh_token, exp: Date.now() + (r.expires_in - 60) * 1000 }); }
+async function token() {
+  if (!session) throw new Error('signed out');
+  if (Date.now() > session.exp) setSession(await raw('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: session.refresh }) }));
+  return session.access;
+}
+const api = async (path, opts) => raw('/rest/v1' + path, opts, await token());
+const rpc = (fn, args = {}) => api('/rpc/' + fn, { method: 'POST', body: JSON.stringify(args) });
+const friendly = (e) => ({ not_found: 'That is not one of your orders or items.', invalid_transition: 'That order already moved on. Refreshing.', invalid_status: 'That change is not allowed.', invalid_price: 'Enter a price between 0 and 100000.' }[e.message] || e.message);
+
+// ---- state ---------------------------------------------------------------
+let restaurants = [], current = null, tab = 'orders', timer = null, seen = new Set(), firstLoad = true, audio = null;
+
+function beep() {
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    for (let i = 0; i < 3; i++) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; g.gain.value = 0.2; o.connect(g); g.connect(audio.destination);
+      o.start(audio.currentTime + i * 0.35); o.stop(audio.currentTime + i * 0.35 + 0.2);
+    }
+  } catch { /* sound is a bonus; the badge and title still show new orders */ }
+}
+const showErr = (e) => { $('err').textContent = e ? friendly(e) : ''; };
+
+// ---- orders --------------------------------------------------------------
+const NEXT = { Preparing: [['On the way', 'Out for delivery'], ['Delivered', 'Delivered']], 'On the way': [['Delivered', 'Delivered']] };
+
+async function setStatus(order, status) {
+  let note = null;
+  if (status === 'Cancelled') { note = prompt('Why is this order cancelled? The customer will see this.', ''); if (note === null) return; }
+  try { await rpc('set_order_status', { p_order_id: order.id, p_status: status, p_note: note }); showErr(); } catch (e) { showErr(e); }
+  loadOrders();
+}
+
+function orderCard(o) {
+  const items = (o.order_items || []).map((i) => h('li', {}, `${i.quantity} × ${i.item_name}`));
+  const actions = (NEXT[o.status] || []).map(([s, label]) => h('button', { class: s === 'Delivered' ? '' : 'primary', onclick: () => setStatus(o, s) }, label));
+  if (NEXT[o.status]) actions.push(h('button', { class: 'danger', onclick: () => setStatus(o, 'Cancelled') }, 'Cancel'));
+  const phone = o.customer_phone ? h('a', { href: 'tel:' + o.customer_phone.replace(/[^0-9+]/g, '') }, o.customer_phone) : h('span', { class: 'mute' }, 'no phone on file');
+  return h('div', { class: 'card' + (o.status === 'Preparing' ? ' new' : '') },
+    h('div', { class: 'row' },
+      h('strong', {}, o.customer_name || 'Customer'),
+      h('span', { class: 'mute' }, new Date(o.order_date).toLocaleString('en-PH', { hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' }))),
+    h('div', {}, phone),
+    h('div', {}, o.delivery_address),
+    o.delivery_note && h('div', { class: 'mute' }, 'Note: ' + o.delivery_note),
+    h('ul', {}, items),
+    h('div', { class: 'row' }, h('strong', {}, `${peso(o.total_amount)} · pay ${o.payment_method.toLowerCase()} on delivery`), h('span', { class: 'badge' }, o.status)),
+    o.status_note && h('div', { class: 'mute' }, 'Reason given: ' + o.status_note),
+    actions.length ? h('div', { class: 'actions' }, actions) : null);
+}
+
+async function loadOrders() {
+  if (!current) return;
+  try {
+    const rows = await api(`/orders?select=*,order_items(*)&restaurant_id=eq.${encodeURIComponent(current.id)}&order=order_date.desc&limit=100`);
+    const fresh = rows.filter((o) => o.status === 'Preparing');
+    const hasNew = fresh.some((o) => !seen.has(o.id));
+    fresh.forEach((o) => seen.add(o.id));
+    if (hasNew && !firstLoad) beep();
+    firstLoad = false;
+    $('newCount').hidden = !fresh.length; $('newCount').textContent = fresh.length;
+    document.title = (fresh.length ? `(${fresh.length}) ` : '') + 'One Indang Business';
+    const way = rows.filter((o) => o.status === 'On the way'), done = rows.filter((o) => o.status === 'Delivered' || o.status === 'Cancelled').slice(0, 20);
+    $('orders').replaceChildren(
+      h('h2', {}, `New orders (${fresh.length})`), ...(fresh.length ? fresh.map(orderCard) : [h('p', { class: 'mute' }, 'No new orders.')]),
+      h('h2', {}, `Out for delivery (${way.length})`), ...way.map(orderCard),
+      h('h2', {}, 'Recently finished'), ...done.map(orderCard));
+    showErr();
+  } catch (e) { if (e.status === 401) signOut(); else showErr(e); }
+}
+
+// ---- menu ----------------------------------------------------------------
+async function loadMenu() {
+  try {
+    const items = await api(`/menu_items?select=id,category,name,price,available&restaurant_id=eq.${encodeURIComponent(current.id)}&order=category,name`);
+    const byCat = {};
+    items.forEach((i) => (byCat[i.category] ||= []).push(i));
+    const nodes = [];
+    for (const [cat, list] of Object.entries(byCat)) {
+      nodes.push(h('h2', {}, cat));
+      const card = h('div', { class: 'card' });
+      list.forEach((i) => {
+        const price = h('input', { type: 'number', min: '0', max: '100000', step: '0.01', value: i.price, 'aria-label': `Price of ${i.name}` });
+        const row = h('div', { class: 'item' + (i.available ? '' : ' soldout') },
+          h('span', { class: 'name' }, i.name), price,
+          h('button', { onclick: async () => { try { await rpc('update_menu_item', { p_restaurant_id: current.id, p_item_id: i.id, p_price: Number(price.value) }); showErr(); loadMenu(); } catch (e) { showErr(e); } } }, 'Save price'),
+          h('button', { class: i.available ? '' : 'primary', onclick: async () => { try { await rpc('update_menu_item', { p_restaurant_id: current.id, p_item_id: i.id, p_available: !i.available }); showErr(); loadMenu(); } catch (e) { showErr(e); } } }, i.available ? 'Mark sold out' : 'Back in stock'));
+        card.append(row);
+      });
+      nodes.push(card);
+    }
+    $('menu').replaceChildren(...nodes);
+  } catch (e) { showErr(e); }
+}
+
+// ---- shell ---------------------------------------------------------------
+function paintOpen() {
+  $('openToggle').textContent = current.is_open ? 'Open · tap to close' : 'Closed · tap to open';
+  $('openToggle').className = current.is_open ? '' : 'danger';
+}
+async function pickRestaurant(id) {
+  current = restaurants.find((r) => r.id === id); seen = new Set(); firstLoad = true; paintOpen();
+  await loadOrders(); if (tab === 'menu') loadMenu();
+}
+function setTab(t) {
+  tab = t; $('orders').hidden = t !== 'orders'; $('menu').hidden = t !== 'menu'; $('keepOpen').hidden = t !== 'orders';
+  $('tabOrders').setAttribute('aria-selected', t === 'orders'); $('tabMenu').setAttribute('aria-selected', t === 'menu');
+  if (t === 'menu') loadMenu(); else loadOrders();
+}
+async function start() {
+  $('login').hidden = true; $('app').hidden = false;
+  try { restaurants = await rpc('my_restaurants'); } catch (e) { if (e.status === 401) return signOut(); showErr(e); return; }
+  $('noAccess').hidden = restaurants.length > 0; $('content').hidden = !restaurants.length;
+  if (!restaurants.length) return;
+  $('restaurant').replaceChildren(...restaurants.map((r) => h('option', { value: r.id }, r.name)));
+  $('restaurant').hidden = restaurants.length < 2;
+  await pickRestaurant(restaurants[0].id);
+  clearInterval(timer); timer = setInterval(() => { if (!document.hidden && tab === 'orders') loadOrders(); }, 10000);
+}
+function signOut() {
+  clearInterval(timer); save(null); current = null; $('app').hidden = true; $('login').hidden = false; document.title = 'One Indang Business';
+}
+
+$('loginForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); $('loginErr').textContent = '';
+  try {
+    setSession(await raw('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value }) }));
+    $('password').value = ''; audio ||= new (window.AudioContext || window.webkitAudioContext)(); start();
+  } catch (e) { $('loginErr').textContent = e.status === 400 ? 'Wrong email or password.' : e.message; }
+});
+$('signOut').addEventListener('click', signOut);
+$('restaurant').addEventListener('change', (e) => pickRestaurant(e.target.value));
+$('tabOrders').addEventListener('click', () => setTab('orders'));
+$('tabMenu').addEventListener('click', () => setTab('menu'));
+$('openToggle').addEventListener('click', async () => {
+  try { await rpc('set_restaurant_open', { p_restaurant_id: current.id, p_open: !current.is_open }); current.is_open = !current.is_open; paintOpen(); showErr(); } catch (e) { showErr(e); }
+});
+
+if (session) start(); else $('login').hidden = false;
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { Appearance } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type AccessibilitySettings = {
   /** Multiplies every font size in the type scale (on top of the phone's own text size). */
@@ -24,16 +25,6 @@ const KEY = 'oneindang.accessibility.v1';
 const listeners = new Set<() => void>();
 let state = ACCESSIBILITY_DEFAULTS;
 
-// shortcut: saved with AsyncStorage when that package is installed (npx expo install
-// @react-native-async-storage/async-storage); without it the settings last for this session only.
-let storage: { getItem(k: string): Promise<string | null>; setItem(k: string, v: string): Promise<void> } | null = null;
-try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  storage = require('@react-native-async-storage/async-storage').default;
-} catch {
-  storage = null;
-}
-
 function apply(next: AccessibilitySettings) {
   state = next;
   // Also themes the native parts (keyboard, system dialogs); 'unspecified' hands control back to the phone.
@@ -47,16 +38,15 @@ export function getAccessibility() {
 
 export function setAccessibility(patch: Partial<AccessibilitySettings>) {
   apply({ ...state, ...patch });
-  storage?.setItem(KEY, JSON.stringify(state)).catch(() => {});
+  AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
 }
 
 export function resetAccessibility() {
   apply(ACCESSIBILITY_DEFAULTS);
-  storage?.setItem(KEY, JSON.stringify(state)).catch(() => {});
+  AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
 }
 
-storage
-  ?.getItem(KEY)
+AsyncStorage.getItem(KEY)
   .then((raw) => {
     if (raw) apply({ ...ACCESSIBILITY_DEFAULTS, ...JSON.parse(raw) });
   })

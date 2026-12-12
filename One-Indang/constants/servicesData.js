@@ -65,3 +65,11 @@ export const SERVICE_GUIDES = [
   { id: 'peace', title: 'Peace and Order, Public Safety, Transport' },
   { id: 'it', title: 'Information Technology and Investment' },
 ];
+
+// Everything the Services and Home screens list, as one document (published as services.json).
+export const SERVICES_CONTENT = {
+  popular: POPULAR_SERVICES,
+  eServices: E_SERVICES,
+  featured: FEATURED_SERVICES,
+  guides: SERVICE_GUIDES,
+};

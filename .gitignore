@@ -1,0 +1,3 @@
+# Local-only: CI workflow and project guides are not shared through git
+.github/
+docs/

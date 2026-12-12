@@ -28,16 +28,13 @@ export default function CheckoutScreen() {
   const styles = useStyles(makeStyles);
   const router = useRouter();
 
-  const { cartTotal, placeOrder, cartItems } = useCart();
+  const { placeOrder, cartItems, grandTotal } = useCart();
 
   // Use a fallback name if cart is empty (prevent crash after clearing)
   const restaurantName = cartItems.length > 0 ? cartItems[0].restaurant : "Restaurant";
 
-  const DELIVERY_FEE = 59.00;
-  const SERVICE_FEE = 5.00;
-
-  // This value updates live. It becomes 64.00 when cart is cleared.
-  const currentTotal = (parseFloat(cartTotal || 0) + DELIVERY_FEE + SERVICE_FEE).toFixed(2);
+  // Shown to the customer; the server recomputes the real total from its own price list.
+  const currentTotal = grandTotal.toFixed(2);
 
   const [address, setAddress] = useState("Poblacion 1, Indang, Cavite");
   const [note, setNote] = useState("");
@@ -112,8 +109,6 @@ export default function CheckoutScreen() {
 
         // 2. Place Order (This clears the cart context)
         await placeOrder({
-            restaurantName,
-            total: currentTotal,
             address,
             paymentMethod,
             note
@@ -125,7 +120,7 @@ export default function CheckoutScreen() {
 
     } catch (error) {
         setIsProcessing(false);
-        Alert.alert("Order Failed", "Something went wrong. Please try again.");
+        Alert.alert("Order not placed", error.message);
     }
   };
 

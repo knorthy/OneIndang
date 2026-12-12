@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "One-Indang",
+    "name": "One Indang",
     "slug": "One-Indang",
     "version": "1.0.0",
     "orientation": "default",
@@ -11,7 +11,8 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to provide accurate fare calculations from your current position."
-      }
+      },
+      "bundleIdentifier": "com.oneindang.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +25,8 @@
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
-      ]
+      ],
+      "package": "com.oneindang.app"
     },
     "web": {
       "output": "static",

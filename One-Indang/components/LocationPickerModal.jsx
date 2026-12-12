@@ -14,7 +14,8 @@ import {
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { hp, wp } from '../helpers/common';
-import { PLACES_API_KEY } from '../services/transportService';
+import { mapsRequest } from '../services/maps';
+import { reportError } from '../services/monitoring';
 import { popularDestinations } from '../constants/popularDestinations';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
@@ -45,15 +46,21 @@ export default function LocationPickerModal({
 
   const mapRef = useRef(null);
   const searchTimeout = useRef(null);
+  const abortRef = useRef(null); // cancels the previous search when the user keeps typing
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   // Reset state when modal opens
   useEffect(() => {
     if (visible) {
+      // shortcut: resetting the picker when it opens is a one-time sync; remount via key if this grows.
+      /* eslint-disable react-hooks/set-state-in-effect */
       setSearchQuery('');
       setSearchResults([]);
       setSelectedLocation(null);
       setShowSuggestions(false);
       setMapRegion(INDANG_CENTER);
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
   }, [visible]);
 
@@ -64,6 +71,9 @@ export default function LocationPickerModal({
       return;
     }
 
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
     setIsLoading(true);
     try {
       // First, check local popular destinations
@@ -74,10 +84,10 @@ export default function LocationPickerModal({
       ).slice(0, 5);
 
       // Then search Google Places
-      const response = await fetch(
-        `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(query)}&location=${INDANG_CENTER.latitude},${INDANG_CENTER.longitude}&radius=10000&components=country:ph&key=${PLACES_API_KEY}`
+      const data = await mapsRequest(
+        `/places/autocomplete?input=${encodeURIComponent(query)}&lat=${INDANG_CENTER.latitude}&lng=${INDANG_CENTER.longitude}`,
+        { signal: ctrl.signal }
       );
-      const data = await response.json();
 
       const googleResults = data.predictions?.map(place => ({
         id: place.place_id,
@@ -93,14 +103,15 @@ export default function LocationPickerModal({
         ...googleResults
       ].slice(0, 10));
     } catch (error) {
-      console.error('Search error:', error);
+      if (ctrl.signal.aborted) return; // a newer search replaced this one
+      reportError(error, 'place search');
       // Fallback to local results only
       const localResults = popularDestinations.filter(place =>
         place.name.toLowerCase().includes(query.toLowerCase())
       ).slice(0, 5);
       setSearchResults(localResults.map(p => ({ ...p, isLocal: true })));
     } finally {
-      setIsLoading(false);
+      if (!ctrl.signal.aborted) setIsLoading(false);
     }
   };
 
@@ -121,10 +132,7 @@ export default function LocationPickerModal({
   // Get place details from Google Places API
   const getPlaceDetails = async (placeId) => {
     try {
-      const response = await fetch(
-        `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=geometry,formatted_address,name&key=${PLACES_API_KEY}`
-      );
-      const data = await response.json();
+      const data = await mapsRequest(`/places/details?place_id=${encodeURIComponent(placeId)}`);
 
       if (data.result?.geometry?.location) {
         return {
@@ -136,7 +144,7 @@ export default function LocationPickerModal({
       }
       return null;
     } catch (error) {
-      console.error('Place details error:', error);
+      reportError(error, 'place details');
       return null;
     }
   };

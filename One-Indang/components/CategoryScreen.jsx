@@ -82,7 +82,7 @@ export default function CategoryScreen({ config }) {
           {filteredData.map((item) => (
             <Touchable accessibilityRole="button" key={item.id} style={styles.itemContainer} activeOpacity={0.8} onPress={() => openDetail(item)}>
               <View style={styles.imageWrapper}>
-                <Image source={{ uri: item.image }} style={styles.bizImage} />
+                <Image source={{ uri: item.image }} alt={item.name ?? ""} style={styles.bizImage} />
                 {item.verified && (
                   <View style={styles.checkBadge}>
                     <Ionicons name={config.verifiedIcon} size={14} color={colors.accentText} />

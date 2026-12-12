@@ -6,23 +6,14 @@ import { wp, hp } from '../helpers/common';
 import { useColors, useStyles } from '../hooks/use-colors';
 import Touchable from './Touchable';
 import { TYPE } from '../constants/type';
+import { FIRE_STATIONS } from '../constants/emergencyData';
+import { useContent } from '../hooks/use-content';
 import { Ionicons } from '@expo/vector-icons';
 
 const FireProtectionContent = ({ onCall, onClose }) => {
   const colors = useColors();
   const styles = useStyles(makeStyles);
-  const data = [
-    {
-      title: "BFP Indang Fire Station",
-      address: "De Ocampo St., Brgy. Poblacion 2, Indang, Cavite",
-      numbers: ["(046) 415-0550", "0915-602-0193"]
-    },
-    {
-      title: "Indang MDRRMO / Rescue",
-      address: "Municipal Hall Compound, Indang, Cavite",
-      numbers: ["(046) 460-5758", "0935-862-2469"]
-    }
-  ];
+  const data = useContent('fire', FIRE_STATIONS);
 
   const copyToClipboard = async (num) => {
     await Clipboard.setStringAsync(num);
